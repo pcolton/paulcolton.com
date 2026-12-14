@@ -23,7 +23,7 @@ canvas{outline:none}
 #still{width:100%;height:100%;object-fit:contain;pointer-events:none}
 #status{position:fixed;left:50%;top:calc(18px + env(safe-area-inset-top));transform:translateX(-50%);padding:8px 14px;letter-spacing:.015em;background:#1a1718d9;color:#fff4ea;border-radius:20px;white-space:nowrap;pointer-events:none}
 nav{display:flex;align-items:center;position:fixed;bottom:calc(17px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);border-radius:24px;padding:4px;box-shadow:0 3px 20px #0002,inset 0 0 0 1px #fff2;background:#181416db;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);touch-action:manipulation}
-nav[data-idle]:not(:focus-within):not(:hover){opacity:0;pointer-events:none}
+nav[data-idle]:not([data-room]):not(:focus-within):not(:hover){opacity:0;pointer-events:none}
 button{color:#fffdf9;font:inherit;font-weight:500;cursor:pointer;background:none;border:0;border-radius:20px;padding:0 13px;min-height:36px;display:grid;place-items:center;white-space:nowrap}
 button:disabled{opacity:.42;cursor:default}
 button:hover:enabled{background-color:#fff2}
@@ -44,7 +44,7 @@ hr{margin:0 5px;border:0;background:#fff3;height:19px;width:1px}
 }
 #gallery:hover{background:#33292be6}
 #gallery:focus-visible{outline:2px solid #ffcbb6;outline-offset:2px}
-body:has(#tools[data-idle]:not([hidden]):not(:focus-within):not(:hover)) #gallery:not(:focus):not(:hover){opacity:0;pointer-events:none}
+body:has(#tools[data-idle]:not([data-room]):not([hidden]):not(:focus-within):not(:hover)) #gallery:not(:focus):not(:hover){opacity:0;pointer-events:none}
 @media (pointer:coarse){#gallery{min-height:44px}}
 @media (max-width:680px){#status{top:calc(72px + env(safe-area-inset-top));max-width:94vw;white-space:normal;text-align:center;width:max-content}}
 </style>
@@ -381,6 +381,7 @@ function refresh(){
         cy=clamp(cy,sy/2,1-sy/2);
         art.style.width=width+'px';
         art.style.height=height+'px';
+        tools.toggleAttribute('data-room',(h-height)/2 >= 120);
         const dpr=Math.min(devicePixelRatio,4096/width,4096/height);
         const px=Math.max(1,Math.round(width*dpr)),py=Math.max(1,Math.round(height*dpr));
         if(px!==art.width||py!==art.height){art.width=px;art.height=py;}

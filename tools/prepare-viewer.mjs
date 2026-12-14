@@ -26,6 +26,12 @@ replaceOnce('<link rel="icon" href="data:,">', `<link rel="icon" type="image/svg
 <meta property="og:image:alt" content="Pink cherry blossoms frame a five-story pagoda along a Kyoto street after rain.">
 <meta name="twitter:card" content="summary_large_image">`);
 
+// Keep the controls available when the image leaves space for them.
+// On zoom or rotation the idle behavior follows the current canvas bounds.
+replaceOnce('nav[data-idle]', 'nav[data-idle]:not([data-room])');
+replaceOnce("        art.style.height=height+'px';", `        art.style.height=height+'px';
+        tools.toggleAttribute('data-room',(h-height)/2 >= 120);`);
+
 replaceOnce('</style>', `#gallery{
   position:fixed;top:calc(16px + env(safe-area-inset-top));left:calc(16px + env(safe-area-inset-left));
   display:inline-flex;align-items:center;gap:4px;padding:0 15px 0 10px;min-height:38px;
@@ -35,7 +41,7 @@ replaceOnce('</style>', `#gallery{
 }
 #gallery:hover{background:#33292be6}
 #gallery:focus-visible{outline:2px solid #ffcbb6;outline-offset:2px}
-body:has(#tools[data-idle]:not([hidden]):not(:focus-within):not(:hover)) #gallery:not(:focus):not(:hover){opacity:0;pointer-events:none}
+body:has(#tools[data-idle]:not([data-room]):not([hidden]):not(:focus-within):not(:hover)) #gallery:not(:focus):not(:hover){opacity:0;pointer-events:none}
 @media (pointer:coarse){#gallery{min-height:44px}}
 @media (max-width:680px){#status{top:calc(72px + env(safe-area-inset-top));max-width:94vw;white-space:normal;text-align:center;width:max-content}}
 </style>`);
