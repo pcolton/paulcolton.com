@@ -36,6 +36,10 @@ h1 em{display:block;letter-spacing:-.048em;font-size:.925em}
 .actions{flex-wrap:wrap;gap:clamp(18px,1.9vw,38px);font-size:15px;margin-top:clamp(25px,2.8vw,48px)}
 .open{justify-content:center;gap:18px;padding:15px 25px;border-radius:40px;line-height:1.25;color:#1b1413;background:var(--accent);font-weight:550;white-space:nowrap}
 .open .icon{font-size:19px}
+.viewer-links{display:grid;gap:12px}
+.viewer-links .open{justify-content:space-between}
+.viewer-links + .notes{min-height:44px}
+dialog a + a{display:block;width:fit-content;margin-top:12px}
 .notes{font-size:14px;white-space:nowrap;color:#d0cdca}
 .notes span{color:var(--accent);line-height:1;font-size:20px;font-weight:300}
 .preview{display:block;position:relative;grid-area:preview;isolation:isolate;border-radius:8px;overflow:hidden;background:#272221}

@@ -26,6 +26,11 @@ alt: "Describe the image for someone who cannot see it."
 # For an interactive scene
 # viewer: scene.html
 # size_label: "13 MB"
+# Optional button labels and a second viewer below the first.
+# viewer_label: "WebGL Static"
+# second_viewer: walkthrough/
+# second_viewer_label: "WebGL Walkthrough"
+# second_size_label: "42 MB"
 
 # Optional extra previews. The main image always comes first.
 # first_view: Final

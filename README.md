@@ -1,6 +1,6 @@
 # paulcolton.com
 
-[3D Explorations](https://paulcolton.com/3d/) · [Apps](https://paulcolton.com/3d/apps/) · [Rover](https://paulcolton.com/3d/rover/) · [Kyoto previews](https://paulcolton.com/3d/kyoto/preview/) · [Kyoto viewer](https://paulcolton.com/3d/kyoto/)
+[3D Explorations](https://paulcolton.com/3d/) · [Apps](https://paulcolton.com/3d/apps/) · [Rover](https://paulcolton.com/3d/rover/) · [Kyoto previews](https://paulcolton.com/3d/kyoto/preview/) · [Kyoto static](https://paulcolton.com/3d/kyoto/) · [Kyoto walkthrough](https://paulcolton.com/3d/kyoto/walkthrough/)
 
 ## Add an app
 
@@ -36,7 +36,8 @@ Remove the leading `#` from the fields you need in the template. Paths are relat
 - `format` and `resolution` add details to the preview page.
 - `full_image` points to a larger image, used for high-density displays and the full-size link.
 - For a film, set `video` to a web-ready MP4 in the same folder. Set `video_width`, `video_height` and `duration` to match. The regular `image` becomes the poster, and **View still** opens `full_image` or the poster. See [Rover’s content file](docs/3d/rover/index.md).
-- `viewer` points to an interactive document like `scene.html`. This changes **View full image** to **Open scene**. Use `size_label` for the file size in the notes.
+- `viewer` points to an interactive document like `scene.html`. This changes **View full image** to **Open scene**. Set `viewer_label` to rename the button and `size_label` for the file size in the notes.
+- `second_viewer` adds a second button directly below the first. Set `second_viewer_label` and `second_size_label` for its text and file size. The second link always opens its own viewer. Selecting a preview only changes the first link and the large image.
 - `views` adds alternate images to the preview strip. Each needs a unique name and an image. Give each an `alt` description and optionally a smaller `thumb`. The main image appears first, labeled **Final** unless you set `first_view`. With a viewer, the selected pass is sent as a query parameter such as `?view=clay`.
 - Write notes as Markdown below the closing `---` line to add a **Scene notes** button.
 
@@ -49,3 +50,5 @@ Pages builds `docs/` with Jekyll. For a local preview with Jekyll 3.10 installed
 C++ generated the Kyoto models and Blender Cycles rendered the frame at 2048 × 1365. The WebGL 2 viewer draws about 699,000 visible triangles from a fixed camera. Scroll or pinch to zoom, drag to pan, use **1–4** to switch views, **0** to fit and **F** to toggle fullscreen where available.
 
 To refresh Kyoto, put the standalone `Kyoto.html` in a sibling folder named `Kyoto` and run `node tools/prepare-viewer.mjs`. The script adds navigation to the preview page and links to individual passes. The modeling project and its source maps stay outside the published site.
+
+To refresh the walkthrough, put `Kyoto-Walk.html` in the same sibling folder and run `node tools/prepare-walkthrough.mjs`. The script writes the viewer and its binary assets to `docs/3d/kyoto/walkthrough/`. Only opening the walkthrough downloads those assets.
