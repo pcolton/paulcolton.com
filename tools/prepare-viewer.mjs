@@ -41,14 +41,14 @@ body:has(#tools[data-idle]:not([hidden]):not(:focus-within):not(:hover)) #galler
 </style>`);
 
 replaceOnce('</main>', `</main>
-<a id="gallery" href="../" aria-label="Back to gallery">
-  <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4.5 7 10l5.5 5.5"/></svg>Gallery
+<a id="gallery" href="./preview/" aria-label="Back to previews">
+  <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4.5 7 10l5.5 5.5"/></svg>Previews
 </a>`);
 
 replaceOnce('let view, mode=0,', `const galleryViews=['final','materials','clay','depth'];
 const initialView=Math.max(0,galleryViews.indexOf(new URLSearchParams(location.search).get('view')));
 function updateGalleryLink(i){
-    $('gallery').setAttribute('href',i===0?'../':'../?view='+galleryViews[i]);
+    $('gallery').setAttribute('href','./preview/?view='+galleryViews[i]);
 }
 updateGalleryLink(initialView);
 let view, mode=initialView,`);

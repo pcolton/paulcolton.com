@@ -59,7 +59,7 @@ dialog::backdrop{background:#080606bb;backdrop-filter:blur(8px)}
 dialog h2{font-size:clamp(30px,5vw,43px);letter-spacing:-.045em;line-height:1.12;margin:26px 0}
 dialog p:not(.eyebrow){font-size:16px;color:#c8c4c0;line-height:1.6;margin:1em 0}
 dialog a{display:inline-block;color:var(--accent);margin-top:7px;font-size:15px}
-.close{position:absolute;top:20px;right:20px;width:34px;height:34px;border-radius:50%;background:#343030;font-size:22px;line-height:1}
+.close{position:absolute;top:14px;right:14px;width:44px;height:44px;border-radius:50%;background:#343030;font-size:22px;line-height:1}
 @media (hover:hover){
   nav button:hover,nav a:hover,.notes:hover,dialog a:hover{color:var(--accent)}
   .open:hover{background:#ffd4c7}
@@ -90,14 +90,14 @@ dialog a{display:inline-block;color:var(--accent);margin-top:7px;font-size:15px}
   .wrap{width:min(91%,710px)}
   .work{grid-template-columns:1fr;gap:19px}
   .copy{display:contents}
-  .work{grid-template-areas:"number" "title" "preview" "strip" "description" "actions" "facts"}
+  .work{grid-template-areas:"number" "title" "preview" "strip" "actions" "description" "facts"}
   .copy .eyebrow{grid-area:number}
   h1{grid-area:title;font-size:clamp(35px,8.7vw,72px);line-height:1.08;margin:-8px 0 4px;white-space:nowrap}
   h1 .sr{position:static;width:auto;height:auto;clip-path:none}
   h1 em{display:inline;font-size:1em;margin-left:.07em}
-  .description{grid-area:description;font-size:17px;max-width:48ch;margin-top:10px}
-  .actions{grid-area:actions;margin-top:4px;gap:24px}
-  .facts{padding-top:23px;margin-top:10px;gap:16vw}
+  .description{grid-area:description;font-size:17px;max-width:48ch;margin-top:2px}
+  .actions{grid-area:actions;margin-top:10px;gap:24px}
+  .facts{padding-top:23px;margin-top:4px;gap:16vw}
   main{padding-block:34px}
   .mast{padding-block:22px}
   .strip{gap:13px}
@@ -128,3 +128,30 @@ dialog a{display:inline-block;color:var(--accent);margin-top:7px;font-size:15px}
   footer i{margin:0 6px}
 }
 @media (max-width:360px){.brand{font-size:15px}nav{gap:9px;font-size:12px}.actions{gap:13px}.notes{font-size:13px}.open{padding-inline:15px}}
+
+/* The first work sits in the middle. New works flow into the same grid. */
+.collection{display:flex;flex-direction:column;justify-content:center}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:clamp(32px,4vw,70px)}
+.card{display:block;min-width:0}
+.card:only-child{width:min(100%,clamp(440px,72svh,600px));justify-self:center}
+.card img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:8px}
+.caption{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:clamp(18px,2.4vw,27px)}
+.caption h2{font-size:clamp(28px,calc(19px + 2.2vw),44px);line-height:1.15;letter-spacing:-.043em;margin-top:9px}
+.caption em{white-space:nowrap;margin-left:.03em}
+.forward{flex:none;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;border:1px solid #81615a;color:var(--accent);font-size:21px}
+nav a,nav button{min-height:44px;margin-block:-6px}
+.notes{min-height:44px}
+nav .back{color:var(--accent);font-size:15px;gap:8px}
+nav .back .icon{font-size:17px}
+@media (hover:hover){
+  .card:hover .forward{color:#1b1413;background:var(--accent);border-color:var(--accent)}
+}
+@media (prefers-reduced-motion:no-preference){
+  .forward{transition:background-color .18s,color .18s,border-color .18s}
+}
+@media (max-width:620px){
+  .caption h2{font-size:clamp(26px,8.5vw,41px)}
+  .forward{width:40px;height:40px;font-size:19px}
+  .card img{border-radius:5px}
+  nav .back{font-size:14px}
+}

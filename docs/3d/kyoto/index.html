@@ -52,8 +52,8 @@ body:has(#tools[data-idle]:not([hidden]):not(:focus-within):not(:hover)) #galler
   <img id="still" alt="Cherry trees and lanterns frame a five-tier pagoda on a wet Kyoto street." draggable="false">
   <canvas id="art" role="img" aria-label="Kyoto after rain, a still WebGL scene" hidden></canvas>
 </main>
-<a id="gallery" href="../" aria-label="Back to gallery">
-  <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4.5 7 10l5.5 5.5"/></svg>Gallery
+<a id="gallery" href="./preview/" aria-label="Back to previews">
+  <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4.5 7 10l5.5 5.5"/></svg>Previews
 </a>
 <div id="status" role="status">Preparing the scene…</div>
 <nav id="tools" aria-label="View controls" hidden>
@@ -357,7 +357,7 @@ function renderer(gl,vertices){
 const galleryViews=['final','materials','clay','depth'];
 const initialView=Math.max(0,galleryViews.indexOf(new URLSearchParams(location.search).get('view')));
 function updateGalleryLink(i){
-    $('gallery').setAttribute('href',i===0?'../':'../?view='+galleryViews[i]);
+    $('gallery').setAttribute('href','./preview/?view='+galleryViews[i]);
 }
 updateGalleryLink(initialView);
 let view, mode=initialView, zoom=1, cx=.5,cy=.5, fitScale=1, raf=0, idle;
