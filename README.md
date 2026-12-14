@@ -1,6 +1,6 @@
-# 3D Explorations
+# paulcolton.com
 
-[Gallery](https://paulcolton.com/3d/) · [Rover](https://paulcolton.com/3d/rover/) · [Kyoto previews](https://paulcolton.com/3d/kyoto/preview/) · [Kyoto viewer](https://paulcolton.com/3d/kyoto/)
+[3D Explorations](https://paulcolton.com/3d/) · [Apps](https://paulcolton.com/3d/apps/) · [Rover](https://paulcolton.com/3d/rover/) · [Kyoto previews](https://paulcolton.com/3d/kyoto/preview/) · [Kyoto viewer](https://paulcolton.com/3d/kyoto/)
 
 ## Add an app
 
