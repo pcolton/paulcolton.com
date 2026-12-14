@@ -6,7 +6,7 @@
 
 1. Copy the [template folder](template/) into `docs/3d/` and give the copy a short name such as `morning-mist`. This becomes the address `/3d/morning-mist/`.
 2. Drop a web-ready image into the new folder. Use a simple filename like `cover.jpg`.
-3. Edit [index.md](template/index.md) in the new folder. Keep the two lines of dashes. Enter the title, creation date, a short description, the image filename and a description of the image for screen readers. Use a quoted date in `YYYY-MM-DD` format. The gallery orders works by day, oldest first, and displays the month and year.
+3. Edit [index.md](template/index.md) in the new folder. Keep the two lines of dashes. Enter the title, creation date, a short description, the image filename and a description of the image for screen readers. Use a quoted date in `YYYY-MM-DD` format. The gallery orders works by day, newest first, and displays the month and year.
 4. Commit the new folder and push it to `main`. Pages generates the card and the preview page automatically. Only add files you want to make public.
 
 A finished example for a single image would look like this.

@@ -1,4 +1,4 @@
-{% assign works = site.pages | where: "layout", "work" | sort: "created" %}
+{% assign works = site.pages | where: "layout", "work" | sort: "created" | reverse %}
 {% assign feature = page %}
 {% if page.layout == 'site' %}{% assign feature = works.first %}{% endif %}
 {% capture document_title %}{% if page.layout == 'work' %}{{ page.title }}{% if page.subtitle %}, {{ page.subtitle }}{% endif %} — {{ site.title }}{% else %}{{ site.title }} — {{ site.author }}{% endif %}{% endcapture %}

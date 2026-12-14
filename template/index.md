@@ -1,7 +1,7 @@
 ---
 layout: work
 title: "Your title"
-# Use the date of the work. The gallery shows month and year, oldest first.
+# Use the date of the work. The gallery shows month and year, newest first.
 created: "2026-12-14"
 description: "A short description of the work."
 image: cover.jpg

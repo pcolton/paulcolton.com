@@ -2,7 +2,7 @@
 layout: site
 description: A collection of 3D scenes and experiments by Paul Colton.
 ---
-{% assign works = site.pages | where: "layout", "work" | sort: "created" %}
+{% assign works = site.pages | where: "layout", "work" | sort: "created" | reverse %}
 <main class="wrap collection">
   <h1 class="sr">Works by {{ site.author | escape }}</h1>
   <div class="grid">
