@@ -29,7 +29,7 @@ The card uses a centered 3:2 crop. The preview keeps the full composition. Suppl
 Remove the leading `#` from the fields you need in the template. Paths are relative to the work’s folder.
 
 - `subtitle` adds italic text after the title. `label` changes the small heading above it.
-- `format`, `resolution` and `credit` add details to the preview page.
+- `format` and `resolution` add details to the preview page.
 - `full_image` points to a larger image, used for high-density displays and the full-size link.
 - `viewer` points to an interactive document like `scene.html`. This changes **View full image** to **Open scene**. Use `size_label` for the file size in the notes.
 - `views` adds alternate images to the preview strip. Each needs a unique name and an image. Give each an `alt` description and optionally a smaller `thumb`. The main image appears first, labeled **Final** unless you set `first_view`. With a viewer, the selected pass is sent as a query parameter such as `?view=clay`.

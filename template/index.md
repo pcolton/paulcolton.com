@@ -12,7 +12,6 @@ order: 2
 # label: "Scene 002"
 # format: "Still image"
 # resolution: "2048 × 1365"
-# credit: "Rendered in Blender"
 # thumbnail: card.jpg
 # full_image: original.jpg
 # viewer: scene.html

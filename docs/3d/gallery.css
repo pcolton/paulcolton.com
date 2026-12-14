@@ -15,7 +15,7 @@ button{border:none;background:none;padding:0;font:inherit}
 img{display:block}
 .icon{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
 .sr{position:absolute;height:1px;width:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-.mast,.brand,nav,nav a,.actions,.open,footer,footer span,.notes,.eyebrow{display:flex;align-items:center}
+.mast,.brand,nav,nav a,.actions,.open,footer,.notes,.eyebrow{display:flex;align-items:center}
 .mast{border-bottom:1px solid var(--rule);padding-block:clamp(22px,3.2vh,38px)}
 .brand{gap:13px;font-size:21px;font-weight:570;letter-spacing:-.042em}
 .byline{margin-left:21px;border-left:1px solid #444;padding:0 0 0 21px;font-size:15px;line-height:20px;color:var(--muted)}
@@ -51,7 +51,7 @@ dd{color:#e4dfdb;font-size:15px;letter-spacing:-.01em;margin-top:6px}
 .strip [aria-pressed=true]{color:var(--ink)}
 .strip [aria-pressed=true] img{outline:1.5px solid var(--accent);outline-offset:3px;opacity:1}
 .strip [aria-pressed=true] span:before{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--accent)}
-footer{border-top:1px solid var(--rule);padding-block:24px 28px;color:var(--faint);justify-content:space-between;font-size:13px}
+footer{border-top:1px solid var(--rule);padding-block:24px 28px;color:var(--faint);font-size:13px}
 footer small{font-size:inherit}
 dialog{background:#1c1b1b;color:inherit;width:min(92vw,535px);border:1px solid #413d3c;padding:clamp(32px,4vw,50px);border-radius:14px}
 dialog::backdrop{background:#080606bb;backdrop-filter:blur(8px)}
@@ -121,7 +121,7 @@ dialog a{display:inline-block;color:var(--accent);margin-top:7px;font-size:15px}
   .description{font-size:16px;line-height:1.5}
   .actions{font-size:14px;gap:21px}
   .open{padding:14px 20px;gap:14px}
-  footer{font-size:11px;gap:15px;flex-wrap:wrap}
+  footer{font-size:11px}
 }
 @media (max-width:360px){.brand{font-size:15px}nav{gap:9px;font-size:12px}.actions{gap:13px}.notes{font-size:13px}.open{padding-inline:15px}}
 

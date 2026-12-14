@@ -10,7 +10,6 @@ full_image: ../../kyoto.webp
 alt: Pink blossoms frame a five-story pagoda at the end of a rain-wet Kyoto lane.
 format: WebGL 2
 resolution: 2048 × 1365
-credit: Modeled in C++ · Rendered in Blender
 viewer: ../
 size_label: 13 MB
 thumb: ../../thumbs/final.webp
