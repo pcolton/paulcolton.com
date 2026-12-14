@@ -1,0 +1,45 @@
+{% assign works = site.pages | where: "layout", "work" | sort: "order" | reverse %}
+{% assign feature = page %}
+{% if page.layout == 'site' %}{% assign feature = works.first %}{% endif %}
+{% capture document_title %}{% if page.layout == 'work' %}{{ page.title }}{% if page.subtitle %}, {{ page.subtitle }}{% endif %} — {{ site.title }}{% else %}{{ site.title }} — {{ site.author }}{% endif %}{% endcapture %}
+{% assign share_image = feature.full_image | default: feature.image | prepend: feature.url | absolute_url %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ document_title | escape }}</title>
+  <meta name="theme-color" content="#131313">
+  <meta name="description" content="{{ page.description | escape }}">
+  <link rel="canonical" href="{{ page.url | absolute_url }}">
+  <link rel="icon" href="/3d/mark.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="{{ document_title | escape }}">
+  <meta property="og:description" content="{{ page.description | escape }}">
+  <meta property="og:url" content="{{ page.url | absolute_url }}">
+  <meta property="og:image" content="{{ share_image | escape }}">
+  <meta property="og:image:alt" content="{{ feature.alt | escape }}">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="/3d/gallery.css?v=5">
+  <script defer src="/3d/gallery.js?v=5"></script>
+  {% if page.views.size > 0 %}<script defer src="/3d/preview.js"></script>{% endif %}
+</head>
+<body>
+  <header class="mast wrap">
+    <a class="brand" href="/3d/"><img src="/3d/mark.svg" width="32" height="35" alt="">{{ site.title | escape }}</a>
+    <span class="byline">{{ site.author | escape }}</span>
+    <nav aria-label="Site">
+      {% if page.layout == 'work' %}
+      <a href="/3d/" class="back"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg> Gallery</a>
+      {% else %}
+      <button type="button" data-dialog="about">About</button>
+      {% endif %}
+    </nav>
+  </header>
+  {{ content }}
+  <footer class="wrap">
+    <small>© {{ site.author | escape }}</small>
+    {% if page.credit %}<span>{{ page.credit | escape }}</span>{% endif %}
+  </footer>
+</body>
+</html>

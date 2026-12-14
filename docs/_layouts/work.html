@@ -1,0 +1,53 @@
+---
+layout: site
+---
+{% assign notes = content | strip %}
+{% assign target = page.viewer | default: page.full_image | default: page.image %}
+{% assign action = "View full image" %}
+{% if page.viewer %}{% assign action = "Open scene" %}{% endif %}
+<main class="wrap">
+  <article aria-labelledby="title" class="work">
+    <div class="copy">
+      {% if page.label %}<p class="eyebrow">{{ page.label | escape }}</p>{% endif %}
+      <h1 id="title">{{ page.title | escape }}{% if page.subtitle %}<span class="sr">, </span><em>{{ page.subtitle | escape }}</em>{% endif %}</h1>
+      <p class="description">{{ page.description | escape }}</p>
+      <div class="actions">
+        <a class="open" href="{{ target | escape }}" data-open>{{ action }}
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+        </a>
+        {% if notes != '' %}<button type="button" class="notes" data-dialog="notes">Scene notes <span aria-hidden="true">+</span></button>{% endif %}
+      </div>
+    </div>
+    <a class="preview" href="{{ target | escape }}" data-open aria-label="{{ action }}">
+      <img id="image" alt="{{ page.alt | escape }}" fetchpriority="high" src="{{ page.image | escape }}"{% if page.full_image %} srcset="{{ page.full_image | escape }} 2x"{% endif %}>
+      <span class="expand" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/></svg></span>
+    </a>
+    {% if page.format or page.resolution %}
+    <dl class="facts">
+      {% if page.format %}<div><dt>Format</dt><dd>{{ page.format | escape }}</dd></div>{% endif %}
+      {% if page.resolution %}<div><dt>Resolution</dt><dd>{{ page.resolution | escape }}</dd></div>{% endif %}
+    </dl>
+    {% endif %}
+    {% if page.views.size > 0 %}
+    <div class="strip" role="group" aria-label="Choose a preview" data-viewer="{{ page.viewer | escape }}">
+      <button data-pass="final" data-image="{{ page.image | escape }}" data-alt="{{ page.alt | escape }}" data-full="{{ page.full_image | escape }}" aria-pressed="true">
+        <img src="{{ page.thumb | default: page.image | escape }}" alt=""><span>{{ page.first_view | default: 'Final' | escape }}</span>
+      </button>
+      {% for view in page.views %}
+      <button data-pass="{{ view.name | slugify }}" data-image="{{ view.image | escape }}" data-alt="{{ view.alt | default: view.name | escape }}" aria-pressed="false">
+        <img src="{{ view.thumb | default: view.image | escape }}" alt=""><span>{{ view.name | escape }}</span>
+      </button>
+      {% endfor %}
+    </div>
+    {% endif %}
+  </article>
+</main>
+{% if notes != '' %}
+<dialog id="notes" aria-labelledby="notes-title">
+  <form method="dialog"><button class="close" aria-label="Close">×</button></form>
+  {% if page.label %}<p class="eyebrow">{{ page.label | escape }}</p>{% endif %}
+  <h2 id="notes-title">{{ page.title | escape }}{% if page.subtitle %}, <em>{{ page.subtitle | escape }}</em>{% endif %}</h2>
+  {{ content }}
+  <a href="{{ target | escape }}" data-open>{{ action }}{% if page.size_label %} · {{ page.size_label | escape }}{% endif %} ↗</a>
+</dialog>
+{% endif %}

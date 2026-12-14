@@ -1,21 +1,46 @@
 # 3D Explorations
 
-[**Visit the gallery**](https://paulcolton.com/3d/) · [Kyoto previews](https://paulcolton.com/3d/kyoto/preview/) · [Open Kyoto in WebGL](https://paulcolton.com/3d/kyoto/)
+[Gallery](https://paulcolton.com/3d/) · [Kyoto previews](https://paulcolton.com/3d/kyoto/preview/) · [Kyoto viewer](https://paulcolton.com/3d/kyoto/)
 
-A collection of 3D work by Paul Colton, starting with *Kyoto, After Rain*.
+## Add a work
 
-[![Kyoto, After Rain — a lane of flowering cherry trees leading to a five-story pagoda](docs/3d/previews/final.webp)](https://paulcolton.com/3d/kyoto/preview/)
+1. Copy the [template folder](template/) into `docs/3d/` and give the copy a short name such as `morning-mist`. This becomes the address `/3d/morning-mist/`.
+2. Drop a web-ready image into the new folder. Use a simple filename like `cover.jpg`.
+3. Edit [index.md](template/index.md) in the new folder. Keep the two lines of dashes. Enter the title, a short description, the image filename and a description of the image for screen readers. Larger `order` numbers appear first.
+4. Commit the new folder and push it to `main`. Pages generates the card and the preview page automatically. Only add files you want to make public.
 
-## Kyoto, After Rain
+A finished example for a single image would look like this.
 
-C++ generated the models, including individual petals and ceramic roof tiles. Blender Cycles rendered the frame at 2048 × 1365. The WebGL 2 viewer draws about 699,000 visible triangles from the original camera and uses the baked lighting for the final image. The other views show studio materials, clay and camera depth.
+```yaml
+---
+layout: work
+title: "Morning Mist"
+description: "Sunrise over a cedar forest after a cold night."
+image: cover.jpg
+alt: "Low clouds wind between dark cedar trees."
+order: 2
+---
+```
 
-Choose a thumbnail before opening the viewer, or use **1–4** in the viewer. Scroll or pinch to zoom, drag to pan, press **0** to fit, and **F** to enter or exit fullscreen.
+The card uses a centered 3:2 crop. The preview keeps the full composition. Supply a separate `thumbnail` if you want to choose the crop or use a smaller file in the gallery.
 
-## Site
+## Optional fields
 
-GitHub Pages publishes `docs/` from `main`. The root directs visitors to `/3d/`. Preview the site locally with `python3 -m http.server 8080 --directory docs`, then open [the gallery](http://localhost:8080/3d/).
+Remove the leading `#` from the fields you need in the template. Paths are relative to the work’s folder.
 
-Each gallery card links to its own preview page. The preview page shows the render passes and notes, with a link back to the gallery. The viewer’s **Previews** link returns to the selected pass. The self-contained WebGL document loads only when a visitor opens a scene. Its camera is fixed. It includes a still-image fallback for browsers without WebGL 2 or gzip decompression.
+- `subtitle` adds italic text after the title. `label` changes the small heading above it.
+- `format`, `resolution` and `credit` add details to the preview page.
+- `full_image` points to a larger image, used for high-density displays and the full-size link.
+- `viewer` points to an interactive document like `scene.html`. This changes **View full image** to **Open scene**. Use `size_label` for the file size in the notes.
+- `views` adds alternate images to the preview strip. Each needs a unique name and an image. Give each an `alt` description and optionally a smaller `thumb`. The main image appears first, labeled **Final** unless you set `first_view`. With a viewer, the selected pass is sent as a query parameter such as `?view=clay`.
+- Write notes as Markdown below the closing `---` line to add a **Scene notes** button.
 
-To refresh Kyoto after rebuilding the artwork, place the standalone `Kyoto.html` in a sibling folder named `Kyoto` and run `node tools/prepare-viewer.mjs`. The script adds preview navigation and links to individual passes. The modeling project and its source maps stay outside the published site.
+[Kyoto’s content file](docs/3d/kyoto/preview/index.md) shows a complete interactive work. Kyoto uses a nested preview folder to preserve the original viewer address.
+
+## Development
+
+Pages builds `docs/` with Jekyll. For a local preview with Jekyll 3.10 installed, run `jekyll serve --source docs` from the repository root and visit [the local gallery](http://127.0.0.1:4000/3d/).
+
+C++ generated the Kyoto models and Blender Cycles rendered the frame at 2048 × 1365. The WebGL 2 viewer draws about 699,000 visible triangles from a fixed camera. Scroll or pinch to zoom, drag to pan, use **1–4** to switch views, **0** to fit and **F** to toggle fullscreen where available.
+
+To refresh Kyoto, put the standalone `Kyoto.html` in a sibling folder named `Kyoto` and run `node tools/prepare-viewer.mjs`. The script adds navigation to the preview page and links to individual passes. The modeling project and its source maps stay outside the published site.

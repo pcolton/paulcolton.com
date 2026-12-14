@@ -1,60 +1,32 @@
-<!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>3D Explorations — Paul Colton</title>
-  <meta name="theme-color" content="#131313">
-  <meta name="description" content="A collection of 3D work by Paul Colton. Explore Kyoto after a spring shower, from the finished scene to its untextured geometry.">
-  <link rel="canonical" href="https://paulcolton.com/3d/">
-  <link rel="icon" href="mark.svg" type="image/svg+xml">
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="3D Explorations — Paul Colton">
-  <meta property="og:description" content="Kyoto, After Rain · A spring morning in a street lined with flowering cherry trees.">
-  <meta property="og:url" content="https://paulcolton.com/3d/">
-  <meta property="og:image" content="https://paulcolton.com/3d/kyoto.webp">
-  <meta property="og:image:alt" content="Cherry blossoms arch over a wet stone lane and a five-story pagoda in Kyoto.">
-  <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="gallery.css?v=3">
-  <script defer src="gallery.js?v=3"></script>
-</head>
-<body>
-  <header class="mast wrap">
-    <a class="brand" href="./"><img src="mark.svg" width="32" height="35" alt="">3D Explorations</a>
-    <span class="byline">Paul Colton</span>
-    <nav aria-label="Site">
-      <button type="button" data-dialog="about">About</button>
-    </nav>
-  </header>
-  <main class="wrap collection">
-    <h1 class="sr">Scenes by Paul Colton</h1>
-    <div class="grid">
-      <a class="card" href="kyoto/preview/">
-        <img src="previews/final.webp" srcset="thumbs/final.webp 420w, previews/final.webp 1440w" sizes="(max-width: 660px) 91vw, 600px" width="1440" height="960" alt="Flowering cherry trees frame a pagoda in a Kyoto street." fetchpriority="high">
-        <div class="caption">
-          <div>
-            <p class="eyebrow">Scene 001</p>
-            <h2>Kyoto, <em>After Rain</em></h2>
-          </div>
-          <span class="forward">
-            <span class="sr">View previews</span>
-            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
-          </span>
+---
+layout: site
+description: A collection of 3D scenes and experiments by Paul Colton.
+---
+{% assign works = site.pages | where: "layout", "work" | sort: "order" | reverse %}
+<main class="wrap collection">
+  <h1 class="sr">Works by {{ site.author | escape }}</h1>
+  <div class="grid">
+    {% for work in works %}
+    <a class="card" href="{{ work.url | escape }}">
+      <img src="{{ work.thumbnail | default: work.image | prepend: work.url | relative_url | escape }}" alt="{{ work.alt | escape }}" {% if forloop.first %}fetchpriority="high"{% else %}loading="lazy"{% endif %}>
+      <div class="caption">
+        <div>
+          <p class="eyebrow">{% if work.label %}{{ work.label | escape }}{% elsif work.viewer %}Interactive scene{% else %}Still image{% endif %}</p>
+          <h2>{{ work.title | escape }}{% if work.subtitle %}, <em>{{ work.subtitle | escape }}</em>{% endif %}</h2>
         </div>
-      </a>
-    </div>
-  </main>
-  <footer class="wrap">
-    <small>© Paul Colton</small>
-    <span>Modeled in C++ <i></i> Rendered in Blender</span>
-  </footer>
-
-  <dialog id="about" aria-labelledby="about-title">
-    <form method="dialog"><button class="close" aria-label="Close">×</button></form>
-    <img alt="" src="mark.svg" width="36" height="40">
-    <h2 id="about-title">3D Explorations</h2>
-    <p>A collection of scenes and experiments by Paul Colton, built with code and rendered in 3D.</p>
-    <p>Select a scene to see its previews and notes. Open the WebGL viewer to zoom in and explore the details.</p>
-  </dialog>
-</body>
-</html>
+        <span class="forward">
+          <span class="sr">View previews</span>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+        </span>
+      </div>
+    </a>
+    {% endfor %}
+  </div>
+</main>
+<dialog id="about" aria-labelledby="about-title">
+  <form method="dialog"><button class="close" aria-label="Close">×</button></form>
+  <img alt="" src="/3d/mark.svg" width="36" height="40">
+  <h2 id="about-title">{{ site.title | escape }}</h2>
+  <p>A collection of scenes and experiments by {{ site.author | escape }}, built with code and rendered in 3D.</p>
+  <p>Choose a work to see its previews and notes. Interactive scenes open in a WebGL viewer where you can zoom in and explore the details.</p>
+</dialog>
