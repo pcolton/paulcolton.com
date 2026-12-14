@@ -1,0 +1,27 @@
+---
+layout: site
+title: Apps
+section: apps
+description: Kevin the Pig and So Excited, two apps by Paul Colton.
+---
+<main class="wrap collection">
+  <h1 class="sr">Apps by {{ site.author | escape }}</h1>
+  <div class="grid">
+    {% for app in site.data.apps %}
+    <a class="card app-link" href="{{ app.url | escape }}">
+      <img src="/3d/apps/{{ app.image | escape }}" alt="{{ app.alt | escape }}"
+        {% if app.position %}style="object-position:{{ app.position | escape }}"{% endif %}>
+      <div class="caption">
+        <div>
+          {% if app.label %}<p class="eyebrow">{{ app.label | escape }}</p>{% endif %}
+          <h2>{{ app.name | escape }}</h2>
+          <span class="domain">{{ app.url | split: '/' | last | escape }}</span>
+        </div>
+        <span class="forward" aria-hidden="true">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg>
+        </span>
+      </div>
+    </a>
+    {% endfor %}
+  </div>
+</main>

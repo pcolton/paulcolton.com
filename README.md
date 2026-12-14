@@ -4,7 +4,7 @@
 
 ## Add an app
 
-Put its thumbnail in `docs/3d/apps/` and add a name, website URL and image filename to [apps.yml](docs/_data/apps.yml). Apps appear above the 3D gallery in the order listed. Each thumbnail links directly to the app’s site. Use `position` to adjust the crop if needed.
+Put its thumbnail in `docs/3d/apps/` and add a name, short label, website URL, image filename and alt text to [apps.yml](docs/_data/apps.yml). The [Apps tab](https://paulcolton.com/3d/apps/) shows apps in the order listed. Each thumbnail links directly to the app’s site. Use `position` to adjust the crop if needed. The homepage always opens on 3D Explorations.
 
 ## Add a 3D work
 

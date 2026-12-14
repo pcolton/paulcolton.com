@@ -1,63 +1,28 @@
 ---
 layout: site
-description: Apps, short films and interactive 3D scenes by Paul Colton.
+description: Short films and interactive 3D scenes by Paul Colton.
 ---
 {% assign works = site.pages | where: "layout", "work" | sort: "created" | reverse %}
 <main class="wrap collection">
-  <h1 class="sr">Apps and 3D work by {{ site.author | escape }}</h1>
-  <section aria-labelledby="apps">
-    <div class="section-bar">
-      <h2 class="brand" id="apps"><img src="/3d/apps.svg" width="32" height="35" alt="">Apps</h2>
-      <div class="identity">
-        <span>{{ site.author | escape }}</span>
-        <button type="button" data-dialog="about">About</button>
-      </div>
-    </div>
-    <div class="grid app-grid">
-      {% for app in site.data.apps %}
-      <a class="app-link" href="{{ app.url | escape }}">
-        <img src="/3d/apps/{{ app.image | escape }}" alt="" {% if app.position %}style="object-position:{{ app.position | escape }}"{% endif %}>
+  <h1 class="sr">{{ site.title | escape }} by {{ site.author | escape }}</h1>
+  <div class="grid">
+    {% for work in works %}
+    <a class="card" href="{{ work.url | escape }}">
+      <img src="{{ work.thumbnail | default: work.image | prepend: work.url | relative_url | escape }}" alt="{{ work.alt | escape }}"
+        {% if work.thumbnail_position %}style="object-position:{{ work.thumbnail_position | escape }}"{% endif %}
+        {% if forloop.first %}fetchpriority="high"{% else %}loading="lazy"{% endif %}>
+      <div class="caption">
         <div>
-          <h3>{{ app.name | escape }}</h3>
-          <span>{{ app.url | split: '/' | last | escape }}</span>
+          <p class="eyebrow">{% if work.label %}{{ work.label | escape }}{% elsif work.video %}Film{% elsif work.viewer %}Interactive scene{% else %}Still image{% endif %}</p>
+          <h2>{{ work.title | escape }}{% if work.subtitle %}, <em>{{ work.subtitle | escape }}</em>{% endif %}</h2>
+          {% if work.created %}<time datetime="{{ work.created | escape }}">{{ work.created | date: "%B %Y" }}</time>{% endif %}
         </div>
-        <span class="forward" aria-hidden="true">
-          <svg class="icon" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg>
+        <span class="forward">
+          <span class="sr">View previews</span>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
         </span>
-      </a>
-      {% endfor %}
-    </div>
-  </section>
-  <section aria-labelledby="explorations">
-    <div class="section-bar">
-      <h2 class="brand" id="explorations"><img src="/3d/mark.svg" width="32" height="35" alt="">{{ site.title | escape }}</h2>
-    </div>
-    <div class="grid">
-      {% for work in works %}
-      <a class="card" href="{{ work.url | escape }}">
-        <img src="{{ work.thumbnail | default: work.image | prepend: work.url | relative_url | escape }}" alt="{{ work.alt | escape }}"
-          {% if work.thumbnail_position %}style="object-position:{{ work.thumbnail_position | escape }}"{% endif %}
-          {% if forloop.first %}fetchpriority="high"{% else %}loading="lazy"{% endif %}>
-        <div class="caption">
-          <div>
-            <p class="eyebrow">{% if work.label %}{{ work.label | escape }}{% elsif work.video %}Film{% elsif work.viewer %}Interactive scene{% else %}Still image{% endif %}</p>
-            <h3>{{ work.title | escape }}{% if work.subtitle %}, <em>{{ work.subtitle | escape }}</em>{% endif %}</h3>
-            {% if work.created %}<time datetime="{{ work.created | escape }}">{{ work.created | date: "%B %Y" }}</time>{% endif %}
-          </div>
-          <span class="forward">
-            <span class="sr">View previews</span>
-            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
-          </span>
-        </div>
-      </a>
-      {% endfor %}
-    </div>
-  </section>
+      </div>
+    </a>
+    {% endfor %}
+  </div>
 </main>
-<dialog id="about" aria-labelledby="about-title">
-  <form method="dialog"><button class="close" aria-label="Close">×</button></form>
-  <img alt="" src="/3d/mark.svg" width="36" height="40">
-  <h2 id="about-title">{{ site.author | escape }}</h2>
-  <p>I make apps, short films and interactive 3D scenes.</p>
-  <p>Select an app to visit its website, or open a 3D exploration to watch a film, study the stills or explore the geometry.</p>
-</dialog>

@@ -1,8 +1,14 @@
-{% assign works = site.pages | where: "layout", "work" | sort: "created" | reverse %}
-{% assign feature = page %}
-{% if page.layout == 'site' %}{% assign feature = works.first %}{% endif %}
-{% capture document_title %}{% if page.layout == 'work' %}{{ page.title }}{% if page.subtitle %}, {{ page.subtitle }}{% endif %} — {{ site.title }}{% else %}{{ site.author }} — Apps & {{ site.title }}{% endif %}{% endcapture %}
-{% assign share_image = feature.full_image | default: feature.image | prepend: feature.url | absolute_url %}
+{% if page.section == 'apps' %}
+  {% assign feature = site.data.apps.first %}
+  {% assign share_image = feature.image | prepend: '/3d/apps/' | absolute_url %}
+{% else %}
+  {% assign feature = page %}
+  {% if page.layout == 'site' %}
+    {% assign feature = site.pages | where: "layout", "work" | sort: "created" | last %}
+  {% endif %}
+  {% assign share_image = feature.full_image | default: feature.image | prepend: feature.url | absolute_url %}
+{% endif %}
+{% capture document_title %}{% if page.layout == 'work' %}{{ page.title }}{% if page.subtitle %}, {{ page.subtitle }}{% endif %} — {{ site.title }}{% else %}{{ page.title | default: site.title }} — {{ site.author }}{% endif %}{% endcapture %}
 <!doctype html>
 <html lang="en">
 <head>
@@ -20,7 +26,7 @@
   <meta property="og:image" content="{{ share_image | escape }}">
   <meta property="og:image:alt" content="{{ feature.alt | escape }}">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="/3d/gallery.css?v=7">
+  <link rel="stylesheet" href="/3d/gallery.css?v=8">
   <script defer src="/3d/gallery.js?v=6"></script>
   {% if page.views.size > 0 and page.video == nil %}<script defer src="/3d/preview.js"></script>{% endif %}
 </head>
@@ -33,6 +39,28 @@
       <a href="/3d/" class="back"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg> Gallery</a>
     </nav>
   </header>
+  {% else %}
+  <header class="portfolio wrap">
+    <nav class="sections" aria-label="Portfolio">
+      <a class="brand" href="/3d/"{% unless page.section == 'apps' %} aria-current="page"{% endunless %}>
+        <img src="/3d/mark.svg" width="32" height="35" alt="">{{ site.title | escape }}
+      </a>
+      <a class="brand" href="/3d/apps/"{% if page.section == 'apps' %} aria-current="page"{% endif %}>
+        <img src="/3d/apps.svg" width="32" height="35" alt="">Apps
+      </a>
+    </nav>
+    <div class="identity">
+      <span>{{ site.author | escape }}</span>
+      <button type="button" data-dialog="about">About</button>
+    </div>
+  </header>
+  <dialog id="about" aria-labelledby="about-title">
+    <form method="dialog"><button class="close" aria-label="Close">×</button></form>
+    <img alt="" src="/3d/mark.svg" width="36" height="40">
+    <h2 id="about-title">{{ site.author | escape }}</h2>
+    <p>I make apps, short films and interactive 3D scenes.</p>
+    <p>Choose 3D Explorations to watch a film or explore a scene in WebGL. In Apps, each thumbnail takes you to the app’s website.</p>
+  </dialog>
   {% endif %}
   {{ content }}
   <footer class="wrap">
