@@ -5,30 +5,50 @@ layout: site
 {% assign target = page.viewer | default: page.full_image | default: page.image %}
 {% assign action = "View full image" %}
 {% if page.viewer %}{% assign action = "Open scene" %}{% endif %}
+{% if page.video %}{% assign action = "View still" %}{% endif %}
 <main class="wrap">
-  <article aria-labelledby="title" class="work">
+  <article aria-labelledby="title" class="work{% if page.video %} film{% endif %}">
     <div class="copy">
       {% if page.label %}<p class="eyebrow">{{ page.label | escape }}</p>{% endif %}
       <h1 id="title">{{ page.title | escape }}{% if page.subtitle %}<span class="sr">, </span><em>{{ page.subtitle | escape }}</em>{% endif %}</h1>
       <p class="description">{{ page.description | escape }}</p>
       <div class="actions">
+        {% if page.video %}
+        <button type="button" class="open" data-play aria-controls="film" hidden>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path class="play" d="M6 4l13 8-13 8Z"/><path class="pause" d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>
+          <span>Play film</span>
+        </button>
+        <a class="notes" href="{{ target | escape }}">View still
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/></svg>
+        </a>
+        {% else %}
         <a class="open" href="{{ target | escape }}" data-open>{{ action }}
           <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
         </a>
+        {% endif %}
         {% if notes != '' %}<button type="button" class="notes" data-dialog="notes">Scene notes <span aria-hidden="true">+</span></button>{% endif %}
       </div>
     </div>
+    {% if page.video %}
+    <video id="film" class="preview" controls playsinline preload="none" poster="{{ page.image | escape }}"
+      width="{{ page.video_width | default: 1920 }}" height="{{ page.video_height | default: 1080 }}"
+      aria-labelledby="title" src="{{ page.video | escape }}">
+      <a href="{{ page.video | escape }}">Watch the film</a>
+    </video>
+    {% else %}
     <a class="preview" href="{{ target | escape }}" data-open aria-label="{{ action }}">
       <img id="image" alt="{{ page.alt | escape }}" fetchpriority="high" src="{{ page.image | escape }}"{% if page.full_image %} srcset="{{ page.full_image | escape }} 2x"{% endif %}>
       <span class="expand" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/></svg></span>
     </a>
-    {% if page.format or page.resolution %}
+    {% endif %}
+    {% if page.format or page.resolution or page.duration %}
     <dl class="facts">
+      {% if page.duration %}<div><dt>Duration</dt><dd>{{ page.duration | escape }}</dd></div>{% endif %}
       {% if page.format %}<div><dt>Format</dt><dd>{{ page.format | escape }}</dd></div>{% endif %}
       {% if page.resolution %}<div><dt>Resolution</dt><dd>{{ page.resolution | escape }}</dd></div>{% endif %}
     </dl>
     {% endif %}
-    {% if page.views.size > 0 %}
+    {% if page.views.size > 0 and page.video == nil %}
     <div class="strip" role="group" aria-label="Choose a preview" data-viewer="{{ page.viewer | escape }}">
       <button data-pass="final" data-image="{{ page.image | escape }}" data-alt="{{ page.alt | escape }}" data-full="{{ page.full_image | escape }}" aria-pressed="true">
         <img src="{{ page.thumb | default: page.image | escape }}" alt=""><span>{{ page.first_view | default: 'Final' | escape }}</span>

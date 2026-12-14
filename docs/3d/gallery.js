@@ -7,3 +7,23 @@ for (const opener of document.querySelectorAll('[data-dialog]')) {
         event.clientY < r.top || event.clientY > r.bottom)) dialog.close();
   });
 }
+
+const film = document.querySelector('#film');
+if (film) {
+  const control = document.querySelector('[data-play]');
+  const update = () => {
+    control.querySelector('span').textContent = film.ended ? 'Replay film' : film.paused ? 'Play film' : 'Pause film';
+    control.classList.toggle('playing', !film.paused);
+  };
+  for (const event of ['play', 'pause', 'ended']) film.addEventListener(event, update);
+  control.addEventListener('click', async () => {
+    if (!film.paused) return film.pause();
+    try {
+      await film.play();
+    } catch (error) {
+      if (error.name !== 'AbortError') location.href = film.src;
+    }
+  });
+  update();
+  control.hidden = false;
+}

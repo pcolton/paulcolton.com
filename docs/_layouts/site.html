@@ -1,4 +1,4 @@
-{% assign works = site.pages | where: "layout", "work" | sort: "order" | reverse %}
+{% assign works = site.pages | where: "layout", "work" | sort: "created" %}
 {% assign feature = page %}
 {% if page.layout == 'site' %}{% assign feature = works.first %}{% endif %}
 {% capture document_title %}{% if page.layout == 'work' %}{{ page.title }}{% if page.subtitle %}, {{ page.subtitle }}{% endif %} — {{ site.title }}{% else %}{{ site.title }} — {{ site.author }}{% endif %}{% endcapture %}
@@ -20,9 +20,9 @@
   <meta property="og:image" content="{{ share_image | escape }}">
   <meta property="og:image:alt" content="{{ feature.alt | escape }}">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="/3d/gallery.css?v=5">
-  <script defer src="/3d/gallery.js?v=5"></script>
-  {% if page.views.size > 0 %}<script defer src="/3d/preview.js"></script>{% endif %}
+  <link rel="stylesheet" href="/3d/gallery.css?v=6">
+  <script defer src="/3d/gallery.js?v=6"></script>
+  {% if page.views.size > 0 and page.video == nil %}<script defer src="/3d/preview.js"></script>{% endif %}
 </head>
 <body>
   <header class="mast wrap">

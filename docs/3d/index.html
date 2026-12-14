@@ -2,17 +2,20 @@
 layout: site
 description: A collection of 3D scenes and experiments by Paul Colton.
 ---
-{% assign works = site.pages | where: "layout", "work" | sort: "order" | reverse %}
+{% assign works = site.pages | where: "layout", "work" | sort: "created" %}
 <main class="wrap collection">
   <h1 class="sr">Works by {{ site.author | escape }}</h1>
   <div class="grid">
     {% for work in works %}
     <a class="card" href="{{ work.url | escape }}">
-      <img src="{{ work.thumbnail | default: work.image | prepend: work.url | relative_url | escape }}" alt="{{ work.alt | escape }}" {% if forloop.first %}fetchpriority="high"{% else %}loading="lazy"{% endif %}>
+      <img src="{{ work.thumbnail | default: work.image | prepend: work.url | relative_url | escape }}" alt="{{ work.alt | escape }}"
+        {% if work.thumbnail_position %}style="object-position:{{ work.thumbnail_position | escape }}"{% endif %}
+        {% if forloop.first %}fetchpriority="high"{% else %}loading="lazy"{% endif %}>
       <div class="caption">
         <div>
-          <p class="eyebrow">{% if work.label %}{{ work.label | escape }}{% elsif work.viewer %}Interactive scene{% else %}Still image{% endif %}</p>
+          <p class="eyebrow">{% if work.label %}{{ work.label | escape }}{% elsif work.video %}Film{% elsif work.viewer %}Interactive scene{% else %}Still image{% endif %}</p>
           <h2>{{ work.title | escape }}{% if work.subtitle %}, <em>{{ work.subtitle | escape }}</em>{% endif %}</h2>
+          {% if work.created %}<time datetime="{{ work.created | escape }}">{{ work.created | date: "%B %Y" }}</time>{% endif %}
         </div>
         <span class="forward">
           <span class="sr">View previews</span>
@@ -28,5 +31,5 @@ description: A collection of 3D scenes and experiments by Paul Colton.
   <img alt="" src="/3d/mark.svg" width="36" height="40">
   <h2 id="about-title">{{ site.title | escape }}</h2>
   <p>A collection of scenes and experiments by {{ site.author | escape }}, built with code and rendered in 3D.</p>
-  <p>Choose a work to see its previews and notes. Interactive scenes open in a WebGL viewer where you can zoom in and explore the details.</p>
+  <p>Choose a work to watch a film, see the stills or explore an interactive scene in the WebGL viewer.</p>
 </dialog>

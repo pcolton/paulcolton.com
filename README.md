@@ -1,12 +1,12 @@
 # 3D Explorations
 
-[Gallery](https://paulcolton.com/3d/) · [Kyoto previews](https://paulcolton.com/3d/kyoto/preview/) · [Kyoto viewer](https://paulcolton.com/3d/kyoto/)
+[Gallery](https://paulcolton.com/3d/) · [Rover](https://paulcolton.com/3d/rover/) · [Kyoto previews](https://paulcolton.com/3d/kyoto/preview/) · [Kyoto viewer](https://paulcolton.com/3d/kyoto/)
 
 ## Add a work
 
 1. Copy the [template folder](template/) into `docs/3d/` and give the copy a short name such as `morning-mist`. This becomes the address `/3d/morning-mist/`.
 2. Drop a web-ready image into the new folder. Use a simple filename like `cover.jpg`.
-3. Edit [index.md](template/index.md) in the new folder. Keep the two lines of dashes. Enter the title, a short description, the image filename and a description of the image for screen readers. Larger `order` numbers appear first.
+3. Edit [index.md](template/index.md) in the new folder. Keep the two lines of dashes. Enter the title, creation date, a short description, the image filename and a description of the image for screen readers. Use a quoted date in `YYYY-MM-DD` format. The gallery orders works by day, oldest first, and displays the month and year.
 4. Commit the new folder and push it to `main`. Pages generates the card and the preview page automatically. Only add files you want to make public.
 
 A finished example for a single image would look like this.
@@ -18,11 +18,11 @@ title: "Morning Mist"
 description: "Sunrise over a cedar forest after a cold night."
 image: cover.jpg
 alt: "Low clouds wind between dark cedar trees."
-order: 2
+created: "2026-12-15"
 ---
 ```
 
-The card uses a centered 3:2 crop. The preview keeps the full composition. Supply a separate `thumbnail` if you want to choose the crop or use a smaller file in the gallery.
+The card uses a centered 3:2 crop. The preview keeps the full composition. Set `thumbnail_position` to adjust the crop, or supply a separate `thumbnail` to use a smaller file in the gallery.
 
 ## Optional fields
 
@@ -31,6 +31,7 @@ Remove the leading `#` from the fields you need in the template. Paths are relat
 - `subtitle` adds italic text after the title. `label` changes the small heading above it.
 - `format` and `resolution` add details to the preview page.
 - `full_image` points to a larger image, used for high-density displays and the full-size link.
+- For a film, set `video` to a web-ready MP4 in the same folder. Set `video_width`, `video_height` and `duration` to match. The regular `image` becomes the poster, and **View still** opens `full_image` or the poster. See [Rover’s content file](docs/3d/rover/index.md).
 - `viewer` points to an interactive document like `scene.html`. This changes **View full image** to **Open scene**. Use `size_label` for the file size in the notes.
 - `views` adds alternate images to the preview strip. Each needs a unique name and an image. Give each an `alt` description and optionally a smaller `thumb`. The main image appears first, labeled **Final** unless you set `first_view`. With a viewer, the selected pass is sent as a query parameter such as `?view=clay`.
 - Write notes as Markdown below the closing `---` line to add a **Scene notes** button.

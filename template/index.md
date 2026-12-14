@@ -1,19 +1,29 @@
 ---
 layout: work
 title: "Your title"
+# Use the date of the work. The gallery shows month and year, oldest first.
+created: "2026-12-14"
 description: "A short description of the work."
 image: cover.jpg
 alt: "Describe the image for someone who cannot see it."
 
 # Add optional notes below the closing three dashes.
-# Optional details. Higher order values appear first.
-order: 2
+# Optional details
 # subtitle: "After Rain"
 # label: "Scene 002"
 # format: "Still image"
 # resolution: "2048 × 1365"
 # thumbnail: card.jpg
+# thumbnail_position: "50% 50%"
 # full_image: original.jpg
+
+# For a film, use the main image as its poster and supply the video dimensions.
+# video: film.mp4
+# video_width: 1920
+# video_height: 1080
+# duration: "0:47"
+
+# For an interactive scene
 # viewer: scene.html
 # size_label: "13 MB"
 

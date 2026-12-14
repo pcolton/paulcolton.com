@@ -40,6 +40,16 @@ h1 em{display:block;letter-spacing:-.048em;font-size:.925em}
 .notes span{color:var(--accent);line-height:1;font-size:20px;font-weight:300}
 .preview{display:block;position:relative;grid-area:preview;isolation:isolate;border-radius:8px;overflow:hidden;background:#272221}
 .preview img{width:100%;height:auto;aspect-ratio:auto 3/2;max-height:80svh;object-fit:contain}
+video.preview{width:100%;height:auto;max-height:80svh;background:#080808}
+[data-play]{gap:12px}
+[data-play] .icon{fill:currentColor;stroke:none}
+[data-play][hidden],[data-play] .pause,[data-play].playing .play{display:none}
+[data-play].playing .pause{display:block}
+.film .notes .icon{color:var(--accent);font-size:15px}
+@media (min-width:861px){
+  .film{grid-template-areas:"copy preview" "facts preview"}
+  .film .facts{padding-top:22px}
+}
 .expand{position:absolute;display:grid;place-items:center;right:16px;bottom:16px;width:40px;height:40px;border-radius:50%;background:#1513129c;backdrop-filter:blur(12px);border:1px solid #ffffff3b;font-size:17px}
 .facts{grid-area:facts;display:flex;align-items:center;gap:clamp(36px,4vw,70px);border-top:1px solid var(--rule);align-self:stretch}
 dt{color:var(--faint);font-size:10px}
@@ -88,6 +98,7 @@ dialog a{display:inline-block;color:var(--accent);margin-top:7px;font-size:15px}
   .work{grid-template-columns:1fr;gap:19px}
   .copy{display:contents}
   .work{grid-template-areas:"number" "title" "preview" "strip" "actions" "description" "facts"}
+  .film{grid-template-areas:"number" "title" "preview" "actions" "description" "facts"}
   .copy .eyebrow{grid-area:number}
   h1{grid-area:title;font-size:clamp(35px,8.7vw,72px);line-height:1.08;margin:-8px 0 4px}
   h1 .sr{position:static;width:auto;height:auto;clip-path:none}
@@ -134,6 +145,7 @@ dialog a{display:inline-block;color:var(--accent);margin-top:7px;font-size:15px}
 .caption{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:clamp(18px,2.4vw,27px)}
 .caption h2{font-size:clamp(28px,calc(19px + 2.2vw),44px);line-height:1.15;letter-spacing:-.043em;margin-top:9px}
 .caption em{margin-left:.03em}
+.caption time{display:block;color:var(--muted);font-size:13px;letter-spacing:.015em;margin-top:8px}
 .forward{flex:none;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;border:1px solid #81615a;color:var(--accent);font-size:21px}
 nav a,nav button{min-height:44px;margin-block:-6px}
 .notes{min-height:44px}

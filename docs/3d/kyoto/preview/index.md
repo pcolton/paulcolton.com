@@ -1,6 +1,6 @@
 ---
 layout: work
-order: 1
+created: "2026-12-14"
 label: Scene 001
 title: Kyoto
 subtitle: After Rain
