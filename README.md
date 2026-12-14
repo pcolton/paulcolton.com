@@ -2,7 +2,11 @@
 
 [Gallery](https://paulcolton.com/3d/) · [Rover](https://paulcolton.com/3d/rover/) · [Kyoto previews](https://paulcolton.com/3d/kyoto/preview/) · [Kyoto viewer](https://paulcolton.com/3d/kyoto/)
 
-## Add a work
+## Add an app
+
+Put its thumbnail in `docs/3d/apps/` and add a name, website URL and image filename to [apps.yml](docs/_data/apps.yml). Apps appear above the 3D gallery in the order listed. Each thumbnail links directly to the app’s site. Use `position` to adjust the crop if needed.
+
+## Add a 3D work
 
 1. Copy the [template folder](template/) into `docs/3d/` and give the copy a short name such as `morning-mist`. This becomes the address `/3d/morning-mist/`.
 2. Drop a web-ready image into the new folder. Use a simple filename like `cover.jpg`.

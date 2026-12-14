@@ -1,7 +1,7 @@
 {% assign works = site.pages | where: "layout", "work" | sort: "created" | reverse %}
 {% assign feature = page %}
 {% if page.layout == 'site' %}{% assign feature = works.first %}{% endif %}
-{% capture document_title %}{% if page.layout == 'work' %}{{ page.title }}{% if page.subtitle %}, {{ page.subtitle }}{% endif %} — {{ site.title }}{% else %}{{ site.title }} — {{ site.author }}{% endif %}{% endcapture %}
+{% capture document_title %}{% if page.layout == 'work' %}{{ page.title }}{% if page.subtitle %}, {{ page.subtitle }}{% endif %} — {{ site.title }}{% else %}{{ site.author }} — Apps & {{ site.title }}{% endif %}{% endcapture %}
 {% assign share_image = feature.full_image | default: feature.image | prepend: feature.url | absolute_url %}
 <!doctype html>
 <html lang="en">
@@ -20,22 +20,20 @@
   <meta property="og:image" content="{{ share_image | escape }}">
   <meta property="og:image:alt" content="{{ feature.alt | escape }}">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="/3d/gallery.css?v=6">
+  <link rel="stylesheet" href="/3d/gallery.css?v=7">
   <script defer src="/3d/gallery.js?v=6"></script>
   {% if page.views.size > 0 and page.video == nil %}<script defer src="/3d/preview.js"></script>{% endif %}
 </head>
 <body>
+  {% if page.layout == 'work' %}
   <header class="mast wrap">
     <a class="brand" href="/3d/"><img src="/3d/mark.svg" width="32" height="35" alt="">{{ site.title | escape }}</a>
     <span class="byline">{{ site.author | escape }}</span>
     <nav aria-label="Site">
-      {% if page.layout == 'work' %}
       <a href="/3d/" class="back"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg> Gallery</a>
-      {% else %}
-      <button type="button" data-dialog="about">About</button>
-      {% endif %}
     </nav>
   </header>
+  {% endif %}
   {{ content }}
   <footer class="wrap">
     <small>© {{ site.author | escape }}</small>

@@ -1,0 +1,8 @@
+- name: Kevin the Pig
+  url: https://kevinthepig.com/
+  image: kevin-the-pig.webp
+
+- name: So Excited
+  url: https://soexcitedapp.com/
+  image: so-excited.webp
+  position: "50% 36%"
