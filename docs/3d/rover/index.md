@@ -14,3 +14,11 @@ video_height: 858
 duration: "0:47"
 resolution: 2048 × 858
 ---
+
+This film began as a still of Rover 07 arriving at Station Seven. Look for that same composition about 35 seconds in, just before the camera rises above the rover.
+
+I built the **14.4-meter** rover in Sculta and used BoneDry to work out how the two hydraulic cylinders lower the blade. Each of the eight wheels follows the terrain independently.
+
+Watch the grit behind the wheels. In Blender, I timed each spray to the moment a tread hits the ground. The grains fall back in long arcs under lunar gravity.
+
+The rover travels just **84 meters**. In the final **24 seconds**, the camera pulls back in one continuous shot, from the pilots’ windshield to nearly **20,000 kilometers** away. The glint at the end marks the same spot as the flash at the start.
