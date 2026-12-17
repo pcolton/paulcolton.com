@@ -49,6 +49,15 @@ Pages builds `docs/` with Jekyll. For a local preview with Jekyll 3.10 installed
 
 C++ generated the Kyoto models and Blender Cycles rendered the frame at 2048 × 1365. The WebGL 2 viewer draws about 699,000 visible triangles from a fixed camera. Scroll or pinch to zoom, drag to pan, use **1–4** to switch views, **0** to fit and **F** to toggle fullscreen where available.
 
-To refresh Kyoto, put the standalone `Kyoto.html` in a sibling folder named `Kyoto` and run `node tools/prepare-viewer.mjs`. The script adds navigation to the preview page and links to individual passes. The modeling project and its source maps stay outside the published site.
+### Refresh the Kyoto viewers
 
-To refresh the walkthrough, put `Kyoto-Walk.html` in the same sibling folder and run `node tools/prepare-walkthrough.mjs`. The script writes the viewer and its binary assets to `docs/3d/kyoto/walkthrough/`. Only opening the walkthrough downloads those assets.
+The website checkout is at `~/Development/paulcolton.com/`. The two standalone HTML files live in `~/Development/3DModelling/Kyoto/`. Both tools look there first, relative to the checkout. They also support a `Kyoto/` folder directly beside the repository if the project directory is absent.
+
+Run the command for the viewer you changed from the website root.
+
+| Command | Source | Site output |
+| --- | --- | --- |
+| `node tools/prepare-viewer.mjs` | `Kyoto.html` | `docs/3d/kyoto/index.html` |
+| `node tools/prepare-walkthrough.mjs` | `Kyoto-Walk.html` | `docs/3d/kyoto/walkthrough/` |
+
+Both viewers link back to the preview page. The static viewer preserves the selected pass. The walkthrough downloads its binary assets only when opened. The Blender project, original maps and experimental `Kyoto-WebGL.html` remain outside the published site.

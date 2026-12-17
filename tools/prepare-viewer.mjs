@@ -1,8 +1,9 @@
-// Run with Node.js after rebuilding the standalone viewer in the sibling Kyoto directory.
+// Run with Node.js after rebuilding the standalone viewer in the Kyoto project.
 // Keep its embedded light map, geometry and shaders intact.
 import { readFile, mkdir, writeFile } from 'node:fs/promises';
+import { kyotoSource } from './kyoto-source.mjs';
 
-const source = new URL('../../Kyoto/Kyoto.html', import.meta.url);
+const source = kyotoSource('Kyoto.html');
 const destination = new URL('../docs/3d/kyoto/index.html', import.meta.url);
 const domain = (await readFile(new URL('../docs/CNAME', import.meta.url), 'utf8')).trim();
 if (!/^[a-z0-9.-]+$/i.test(domain)) throw new Error('Invalid public domain in docs/CNAME');

@@ -1,10 +1,11 @@
 // Package the standalone Kyoto walkthrough for Pages. Only this viewer requests
 // its assets. Keep the offline copy and the original static viewer intact.
 import { readFile, mkdir, writeFile } from 'node:fs/promises';
+import { kyotoSource } from './kyoto-source.mjs';
 import { createHash } from 'node:crypto';
 
 const root = new URL('../docs/3d/kyoto/walkthrough/', import.meta.url);
-const source = new URL('../../Kyoto/Kyoto-Walk.html', import.meta.url);
+const source = kyotoSource('Kyoto-Walk.html');
 let html = await readFile(source, 'utf8');
 const files = new Map();
 
