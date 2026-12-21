@@ -2,7 +2,7 @@
 layout: work
 created: "2026-12-20"
 label: Scene 003
-title: The Last Parcel
+title: Holidays
 description: A strand of lights trails across the rug. On the workbench, the scissors and a spool of ribbon are still out.
 image: preview.webp
 thumbnail: thumbnail.webp
@@ -28,4 +28,4 @@ I wrote a C++ program to lay out the room, fill the bookcase and draw the patter
 
 Counting repeated objects, the scene has about **23.5 million triangles**. I combined 109 Cargo materials and their 4K textures with 36 custom materials.
 
-Octane X took **5 minutes 10 seconds** to render the final image on an Apple M5 Ultra, with up to 320 samples per pixel.
+I rendered both views in Octane X with up to **320 samples per pixel**.
