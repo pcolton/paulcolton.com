@@ -54,4 +54,4 @@ I built Manta with Codex in Plasticity and animated it in Blender. The finished 
 
 The rig has **244 pivots** and **40 moving cables**. Testing the 153 transitions between 18 poses turned up a problem with the hand. On nine moves the thumb clipped the index finger. Giving the thumb a head start of just **one degree** cleared it.
 
-**Fog** uses the same model and rig. The cannon flares, dims for a moment, then fires until the beam fills the frame.
+**Fog** uses the same model and rig. The cannon flares, dims for a moment, then fires until the beam fills the frame. I made this film with Claude Opus.
