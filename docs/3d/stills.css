@@ -1,0 +1,19 @@
+/* Keep the film controls available while browsing its stills. */
+@media (min-width:861px){
+  .film.with-stills{grid-template-areas:"copy preview" "facts strip"}
+}
+@media (max-width:860px){
+  .film.with-stills{grid-template-areas:"number" "title" "preview" "strip" "actions" "description" "facts"}
+}
+.stills a{display:grid;gap:8px;font-size:clamp(12px,1vw,15px);color:var(--muted)}
+.stills img{aspect-ratio:3/2;opacity:.9}
+.stills a:is(:hover,:focus-visible){color:var(--accent)}
+.stills a:is(:hover,:focus-visible) img{opacity:1}
+#still{width:min(94vw,125svh,1480px);padding:0;overflow:hidden}
+#still a{display:block;margin:0}
+#still img{width:100%;height:auto;max-height:80svh;object-fit:contain;background:#101010}
+#still .controls{display:flex;align-items:center;justify-content:space-between;padding:6px 12px;gap:10px}
+#still .controls button{min-width:44px;min-height:44px;font-size:22px}
+#still .controls button:hover{color:var(--accent)}
+#still .controls strong{flex:1;font-weight:500;letter-spacing:-.01em}
+#still .controls small{color:var(--muted);font-variant-numeric:tabular-nums}

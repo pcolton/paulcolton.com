@@ -1,0 +1,18 @@
+    <div class="strip stills" role="group" aria-label="Engineering stills">
+      {% for still in page.stills %}
+      <a href="{{ still.image | escape }}" aria-haspopup="dialog">
+        <img src="{{ still.thumb | escape }}" alt="{{ still.alt | escape }}">
+        <span>{{ still.name | escape }}</span>
+      </a>
+      {% endfor %}
+    </div>
+    <dialog id="still" aria-labelledby="still-title">
+      <a aria-label="Open full-size still"><img alt=""></a>
+      <form class="controls" method="dialog">
+        <button type="button" data-step="-1" aria-label="Previous still">←</button>
+        <strong id="still-title" aria-live="polite"></strong>
+        <small></small>
+        <button type="button" data-step="1" aria-label="Next still">→</button>
+        <button aria-label="Close still">×</button>
+      </form>
+    </dialog>

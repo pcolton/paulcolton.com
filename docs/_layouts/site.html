@@ -29,6 +29,10 @@
   <link rel="stylesheet" href="/3d/gallery.css?v=9">
   <script defer src="/3d/gallery.js?v=6"></script>
   {% if page.views.size > 0 and page.video == nil %}<script defer src="/3d/preview.js"></script>{% endif %}
+  {% if page.video and page.stills.size > 0 %}
+  <link rel="stylesheet" href="/3d/stills.css">
+  <script type="module" src="/3d/stills.js"></script>
+  {% endif %}
 </head>
 <body>
   {% if page.layout == 'work' %}
