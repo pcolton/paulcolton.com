@@ -1,0 +1,21 @@
+/* A work with several films shares one player. */
+@media (min-width:861px){
+  .film.with-films{grid-template-areas:"copy preview" "facts films"}
+  .film.with-films.with-stills{grid-template-areas:"copy preview" "facts films" ". strip"}
+}
+@media (max-width:860px){
+  .film.with-films{grid-template-areas:"number" "title" "preview" "films" "actions" "description" "facts"}
+  .film.with-films.with-stills{grid-template-areas:"number" "title" "preview" "films" "actions" "description" "strip" "facts"}
+}
+.films{grid-area:films;display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:clamp(12px,1.1vw,20px)}
+.films a{display:flex;align-items:center;gap:14px;padding:8px;border:1px solid var(--rule);border-radius:8px;color:var(--muted)}
+.films img{width:clamp(64px,7vw,104px);aspect-ratio:2/1;object-fit:cover;border-radius:4px;opacity:.72}
+.films strong{display:block;font-size:15px;font-weight:550;letter-spacing:-.01em}
+.films small{display:block;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.films [aria-current]{border-color:var(--accent);color:var(--ink)}
+.films [aria-current] img{opacity:1}
+.facts [hidden]{display:none}
+@media (hover:hover){
+  .films a:hover{color:var(--accent)}
+  .films a:hover img{opacity:1}
+}

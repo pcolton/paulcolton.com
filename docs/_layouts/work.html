@@ -8,7 +8,7 @@ layout: site
 {% assign second_action = page.second_viewer_label | default: "WebGL Walkthrough" %}
 {% if page.video %}{% assign action = "View still" %}{% endif %}
 <main class="wrap">
-  <article aria-labelledby="title" class="work{% if page.video %} film{% if page.stills.size > 0 %} with-stills{% endif %}{% endif %}">
+  <article aria-labelledby="title" class="work{% if page.video %} film{% if page.stills.size > 0 %} with-stills{% endif %}{% if page.films.size > 0 %} with-films{% endif %}{% endif %}">
     <div class="copy">
       {% if page.label %}<p class="eyebrow">{{ page.label | escape }}</p>{% endif %}
       <h1 id="title">{{ page.title | escape }}{% if page.subtitle %}<span class="sr">, </span><em>{{ page.subtitle | escape }}</em>{% endif %}</h1>
@@ -19,7 +19,7 @@ layout: site
           <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path class="play" d="M6 4l13 8-13 8Z"/><path class="pause" d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>
           <span>Play film</span>
         </button>
-        <a class="notes" href="{{ target | escape }}">View still
+        <a class="notes" href="{{ target | escape }}" data-view-still>View still
           <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/></svg>
         </a>
         {% else %}
@@ -51,10 +51,13 @@ layout: site
     {% endif %}
     {% if page.format or page.resolution or page.duration %}
     <dl class="facts">
-      {% if page.duration %}<div><dt>Duration</dt><dd>{{ page.duration | escape }}</dd></div>{% endif %}
-      {% if page.format %}<div><dt>Format</dt><dd>{{ page.format | escape }}</dd></div>{% endif %}
-      {% if page.resolution %}<div><dt>Resolution</dt><dd>{{ page.resolution | escape }}</dd></div>{% endif %}
+      {% if page.duration %}<div><dt>Duration</dt><dd data-fact="duration">{{ page.duration | escape }}</dd></div>{% endif %}
+      {% if page.format %}<div><dt>Format</dt><dd data-fact="format">{{ page.format | escape }}</dd></div>{% endif %}
+      {% if page.resolution %}<div><dt>Resolution</dt><dd data-fact="resolution">{{ page.resolution | escape }}</dd></div>{% endif %}
     </dl>
+    {% endif %}
+    {% if page.video and page.films.size > 0 %}
+    {% include films.html %}
     {% endif %}
     {% if page.video and page.stills.size > 0 %}
     {% include stills.html %}
@@ -77,9 +80,9 @@ layout: site
 <dialog id="notes" aria-labelledby="notes-title">
   <form method="dialog"><button class="close" aria-label="Close">×</button></form>
   {% if page.label %}<p class="eyebrow">{{ page.label | escape }}</p>{% endif %}
-  <h2 id="notes-title">{{ page.title | escape }}{% if page.subtitle %}, <em>{{ page.subtitle | escape }}</em>{% endif %}</h2>
+  <h2 id="notes-title">{{ page.title | escape }}{% if page.subtitle and page.films == nil %}, <em>{{ page.subtitle | escape }}</em>{% endif %}</h2>
   {{ content }}
-  <a href="{{ target | escape }}" data-open>{{ action | escape }}{% if page.size_label %} · {{ page.size_label | escape }}{% endif %} ↗</a>
+  <a href="{{ target | escape }}" data-open{% if page.video %} data-view-still{% endif %}>{{ action | escape }}{% if page.size_label %} · {{ page.size_label | escape }}{% endif %} ↗</a>
   {% if page.second_viewer and page.video == nil %}
   <a href="{{ page.second_viewer | escape }}">{{ second_action | escape }}{% if page.second_size_label %} · {{ page.second_size_label | escape }}{% endif %} ↗</a>
   {% endif %}

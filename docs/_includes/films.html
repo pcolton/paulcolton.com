@@ -1,0 +1,21 @@
+    {% assign first_name = page.first_film | default: page.subtitle | default: page.title %}
+    <div class="films" role="group" aria-label="Choose a film">
+      <a href="{{ page.video | escape }}" aria-current="true" data-film="{{ first_name | slugify }}"
+        data-name="{{ first_name | escape }}" data-description="{{ page.description | escape }}"
+        data-poster="{{ page.image | escape }}" data-still="{{ page.full_image | default: page.image | escape }}"
+        data-width="{{ page.video_width | default: 1920 }}" data-height="{{ page.video_height | default: 1080 }}"
+        data-duration="{{ page.duration | escape }}" data-format="{{ page.format | escape }}" data-resolution="{{ page.resolution | escape }}">
+        <img src="{{ page.thumbnail | default: page.image | escape }}" alt="">
+        <span><strong>{{ first_name | escape }}</strong>{% if page.duration %} <small>{{ page.duration | escape }}</small>{% endif %}</span>
+      </a>
+      {% for film in page.films %}
+      <a href="{{ film.video | escape }}" data-film="{{ film.name | slugify }}"
+        data-name="{{ film.name | escape }}" data-description="{{ film.description | default: page.description | escape }}"
+        data-poster="{{ film.image | escape }}" data-still="{{ film.full_image | default: film.image | escape }}"
+        data-width="{{ film.video_width | default: 1920 }}" data-height="{{ film.video_height | default: 1080 }}"
+        data-duration="{{ film.duration | escape }}" data-format="{{ film.format | escape }}" data-resolution="{{ film.resolution | escape }}">
+        <img src="{{ film.thumbnail | default: film.image | escape }}" alt="">
+        <span><strong>{{ film.name | escape }}</strong>{% if film.duration %} <small>{{ film.duration | escape }}</small>{% endif %}</span>
+      </a>
+      {% endfor %}
+    </div>

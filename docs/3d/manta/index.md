@@ -1,7 +1,7 @@
 ---
 layout: work
 created: "2026-12-22"
-label: Short film
+label: Short films
 title: Manta
 subtitle: Wake
 description: A row of amber lights flickers on. Gears turn, pistons extend, and a hand curls out of the dark. Then the cannon lights up.
@@ -14,6 +14,17 @@ video_width: 2560
 video_height: 1280
 duration: "0:40"
 resolution: 2560 × 1280
+films:
+  - name: Fog
+    description: Manta rolls out of the fog, turns toward the camera and raises the cannon. Then it fires. Contains a bright flash.
+    image: fog-poster.webp
+    thumbnail: fog-thumb.webp
+    full_image: fog-still.webp
+    video: fog.mp4
+    video_width: 1920
+    video_height: 960
+    duration: "0:22"
+    resolution: 1920 × 960
 stills:
   - name: Turn
     image: turn.webp
@@ -42,3 +53,5 @@ Zoom in on **Braid**. Each black sleeve has 48 interwoven strips, half winding i
 I built Manta with Codex in Plasticity and animated it in Blender. The finished model stands **6.55 meters** tall and contains **10,164 solids**. The base render mesh has **141.6 million triangles**.
 
 The rig has **244 pivots** and **40 moving cables**. Testing the 153 transitions between 18 poses turned up a problem with the hand. On nine moves the thumb clipped the index finger. Giving the thumb a head start of just **one degree** cleared it.
+
+**Fog** uses the same model and rig. The cannon flares, dims for a moment, then fires until the beam fills the frame.

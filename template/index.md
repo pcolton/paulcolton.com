@@ -22,6 +22,17 @@ alt: "Describe the image for someone who cannot see it."
 # video_width: 1920
 # video_height: 1080
 # duration: "0:47"
+# Optional extra films on the same page. The film above comes first.
+# first_film: "Morning"
+# films:
+#   - name: Evening
+#     description: "A short description of this film."
+#     image: evening-poster.jpg
+#     video: evening.mp4
+#     video_width: 1920
+#     video_height: 1080
+#     duration: "0:22"
+#     resolution: "1920 × 1080"
 
 # For an interactive scene
 # viewer: scene.html

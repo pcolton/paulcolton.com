@@ -15,7 +15,7 @@ if (film) {
     control.querySelector('span').textContent = film.ended ? 'Replay film' : film.paused ? 'Play film' : 'Pause film';
     control.classList.toggle('playing', !film.paused);
   };
-  for (const event of ['play', 'pause', 'ended']) film.addEventListener(event, update);
+  for (const event of ['play', 'pause', 'ended', 'emptied']) film.addEventListener(event, update);
   control.addEventListener('click', async () => {
     if (!film.paused) return film.pause();
     try {

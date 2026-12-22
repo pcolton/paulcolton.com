@@ -27,11 +27,15 @@
   <meta property="og:image:alt" content="{{ feature.alt | escape }}">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="/3d/gallery.css?v=9">
-  <script defer src="/3d/gallery.js?v=6"></script>
+  <script defer src="/3d/gallery.js?v=7"></script>
   {% if page.views.size > 0 and page.video == nil %}<script defer src="/3d/preview.js"></script>{% endif %}
   {% if page.video and page.stills.size > 0 %}
   <link rel="stylesheet" href="/3d/stills.css">
   <script type="module" src="/3d/stills.js"></script>
+  {% endif %}
+  {% if page.video and page.films.size > 0 %}
+  <link rel="stylesheet" href="/3d/films.css">
+  <script type="module" src="/3d/films.js"></script>
   {% endif %}
 </head>
 <body>
