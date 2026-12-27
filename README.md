@@ -4,7 +4,7 @@
 
 ## Add an app or game
 
-Put its thumbnail in `docs/3d/apps/` or `docs/3d/games/`, and add a name, short label, website URL, image filename and alt text to [apps.yml](docs/_data/apps.yml) or [games.yml](docs/_data/games.yml). The [Apps](https://paulcolton.com/3d/apps/) and [Games](https://paulcolton.com/3d/games/) tabs show items in the order listed, and each thumbnail links directly to the item’s site. Use `position` to adjust the crop if needed. Update the `description` in the section’s `index.html` too, since link previews use it. The homepage always opens on 3D Explorations.
+Put its thumbnail in `docs/3d/apps/` or `docs/3d/games/`, and add a name, short label, website URL, image filename and alt text to [apps.yml](docs/_data/apps.yml) or [games.yml](docs/_data/games.yml). The [Apps](https://paulcolton.com/3d/apps/) and [Games](https://paulcolton.com/3d/games/) tabs show items in the order listed, and each thumbnail links directly to the item’s site. Use `position` to adjust the crop if needed. Set `app_store` to an App Store address to show Apple’s badge under the card, once the app is released. Set `coming_soon` to a store name, such as `Steam`, to show “Coming soon to Steam” beside it. Update the `description` in the section’s `index.html` too, since link previews use it. The homepage always opens on 3D Explorations.
 
 ## Add a 3D work
 

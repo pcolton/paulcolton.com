@@ -1,5 +1,6 @@
 - name: So Excited
   label: Event countdowns
   url: https://soexcitedapp.com/
+  app_store: https://apps.apple.com/app/id6816685893
   image: so-excited.webp
   alt: A stitched wallet of countdown tickets and the next trip to Lisbon.

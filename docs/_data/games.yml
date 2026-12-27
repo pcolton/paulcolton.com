@@ -1,5 +1,7 @@
 - name: Kevin the Pig
   label: Fidget toy
   url: https://kevinthepig.com/
+  app_store: https://apps.apple.com/app/id6817405741
+  coming_soon: Steam
   image: kevin-the-pig.webp
   alt: Kevin flies over a patchwork of fields on a paper plane.

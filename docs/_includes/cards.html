@@ -3,7 +3,8 @@
   <h1 class="sr">{{ page.title | escape }} by {{ site.author | escape }}</h1>
   <div class="grid">
     {% for item in site.data[page.section] %}
-    <a class="card app-link" href="{{ item.url | escape }}">
+    <article class="card">
+    <a class="app-link" href="{{ item.url | escape }}">
       <img src="/3d/{{ page.section }}/{{ item.image | escape }}" alt="{{ item.alt | escape }}"
         {% if item.position %}style="object-position:{{ item.position | escape }}"{% endif %}>
       <div class="caption">
@@ -17,6 +18,13 @@
         </span>
       </div>
     </a>
+    {% if item.app_store or item.coming_soon %}
+    <div class="stores">
+      {% if item.app_store %}<a href="{{ item.app_store | escape }}"><img src="/3d/app-store-badge.svg" width="132" height="44" alt="Download {{ item.name | escape }} on the App Store"></a>{% endif %}
+      {% if item.coming_soon %}<p class="soon">Coming soon to <strong>{{ item.coming_soon | escape }}</strong></p>{% endif %}
+    </div>
+    {% endif %}
+    </article>
     {% endfor %}
   </div>
 </main>

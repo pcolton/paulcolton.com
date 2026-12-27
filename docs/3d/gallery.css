@@ -161,13 +161,19 @@ dialog a{display:inline-block;color:var(--accent);margin-top:7px;font-size:15px}
 .caption h2{font-size:clamp(28px,calc(19px + 2.2vw),44px);line-height:1.15;letter-spacing:-.043em;margin-top:9px}
 .caption em{margin-left:.03em}
 .caption time,.domain{display:block;color:var(--muted);font-size:13px;letter-spacing:.015em;margin-top:8px}
+.app-link{display:block}
+/* Apple's badge stays unmodified, at least 40px high, with a quarter of its height clear around it. */
+.stores{display:flex;flex-wrap:wrap;gap:14px;margin-top:22px}
+.card .stores img{width:auto;height:44px;aspect-ratio:auto;border-radius:0}
+.soon{display:flex;flex-direction:column;justify-content:center;height:44px;padding-inline:14px;border:1px solid var(--rule);border-radius:7px;color:var(--muted);font-size:11px;line-height:1.2}
+.soon strong{color:var(--ink);font-size:17px;font-weight:570;letter-spacing:-.02em;line-height:1.1}
 .forward{flex:none;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;border:1px solid #81615a;color:var(--accent);font-size:21px}
 nav a,nav button{min-height:44px;margin-block:-6px}
 .notes{min-height:44px}
 nav .back{color:var(--accent);font-size:15px;gap:8px}
 nav .back .icon{font-size:17px}
 @media (hover:hover){
-  .card:hover .forward{color:#1b1413;background:var(--accent);border-color:var(--accent)}
+  a.card:hover .forward,.app-link:hover .forward{color:#1b1413;background:var(--accent);border-color:var(--accent)}
   .identity button:hover,.sections .brand:hover{color:var(--accent)}
 }
 @media (prefers-reduced-motion:no-preference){
