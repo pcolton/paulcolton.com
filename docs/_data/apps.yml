@@ -4,3 +4,10 @@
   app_store: https://apps.apple.com/app/id6816685893
   image: so-excited.webp
   alt: A stitched wallet of countdown tickets and the next trip to Lisbon.
+
+- name: Kinotome
+  label: Mac video editor
+  url: https://kinotome.com/
+  coming_soon: Mac App Store
+  image: kinotome.webp
+  alt: A film of a mechanical watch open in Kinotome, split into two clips on the timeline.
