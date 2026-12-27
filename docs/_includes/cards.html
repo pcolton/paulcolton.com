@@ -1,0 +1,22 @@
+{% comment %} Cards for a section page. Reads _data/<section>.yml and images from /3d/<section>/. {% endcomment %}
+<main class="wrap collection">
+  <h1 class="sr">{{ page.title | escape }} by {{ site.author | escape }}</h1>
+  <div class="grid">
+    {% for item in site.data[page.section] %}
+    <a class="card app-link" href="{{ item.url | escape }}">
+      <img src="/3d/{{ page.section }}/{{ item.image | escape }}" alt="{{ item.alt | escape }}"
+        {% if item.position %}style="object-position:{{ item.position | escape }}"{% endif %}>
+      <div class="caption">
+        <div>
+          {% if item.label %}<p class="eyebrow">{{ item.label | escape }}</p>{% endif %}
+          <h2>{{ item.name | escape }}</h2>
+          <span class="domain">{{ item.url | split: '/' | last | escape }}</span>
+        </div>
+        <span class="forward" aria-hidden="true">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg>
+        </span>
+      </div>
+    </a>
+    {% endfor %}
+  </div>
+</main>

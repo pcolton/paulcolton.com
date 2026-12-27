@@ -189,9 +189,10 @@ nav .back .icon{font-size:17px}
   .identity button{font-size:13px}
   nav .back{font-size:14px}
 }
+/* Three tabs and About only fit on a phone without the icons. */
+@media (max-width:480px){
+  .sections .brand img{display:none}
+}
 @media (max-width:360px){
-  .sections{gap:14px}
-  .sections .brand{gap:6px}
-  .sections .brand img{width:22px;height:24px}
   .identity button{font-size:12px}
 }

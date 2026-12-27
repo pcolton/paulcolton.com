@@ -1,9 +1,3 @@
-- name: Kevin the Pig
-  label: Fidget toy
-  url: https://kevinthepig.com/
-  image: kevin-the-pig.webp
-  alt: Kevin flies over a patchwork of fields on a paper plane.
-
 - name: So Excited
   label: Event countdowns
   url: https://soexcitedapp.com/
