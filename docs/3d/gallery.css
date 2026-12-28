@@ -137,6 +137,9 @@ dialog a{display:inline-block;color:var(--accent);margin-top:7px;font-size:15px}
 .caption em{margin-left:.03em}
 .caption time,.domain{display:block;color:var(--muted);font-size:13px;letter-spacing:.015em;margin-top:8px}
 .app-link{display:block}
+/* The same corners as the panels on soexcitedapp.com. */
+.apps .app-link>img{border-radius:32px}
+@media (max-width:900px){.apps .app-link>img{border-radius:26px}}
 /* Apple's badge stays unmodified, at least 40px high, with a quarter of its height clear around it. */
 .stores{display:flex;flex-wrap:wrap;gap:14px;margin-top:22px}
 .card .stores img{width:auto;height:44px;aspect-ratio:auto;border-radius:0}

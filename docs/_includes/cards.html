@@ -1,5 +1,5 @@
 {% comment %} Cards for a section page. Reads _data/<section>.yml and images from /3d/<section>/. {% endcomment %}
-<main class="wrap collection">
+<main class="wrap collection {{ page.section }}">
   <h1 class="sr">{{ page.title | escape }} by {{ site.author | escape }}</h1>
   <div class="grid">
     {% for item in site.data[page.section] %}
