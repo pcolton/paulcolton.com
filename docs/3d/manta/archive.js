@@ -29,7 +29,6 @@ $('prev').onclick = () => feature(-1);
 $('forward').onclick = () => feature(1);
 $('watch').onclick = () => openItem(findWork(features[slide]), true);
 $('read').onclick = () => openItem(findWork(features[slide]));
-$('about').onclick = () => $('story').showModal();
 $('story').querySelector('.exit').onclick = () => $('story').close();
 feature(0);
 
@@ -192,11 +191,11 @@ viewer.onkeydown = event => {
     advance(event.key === 'ArrowLeft' ? -1 : 1);
   }
 };
-for (const dialog of [viewer, $('story')]) dialog.onclick = event => {
-  if (event.target !== dialog) return;
-  const r = dialog.getBoundingClientRect();
+viewer.onclick = event => {
+  if (event.target !== viewer) return;
+  const r = viewer.getBoundingClientRect();
   if (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom)
-    dialog === viewer ? dismiss() : dialog.close();
+    dismiss();
 };
 window.addEventListener('popstate', route);
 route();

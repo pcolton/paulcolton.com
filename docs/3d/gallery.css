@@ -141,18 +141,7 @@ dialog a{display:inline-block;color:var(--accent);margin-top:7px;font-size:15px}
 }
 @media (max-width:360px){.brand{font-size:15px}nav{gap:9px;font-size:12px}.actions{gap:13px}.notes{font-size:13px}.open{padding-inline:15px}}
 
-/* Both portfolio sections use native links and the same gallery layout. */
-.portfolio,.identity{display:flex;align-items:center}
-.portfolio{justify-content:space-between;border-bottom:1px solid var(--rule)}
-.sections{margin-left:0;gap:clamp(28px,3vw,54px)}
-.sections .brand{position:relative;margin:0;padding-block:clamp(21px,3vh,36px);gap:11px;white-space:nowrap;color:var(--muted)}
-.sections .brand img{top:0}
-.sections .brand[aria-current]{color:var(--ink)}
-.sections .brand[aria-current]:after{content:"";position:absolute;bottom:-1px;left:0;right:0;height:2px;background:var(--accent)}
-.sections .brand:not([aria-current]) img{opacity:.68}
-.identity{gap:21px;color:var(--muted);font-size:15px}
-.identity button{display:flex;align-items:center;gap:21px;color:var(--ink);min-height:44px;font-size:14px;font-weight:500}
-.identity button:before{content:"";width:1px;height:18px;background:var(--rule)}
+/* Gallery cards */
 .collection{gap:0}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:clamp(32px,4vw,70px)}
 .card{display:block;min-width:0}
@@ -175,7 +164,6 @@ nav .back{color:var(--accent);font-size:15px;gap:8px}
 nav .back .icon{font-size:17px}
 @media (hover:hover){
   a.card:hover .forward,.app-link:hover .forward{color:#1b1413;background:var(--accent);border-color:var(--accent)}
-  .identity button:hover,.sections .brand:hover{color:var(--accent)}
 }
 @media (prefers-reduced-motion:no-preference){
   .forward{transition:background-color .18s,color .18s,border-color .18s}
@@ -190,12 +178,5 @@ nav .back .icon{font-size:17px}
   .caption h2{font-size:clamp(26px,8.5vw,41px)}
   .forward{width:40px;height:40px;font-size:19px}
   .card img{border-radius:5px}
-  .sections{gap:clamp(16px,5vw,28px)}
-  .sections .brand{padding-block:20px;gap:7px}
-  .identity span,.identity button:before{display:none}
-  .identity button{font-size:13px}
   nav .back{font-size:14px}
-}
-@media (max-width:360px){
-  .identity button{font-size:12px}
 }

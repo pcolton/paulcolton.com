@@ -28,7 +28,8 @@
   <meta property="og:image" content="{{ share_image | escape }}">
   <meta property="og:image:alt" content="{{ feature.alt | escape }}">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="/3d/gallery.css?v=13">
+  <link rel="stylesheet" href="/3d/gallery.css?v=14">
+  {% unless page.layout == 'work' %}<link rel="stylesheet" href="/3d/portfolio.css">{% endunless %}
   <script defer src="/3d/gallery.js?v=7"></script>
   {% if page.views.size > 0 and page.video == nil %}<script defer src="/3d/preview.js"></script>{% endif %}
   {% if page.video and page.stills.size > 0 %}
@@ -50,30 +51,7 @@
     </nav>
   </header>
   {% else %}
-  <header class="portfolio wrap">
-    <nav class="sections" aria-label="Portfolio">
-      <a class="brand" href="/3d/"{% unless page.section %} aria-current="page"{% endunless %}>
-        <img src="/3d/mark.svg" width="32" height="35" alt="">{{ site.title | escape }}
-      </a>
-      <a class="brand" href="/3d/apps/"{% if page.section == 'apps' %} aria-current="page"{% endif %}>
-        <img src="/3d/apps.svg" width="32" height="35" alt="">Apps
-      </a>
-      <a class="brand" href="/3d/games/"{% if page.section == 'games' %} aria-current="page"{% endif %}>
-        <img src="/3d/games.svg?v=2" width="45" height="35" alt="">Games
-      </a>
-    </nav>
-    <div class="identity">
-      <span>{{ site.author | escape }}</span>
-      <button type="button" data-dialog="about">About</button>
-    </div>
-  </header>
-  <dialog id="about" aria-labelledby="about-title">
-    <form method="dialog"><button class="close" aria-label="Close">×</button></form>
-    <img alt="" src="/3d/mark.svg" width="36" height="40">
-    <h2 id="about-title">{{ site.author | escape }}</h2>
-    <p>I make apps, games, short films and interactive 3D scenes.</p>
-    <p>Choose 3D to watch a film or explore a scene in WebGL. In Apps and Games, each thumbnail takes you to its website.</p>
-  </dialog>
+  {% include portfolio.html %}
   {% endif %}
   {{ content }}
   <footer class="wrap">

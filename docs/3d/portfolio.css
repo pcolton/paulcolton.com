@@ -1,0 +1,25 @@
+.portfolio,.identity{display:flex;align-items:center}
+.portfolio{--ink:#f7f3ed;--muted:#b6b3b0;--rule:#333131;--accent:#f4b9aa;line-height:1.5;justify-content:space-between;border-bottom:1px solid var(--rule)}
+.sections{display:flex;align-items:center;margin-left:0;gap:clamp(28px,3vw,54px)}
+.sections .brand{display:flex;align-items:center;font-size:21px;font-weight:570;letter-spacing:-.042em;position:relative;margin:0;padding-block:clamp(21px,3vh,36px);gap:11px;white-space:nowrap;color:var(--muted)}
+.sections .brand img{width:auto;height:29px;top:0}
+.sections .brand[aria-current]{color:var(--ink)}
+.sections .brand[aria-current]:after{content:"";position:absolute;bottom:-1px;left:0;right:0;height:2px;background:var(--accent)}
+.sections .brand:not([aria-current]) img{opacity:.68}
+.identity{gap:21px;color:var(--muted);font-size:15px}
+.identity button{display:flex;align-items:center;gap:21px;color:var(--ink);min-height:44px;font-size:14px;font-weight:500}
+.identity button:before{content:"";width:1px;height:18px;background:var(--rule)}
+@media (hover:hover){
+  .identity button:hover,.sections .brand:hover{color:var(--accent)}
+}
+@media (max-width:620px){
+  .sections{gap:clamp(16px,5vw,28px)}
+  .sections .brand{font-size:17px;line-height:1.1;padding-block:20px;gap:7px}
+  .sections .brand img{height:24px}
+  .identity span,.identity button:before{display:none}
+  .identity button{font-size:13px}
+}
+@media (max-width:360px){
+  .sections .brand{font-size:15px}
+  .identity button{font-size:12px}
+}
