@@ -5,7 +5,8 @@
 {% else %}
   {% assign feature = page %}
   {% if page.layout == 'site' %}
-    {% assign feature = site.pages | where: "layout", "work" | sort: "created" | last %}
+    {% include gallery-works.html %}
+    {% assign feature = works.first %}
   {% endif %}
   {% assign share_image = feature.full_image | default: feature.image | prepend: feature.url | absolute_url %}
 {% endif %}

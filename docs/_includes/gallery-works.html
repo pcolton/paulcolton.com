@@ -1,0 +1,2 @@
+{%- assign archives = site.pages | where: "archive", true -%}
+{%- assign works = site.pages | where: "layout", "work" | concat: archives | sort: "created" | reverse -%}

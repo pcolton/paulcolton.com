@@ -36,13 +36,19 @@ Remove the leading `#` from the fields you need in the template. Paths are relat
 - `format` and `resolution` add details to the preview page.
 - `full_image` points to a larger image, used for high-density displays and the full-size link.
 - For a film, set `video` to a web-ready MP4 in the same folder. Set `video_width`, `video_height` and `duration` to match. The regular `image` becomes the poster, and **View still** opens `full_image` or the poster. See [Rover’s content file](docs/3d/rover/index.md).
-- `films` adds more films to a work that already has a `video`. Each needs a unique `name`, a `video` and an `image` for its poster. It can also have its own `description`, `thumbnail`, `full_image`, `video_width`, `video_height`, `duration`, `format` and `resolution`. The main film comes first, named after `subtitle` unless you set `first_film`. Visitors switch films below the player, and `?film=name` links straight to one. The gallery card shows only the title. See [Manta’s content file](docs/3d/manta/index.md).
+- `films` adds more films to a work that already has a `video`. Each needs a unique `name`, a `video` and an `image` for its poster. It can also have its own `description`, `thumbnail`, `full_image`, `video_width`, `video_height`, `duration`, `format` and `resolution`. The main film comes first, named after `subtitle` unless you set `first_film`. Visitors switch films below the player, and `?film=name` links straight to one. The gallery card shows only the title.
 - `viewer` points to an interactive document like `scene.html`. This changes **View full image** to **Open scene**. Set `viewer_label` to rename the button and `size_label` for the file size in the notes.
 - `second_viewer` adds a second button directly below the first. Set `second_viewer_label` and `second_size_label` for its text and file size. The second link always opens its own viewer. Selecting a preview only changes the first link and the large image.
 - `views` adds alternate images to the preview strip. Each needs a unique name and an image. Give each an `alt` description and optionally a smaller `thumb`. The main image appears first, labeled **Final** unless you set `first_view`. With a viewer, the selected pass is sent as a query parameter such as `?view=clay`.
 - Write notes as Markdown below the closing `---` line to add a **Scene notes** button.
 
 [Kyoto’s content file](docs/3d/kyoto/preview/index.md) shows a complete interactive work. Kyoto uses a nested preview folder to preserve the original viewer address.
+
+## Update the [Manta archive](https://paulcolton.com/3d/manta/)
+
+The archive uses its own [page](docs/3d/manta/index.html). Its `archive: true` flag includes it in the gallery and the gallery’s link preview. Keep the existing filenames to preserve direct links to videos and stills.
+
+Add web copies in `docs/3d/manta/` and an entry in [collection.js](docs/3d/manta/collection.js). The array sets the grid order. Keep the ID stable for links like [Assembly 07](https://paulcolton.com/3d/manta/#assembly). Use a group from Films, Scenes, Animation, Takes or Stills. Chapter times are seconds from the first frame. The `features` array controls the carousel. If the opening feature changes, update the initial image and text in the HTML too.
 
 ## Development
 

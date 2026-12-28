@@ -2,7 +2,7 @@
 layout: site
 description: Short films and interactive 3D scenes by Paul Colton.
 ---
-{% assign works = site.pages | where: "layout", "work" | sort: "created" | reverse %}
+{% include gallery-works.html %}
 <main class="wrap collection">
   <h1 class="sr">{{ site.title | escape }} by {{ site.author | escape }}</h1>
   <div class="grid">
@@ -18,7 +18,7 @@ description: Short films and interactive 3D scenes by Paul Colton.
           {% if work.created %}<time datetime="{{ work.created | escape }}">{{ work.created | date: "%B %Y" }}</time>{% endif %}
         </div>
         <span class="forward">
-          <span class="sr">View previews</span>
+          <span class="sr">{% if work.archive %}Browse archive{% else %}View previews{% endif %}</span>
           <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
         </span>
       </div>

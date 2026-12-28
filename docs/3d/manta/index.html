@@ -1,0 +1,117 @@
+---
+layout: null
+archive: true
+created: "2026-12-22"
+label: Project archive
+title: Manta
+description: Films, scenes, animation, early takes and stills of a tracked machine with a hundred amber eyes.
+image: poster.webp
+thumbnail: thumbnail.webp
+full_image: reveal.webp
+alt: A tracked robot faces the camera, its wing-shaped head lit by amber eyes and its cannon glowing red.
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0d1013">
+  <meta name="description" content="{{ page.description | escape }}">
+  <title>{{ page.title }} — {{ site.author }}</title>
+  <link rel="canonical" href="{{ page.url | absolute_url }}">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="{{ page.title }} — {{ site.author }}">
+  <meta property="og:description" content="{{ page.description | escape }}">
+  <meta property="og:url" content="{{ page.url | absolute_url }}">
+  <meta property="og:image" content="{{ page.full_image | prepend: page.url | absolute_url }}">
+  <meta property="og:image:alt" content="{{ page.alt | escape }}">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="wing.svg">
+  <noscript><style>.actions,.slider,.toolbar,#about {display:none!important} .library {padding-top:2rem} .library a {display:inline;text-decoration:underline}</style></noscript>
+  <link rel="stylesheet" href="archive.css">
+  <script defer src="collection.js"></script>
+  <script defer src="archive.js"></script>
+</head>
+<body>
+  <svg aria-hidden="true" class="icons" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="play" viewBox="0 0 24 24"><path d="M5 4.8Q5 2.4 7.1 3.6L20 11q1.7 1 0 2L7.1 20.4Q5 21.6 5 19.2Z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h18m-8-8 8 8-8 8"/></symbol>
+    <symbol id="next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+    <symbol id="grid" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M2 2h8.5v8.5H2zm11.5 0H22v8.5h-8.5zM2 13.5h8.5V22H2zm11.5 0H22V22h-8.5z"/></symbol>
+    <symbol id="list" viewBox="0 0 24 24"><path stroke-width="2" d="M3 5h1m4 0h13M3 12h1m4 0h13M3 19h1m4 0h13"/></symbol>
+    <symbol id="notes" viewBox="0 0 24 24"><path d="M5 3h14v18H5zM9 8h6m-6 4h6m-6 4h3"/></symbol>
+  </svg>
+  <header class="bar wrap">
+    <h1 class="lockup"><span class="brand"><img src="wing.svg" alt="">Manta</span><span class="section">Project Archive</span></h1>
+    <nav>
+      <button id="about">About<span> Manta</span></button>
+      <a class="gallery" href="/3d/"><svg class="flip"><use href="#arrow"/></svg>3D Gallery</a>
+    </nav>
+  </header>
+  <main>
+    <section class="feature" aria-label="Featured films" aria-roledescription="carousel">
+      <div class="art"><img id="hero" src="look.jpg" alt="" fetchpriority="high"></div>
+      <div class="wrap stage">
+        <div class="intro">
+          <div aria-live="polite" aria-atomic="true">
+            <p class="kicker"><span id="kind">Featured film</span><span id="duration">00:40</span></p>
+            <h2 id="title">Wake</h2>
+            <p id="synopsis">A hundred amber lights flicker on, two at a time. Manta wakes in the dark.</p>
+          </div>
+          <div class="actions">
+            <button class="primary" id="watch"><svg><use href="#play"/></svg><span>Play film</span></button>
+            <button id="read"><svg><use href="#notes"/></svg>Film notes</button>
+          </div>
+        </div>
+        <div class="slider">
+          <div class="index" aria-hidden="true"><span id="current">01</span><span id="ticks"></span><span id="total"></span></div>
+          <button class="round" id="prev" aria-label="Previous featured film"><svg class="flip"><use href="#next"/></svg></button>
+          <button class="round" id="forward" aria-label="Next featured film"><svg><use href="#next"/></svg></button>
+        </div>
+      </div>
+    </section>
+    <section class="wrap library" aria-label="Project archive">
+      <div class="toolbar">
+        <div id="filters" role="group" aria-label="Filter work"></div>
+        <div class="switch" role="group" aria-label="View">
+          <button aria-label="Grid view" aria-pressed="true" data-view="grid"><svg><use href="#grid"/></svg></button>
+          <button aria-label="List view" aria-pressed="false" data-view="list"><svg><use href="#list"/></svg></button>
+        </div>
+      </div>
+      <div class="sr" id="status" role="status"></div>
+      <div id="works" class="grid"></div>
+      <noscript><p>Watch <a href="manta.mp4">Wake</a>, <a href="assembly.mp4">Assembly 07 (motion draft)</a>, <a href="leviathan.mp4">Leviathan</a> or <a href="fog.mp4">Fog</a> (contains a bright flash). Enable JavaScript for the full archive.</p></noscript>
+    </section>
+  </main>
+  <footer class="wrap"><span>© Paul Colton</span><a href="#top">Back to top <svg class="up"><use href="#arrow"/></svg></a></footer>
+  <dialog id="viewer" aria-labelledby="name">
+    <header class="bar">
+      <h2 class="lockup"><button class="brand" aria-label="Return to Manta archive"><img src="wing.svg" alt="">Manta</button><span class="section" id="name"></span></h2>
+      <div class="paging">
+        <button id="earlier" aria-label="Previous work"><svg class="flip"><use href="#next"/></svg></button>
+        <button id="later" aria-label="Next work"><svg><use href="#next"/></svg></button>
+        <button class="exit" aria-label="Close viewer" autofocus><svg><use href="#close"/></svg></button>
+      </div>
+    </header>
+    <div class="detail">
+      <div id="screen"></div>
+      <div class="caption">
+        <div class="facts"><span id="format"></span><a id="full" target="_blank" rel="noopener">View still <svg class="diagonal"><use href="#arrow"/></svg></a></div>
+        <p id="summary"></p>
+        <p id="note"></p>
+      </div>
+      <aside id="chapters"><h3>Chapters</h3><div id="cues"></div></aside>
+    </div>
+  </dialog>
+  <dialog id="story" aria-labelledby="storytitle">
+    <button class="exit round" aria-label="Close about" autofocus><svg><use href="#close"/></svg></button>
+    <img src="wing.svg" width="72" alt="">
+    <h2 id="storytitle">About Manta</h2>
+    <p>Manta started with a question. How much of a machine do you have to see before it feels alive? In <em>Wake</em>, you meet a hundred amber lights before you see what carries them.</p>
+    <p>I built Manta with Codex in Plasticity and animated it in Blender. It stands 6.55 meters tall. The model has 10,164 parts and 141.6 million triangles. The rig has 244 pivots and 40 moving cables.</p>
+    <p>The shape of the sensor wing came back in <em>Leviathan</em>. It’s the silhouette of a ship wide enough to carry 47,026 Mantas.</p>
+    <p>Paul Colton</p>
+  </dialog>
+</body>
+</html>
