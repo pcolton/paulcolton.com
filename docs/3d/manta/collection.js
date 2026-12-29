@@ -3,7 +3,7 @@
 const works = [
   {
     id: 'assembly', title: 'Assembly 07', group: 'Films', type: 'Short film',
-    duration: '01:16', video: 'assembly.mp4?v=2', image: 'assembly.webp?v=2',
+    duration: '01:16', youtube: 'olpRp9uiobI', video: 'assembly.mp4?v=2', image: 'assembly.webp?v=2',
     cover: 'assembly-thumb.webp', hero: 'assembly-hero.jpg',
     alt: 'Manta stands on a circular platform in front of six more robots in numbered bays.',
     summary: 'A bare chassis rises through the floor. Robotic arms build Manta from the tracks up.',

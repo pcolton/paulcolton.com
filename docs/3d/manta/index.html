@@ -28,11 +28,11 @@ alt: A tracked robot faces the camera, its wing-shaped head lit by amber eyes an
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/svg+xml" href="wing.svg">
   <noscript><style>.actions,.slider,.toolbar,[data-dialog] {display:none!important} .library {padding-top:2rem} .library a {display:inline;text-decoration:underline}</style></noscript>
-  <link rel="stylesheet" href="archive.css?v=2">
+  <link rel="stylesheet" href="archive.css?v=3">
   <link rel="stylesheet" href="/3d/portfolio.css">
   <script defer src="/3d/gallery.js?v=7"></script>
-  <script defer src="collection.js?v=2"></script>
-  <script defer src="archive.js?v=3"></script>
+  <script defer src="collection.js?v=3"></script>
+  <script defer src="archive.js?v=4"></script>
 </head>
 <body>
   <svg aria-hidden="true" class="icons" xmlns="http://www.w3.org/2000/svg">
@@ -86,7 +86,7 @@ alt: A tracked robot faces the camera, its wing-shaped head lit by amber eyes an
       </div>
       <div class="sr" id="status" role="status"></div>
       <div id="works" class="grid"></div>
-      <noscript><p>Watch <a href="assembly.mp4?v=2">Assembly 07</a>, <a href="manta.mp4">Wake</a>, <a href="leviathan.mp4">Leviathan</a> or <a href="fog.mp4">Fog</a> (contains a bright flash). Enable JavaScript for the full archive.</p></noscript>
+      <noscript><p>Watch <a href="https://youtu.be/olpRp9uiobI">Assembly 07</a>, <a href="manta.mp4">Wake</a>, <a href="leviathan.mp4">Leviathan</a> or <a href="fog.mp4">Fog</a> (contains a bright flash). Enable JavaScript for the full archive.</p></noscript>
     </section>
   </main>
   <footer class="wrap"><span>© Paul Colton</span><a href="#top">Back to top <svg class="up"><use href="#arrow"/></svg></a></footer>
@@ -100,11 +100,12 @@ alt: A tracked robot faces the camera, its wing-shaped head lit by amber eyes an
       </div>
     </header>
     <div class="detail">
-      <div id="screen"></div>
+      <div id="screen" tabindex="-1"></div>
       <div class="caption">
         <div class="facts"><span id="format"></span><a id="full" target="_blank" rel="noopener">View still <svg class="diagonal"><use href="#arrow"/></svg></a></div>
         <p id="summary"></p>
         <p id="note"></p>
+        <button id="alternative" hidden>Play without YouTube</button>
       </div>
       <aside id="chapters"><h3>Chapters</h3><div id="cues"></div></aside>
     </div>

@@ -78,31 +78,30 @@ for (const button of views) button.onclick = () => {
 function play(video) {
   video.play().catch(() => { /* Native controls remain available if playback requires a tap. */ });
 }
-function chapters(video, cues) {
+function chapters(cues, seek) {
   const buttons = cues.map(([time, name]) => {
     const button = document.createElement('button');
     const stamp = document.createElement('span');
     stamp.textContent = pad(Math.floor(time / 60)) + ':' + pad(Math.floor(time % 60));
     button.append(stamp, name);
     button.onclick = () => {
-      video.currentTime = time;
-      play(video);
+      seek(time);
       if (matchMedia('(max-width:1050px)').matches) {
         viewer.scrollTop = 0;
-        video.focus({preventScroll:true});
+        ($('screen').querySelector('video') || $('screen')).focus({preventScroll:true});
       }
     };
     return button;
   });
   $('cues').replaceChildren(...buttons);
   let current = -1;
-  function highlight() {
-    const index = cues.findLastIndex(([time]) => video.currentTime >= time - .001);
+  function highlight(seconds, playing) {
+    const index = cues.findLastIndex(([time]) => seconds >= time - .001);
     if (current === index) return;
     buttons[current]?.removeAttribute('aria-current');
     buttons[index]?.setAttribute('aria-current', 'true');
     const list = $('cues');
-    if (buttons[index] && !video.paused && list.scrollHeight > list.clientHeight &&
+    if (buttons[index] && playing && list.scrollHeight > list.clientHeight &&
         !list.matches(':hover, :focus-within')) {
       const bounds = list.getBoundingClientRect();
       const row = buttons[index].getBoundingClientRect();
@@ -111,9 +110,162 @@ function chapters(video, cues) {
     }
     current = index;
   }
-  video.ontimeupdate = highlight;
-  highlight();
+  highlight(0, false);
+  return highlight;
 }
+let api;
+function youtubeAPI() {
+  if (window.YT?.Player) return Promise.resolve(window.YT);
+  if (!api) {
+    api = new Promise((resolve, reject) => {
+      const script = document.createElement('script');
+      window.onYouTubeIframeAPIReady = () => resolve(window.YT);
+      script.onerror = reject;
+      script.src = 'https://www.youtube.com/iframe_api';
+      document.head.append(script);
+    });
+  }
+  return api;
+}
+
+let disposePlayer;
+function clearScreen() {
+  disposePlayer?.();
+  disposePlayer = null;
+  $('screen').querySelector('video')?.pause();
+  $('screen').replaceChildren();
+  $('cues').replaceChildren();
+  $('alternative').hidden = true;
+  $('alternative').onclick = null;
+}
+
+function embedFilm(item, autoplay) {
+  // Keep the poster local until Play or a chapter is selected.
+  const poster = document.createElement('button');
+  poster.className = 'film-poster';
+  poster.setAttribute('aria-label', 'Play ' + item.title + ' on YouTube');
+  poster.innerHTML = '<img alt="">' + icon('play');
+  poster.firstChild.src = item.image;
+  $('screen').append(poster);
+  let player, poll, timeout, pending;
+  let loading = false, ready = false, closed = false, position = 0;
+  const highlight = chapters(item.cues, start);
+  const fallback = $('alternative');
+  fallback.hidden = false;
+  fallback.onclick = useOriginal;
+  poster.onclick = () => start(0);
+  disposePlayer = () => {
+    closed = true;
+    clearTimeout(timeout);
+    clearInterval(poll);
+    player?.destroy();
+  };
+
+  function useOriginal() {
+    if (closed) return;
+    const muted = ready && player.isMuted();
+    const volume = ready ? player.getVolume() : undefined;
+    clearScreen();
+    const video = nativeFilm(item, false, pending ?? position);
+    video.muted = muted;
+    if (Number.isFinite(volume)) video.volume = volume / 100;
+    $('format').textContent += '  ·  Site copy';
+    play(video);
+  }
+  function update() {
+    if (closed || !ready) return;
+    const state = player.getPlayerState();
+    const seconds = player.getCurrentTime();
+    if (state === -1 || !Number.isFinite(seconds)) return;
+    // The iframe can report the requested time while still buffering an old frame.
+    if (pending !== undefined) {
+      if (state === 1 && seconds > pending + .02 && seconds < pending + 2) {
+        clearTimeout(timeout);
+        pending = undefined;
+      } else {
+        return;
+      }
+    }
+    position = seconds;
+    highlight(position, state === 1);
+  }
+  function requestPlayback(time) {
+    clearTimeout(timeout);
+    pending = time;
+    timeout = setTimeout(() => {
+      if (closed) return;
+      // Respect pauses and browser autoplay restrictions.
+      if ([-1, 3].includes(player.getPlayerState())) useOriginal();
+      else pending = undefined;
+    }, 5000);
+    if (time || player.getPlayerState() !== -1) player.seekTo(time, true);
+    player.playVideo();
+  }
+  function start(time) {
+    position = time;
+    highlight(time, true);
+    if (ready) {
+      requestPlayback(time);
+      return;
+    }
+    if (loading) return;
+    loading = true;
+    poster.setAttribute('aria-label', 'Loading ' + item.title);
+    poster.classList.add('loading');
+    timeout = setTimeout(useOriginal, 15000);
+    youtubeAPI().then(YT => {
+      if (closed) return;
+      const mount = document.createElement('div');
+      poster.replaceWith(mount);
+      player = new YT.Player(mount, {
+        host: 'https://www.youtube-nocookie.com',
+        videoId: item.youtube,
+        playerVars: {origin: location.origin, playsinline: 1, rel: 0},
+        events: {
+          onReady() {
+            if (closed) return;
+            ready = true;
+            requestPlayback(position);
+            poll = setInterval(update, 200);
+          },
+          onStateChange: update,
+          onAutoplayBlocked() {
+            clearTimeout(timeout);
+            pending = undefined;
+          },
+          onError: useOriginal
+        }
+      });
+      player.getIframe().title = item.title + ' on YouTube';
+    }).catch(useOriginal);
+  }
+  if (autoplay) start(0);
+}
+
+function nativeFilm(item, autoplay, time = 0) {
+  const video = document.createElement('video');
+  video.controls = true;
+  video.playsInline = true;
+  video.preload = 'metadata';
+  video.poster = item.image;
+  video.src = item.video;
+  video.setAttribute('aria-label', item.title);
+  $('screen').append(video);
+  if (item.cues) {
+    const highlight = chapters(item.cues, target => {
+      video.currentTime = target;
+      play(video);
+    });
+    video.ontimeupdate = () => highlight(video.currentTime, !video.paused);
+  }
+  if (time) {
+    video.currentTime = time;
+    video.ontimeupdate?.();
+  }
+  if (autoplay) play(video);
+  return video;
+}
+
 function renderItem(item, autoplay = false) {
   active = item;
   $('name').textContent = item.title;
@@ -126,20 +278,11 @@ function renderItem(item, autoplay = false) {
   $('chapters').hidden = !item.cues;
   viewer.classList.toggle('film', Boolean(item.cues));
   viewer.classList.toggle('photo', !item.video);
-  $('screen').querySelector('video')?.pause();
-  $('screen').replaceChildren();
-  $('cues').replaceChildren();
-  if (item.video) {
-    const video = document.createElement('video');
-    video.controls = true;
-    video.playsInline = true;
-    video.preload = 'metadata';
-    video.poster = item.image;
-    video.src = item.video;
-    video.setAttribute('aria-label', item.title);
-    $('screen').append(video);
-    if (item.cues) chapters(video, item.cues);
-    if (autoplay) play(video);
+  clearScreen();
+  if (item.youtube) {
+    embedFilm(item, autoplay);
+  } else if (item.video) {
+    nativeFilm(item, autoplay);
   } else {
     const img = new Image();
     img.alt = item.alt;
@@ -178,8 +321,7 @@ viewer.querySelector('.brand').onclick = viewer.querySelector('.exit').onclick =
 viewer.oncancel = event => { event.preventDefault(); dismiss(); };
 viewer.onclose = () => {
   if (viewer.open) return; // A new deep link may have reopened the viewer before close fired.
-  $('screen').querySelector('video')?.pause();
-  $('screen').replaceChildren();
+  clearScreen();
   document.title = 'Manta — Paul Colton';
 };
 viewer.onkeydown = event => {
