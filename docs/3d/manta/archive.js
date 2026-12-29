@@ -281,6 +281,12 @@ function renderItem(item, autoplay = false) {
   document.title = project + ', ' + item.title + ' — Paul Colton';
   $('summary').textContent = item.summary;
   $('note').textContent = item.note || '';
+  if (item.field_note) {
+    const link = document.createElement('a');
+    link.href = '#' + item.field_note.anchor;
+    link.textContent = item.field_note.label;
+    $('note').append(link);
+  }
   $('format').textContent = [item.type,item.duration].filter(Boolean).join('  ·  ');
   $('full').href = item.image;
   $('full').firstChild.textContent = item.video ? 'View still ' : 'Full size ';

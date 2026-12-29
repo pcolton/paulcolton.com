@@ -4,10 +4,10 @@ archive: true
 created: "2026-12-29"
 label: Simulation studies
 title: NVIDIA Warp Explorations
-description: Short films and experiments by Paul Colton, from the first intersecting ripples to a hummingbird made of pigment and a splash of liquid metal.
-image: mercury.jpg
-thumbnail: mercury-thumb.webp
-alt: A silver drop hangs over its reflection in a pool of liquid metal beside two smaller beads.
+description: Paul Colton’s short films and experiments in NVIDIA Warp, from a portrait drawn with 25,769 ball bearings to a hummingbird made of pigment and a splash of liquid metal.
+image: inverse-machine.jpg
+thumbnail: inverse-machine-thumb.webp
+alt: Silver bearings form the tracks of Manta on a dark belt as copper bearings fall through rows of brass pins.
 ---
 {% assign lead = site.data.warp.first -%}
 <!doctype html>
@@ -31,7 +31,7 @@ alt: A silver drop hangs over its reflection in a pool of liquid metal beside tw
   <link rel="stylesheet" href="../manta/archive.css?v=3">
   <link rel="stylesheet" href="/3d/portfolio.css">
   <script defer src="/3d/gallery.js?v=7"></script>
-  <link rel="stylesheet" href="warp.css?v=2">
+  <link rel="stylesheet" href="warp.css?v=3">
   <script>
     const works = {{ site.data.warp | jsonify }}.map(item => ({
       ...item, video: item.file + '.mp4', image: item.file + '.webp',
@@ -39,10 +39,10 @@ alt: A silver drop hangs over its reflection in a pool of liquid metal beside tw
       cues: item.cues.map(([frame, name]) => [(frame - 1) / item.fps, name])
     }));
     works[0].hero = '{{ page.image }}';
-    const features = works.slice(0, 4).map(item => item.id);
+    const features = works.slice(0, 5).map(item => item.id);
   </script>
   <script defer src="range.js?v=1"></script>
-  <script defer src="../manta/archive.js?v=6"></script>
+  <script defer src="../manta/archive.js?v=7"></script>
 </head>
 <body>
   <svg aria-hidden="true" class="icons" xmlns="http://www.w3.org/2000/svg">
@@ -97,13 +97,36 @@ alt: A silver drop hangs over its reflection in a pool of liquid metal beside tw
       <div id="works" class="grid"></div>
       <noscript>
         {% for film in site.data.warp %}
-        <h3><a href="{{ film.file }}.mp4">{{ film.title }} · {{ film.duration }}</a></h3>
+        <h3><a href="{{ film.file }}.mp4">{{ film.title }} · {{ film.duration }}{% if film.hdr %} · SDR{% endif %}</a>{% if film.hdr %} · <a href="{{ film.hdr }}">4K HDR10</a>{% endif %}</h3>
         <p>{{ film.note }}</p>
         {% endfor %}
       </noscript>
     </section>
     <section class="wrap journal" id="notes" aria-labelledby="notes-title">
       <h2 class="kicker" id="notes-title">Field notes</h2>
+      <article class="landings" id="landings">
+        <div>
+          <h3>What makes the portrait appear?</h3>
+          <p>For <a href="#inverse-machine">The Inverse Machine</a>, I sampled a render of Manta on a hexagonal grid. Each dot gave me a target and a metal finish. Warp traced the error in each landing back through the bounces to adjust two things at the gate.</p>
+          <p>Tuning sideways speed alone lined up the columns, but the portrait was still a blur. The key was release time. It determined which row of the moving belt caught each bearing. With timing alone, the tracks and canopy came into focus.</p>
+          <p>After 16 rounds of adjusting both, all 25,769 bearings landed within 0.1 mm of their marks in the simulation.</p>
+        </div>
+        <figure>
+          <fieldset hidden>
+            <legend>Choose which settings Warp adjusts</legend>
+            <label><input type="checkbox" checked id="speed">Sideways speed</label>
+            <label><input type="checkbox" checked id="timing">Release time</label>
+          </fieldset>
+          <img hidden src="inverse-initial.webp" width="960" height="960" loading="lazy" data-hits="27" alt="The initial launches scatter silver and copper dots across the belt.">
+          <img hidden src="inverse-speed.webp" width="960" height="960" loading="lazy" data-hits="144" alt="Speed alone lines the bearings up in faint vertical stripes.">
+          <img hidden src="inverse-timing.webp" width="960" height="960" loading="lazy" data-hits="5,315" alt="Timing alone reveals the outline of Manta with a fuzzy edge.">
+          <img src="inverse-both.webp" width="960" height="960" loading="lazy" data-hits="25,769" alt="Speed and timing together resolve the tracks, canopy and copper cables.">
+          <figcaption>
+            <output for="speed timing">25,769 of 25,769 on target</output>
+            A hit is within one bearing radius (1.76 mm). Each dot is a computed landing. In the trials, paths could overlap. I separated the final paths into 16 lanes.
+          </figcaption>
+        </figure>
+      </article>
       <article class="compare">
         <div>
           <h3>One splash, two renderers</h3>
@@ -156,6 +179,18 @@ alt: A silver drop hangs over its reflection in a pool of liquid metal beside tw
       </article>
     </section>
     <script>
+      const landings = document.getElementById('landings');
+      const controls = landings.querySelector('fieldset');
+      const maps = landings.querySelectorAll('img');
+      function showLandings() {
+        const index = Number(controls.querySelector('#speed').checked) + 2 * Number(controls.querySelector('#timing').checked);
+        maps.forEach((map, i) => map.hidden = i !== index);
+        landings.querySelector('output').value = maps[index].dataset.hits + ' of 25,769 on target';
+      }
+      controls.onchange = showLandings;
+      controls.hidden = false;
+      showLandings();
+
       const divider = document.getElementById('divider');
       divider.oninput = () => divider.parentNode.style.setProperty('--split', divider.value + '%');
       divider.oninput();
@@ -194,7 +229,7 @@ alt: A silver drop hangs over its reflection in a pool of liquid metal beside tw
     <button class="exit round" aria-label="Close about" autofocus><svg><use href="#close"/></svg></button>
     <h2 id="storytitle">NVIDIA Warp Explorations</h2>
     <p>I started with five taps on a pool of water. I wanted to see how far I could get with a little code and a moving reflection. Then I tried a breaking wave, a stream of sand and a machine that draws a knot in midair.</p>
-    <p>I use <a href="https://github.com/NVIDIA/warp">NVIDIA Warp</a> to write the motion in Python. A Windows PC runs the simulations on its NVIDIA GPU. I assemble and render the shots on my Mac, where I also run the smaller simulations on the CPU to compare the results.</p>
+    <p>I use <a href="https://github.com/NVIDIA/warp">NVIDIA Warp</a> to write the motion in Python. A Windows PC runs the simulations on its NVIDIA GPU. For larger films I split the rendering by shot between the PC and my Mac, then edit and encode on the Mac. I also run smaller simulations on the Mac CPU to compare the results.</p>
     <p>Paul Colton</p>
   </dialog>
 </body>

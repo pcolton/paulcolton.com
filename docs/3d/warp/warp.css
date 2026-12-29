@@ -24,6 +24,17 @@ nav.bar .brand {text-transform:none;letter-spacing:-.04em;font-size:clamp(20px,2
 .journal img {width:100%;height:auto;border-radius:6px}
 .journal figcaption {display:flex;justify-content:space-between;margin-top:10px}
 .journal figcaption a {padding-block:5px}
+.landings a {display:inline;color:var(--amber)}
+#note a {color:var(--amber);width:fit-content;min-height:44px}
+#note a:after {content:'↓'}
+.landings a:hover,#note a:hover {text-decoration:underline}
+.landings figure {width:min(100%,480px);margin:auto}
+.landings fieldset {border:0;padding:0;margin:0 0 6px;display:flex;flex-wrap:wrap;gap:0 22px}
+.landings legend {padding:0;color:var(--muted);font-size:14px}
+.landings label {display:flex;align-items:center;min-height:44px;gap:8px;cursor:pointer}
+.landings input {accent-color:var(--amber);width:18px;height:18px;margin:0;cursor:pointer}
+.landings figcaption {display:block;line-height:1.55}
+.landings output {display:block;color:var(--amber);font-size:17px;font-variant-numeric:tabular-nums;margin:0 0 5px}
 .wipe {position:relative;--split:50%}
 .wipe img+img {position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--split)) 0 0)}
 .wipe:after,.wipe:before {position:absolute;top:0;height:100%;left:var(--split);background:white;content:'';width:2px;transform:translateX(-50%);pointer-events:none;z-index:1}
