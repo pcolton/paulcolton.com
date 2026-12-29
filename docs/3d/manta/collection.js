@@ -2,11 +2,12 @@
 // Optional cover and hero images keep the archive independent of the full-size stills.
 const works = [
   {
-    id: 'assembly', title: 'Assembly 07', group: 'Films', type: 'Motion draft',
-    duration: '01:16', video: 'assembly.mp4', image: 'assembly.webp',
-    alt: 'Manta on the assembly platform between two rows of numbered bays.',
-    summary: 'Two arms lift the tracks into place. In 52 shots, a bare chassis becomes a working Manta.',
-    note: 'This timing pass uses a lighter model. Watch the orange mark on the driver as each screw turns five and three-quarter times into the flange.',
+    id: 'assembly', title: 'Assembly 07', group: 'Films', type: 'Short film',
+    duration: '01:16', video: 'assembly.mp4?v=2', image: 'assembly.webp?v=2',
+    cover: 'assembly-thumb.webp', hero: 'assembly-hero.jpg',
+    alt: 'Manta stands on a circular platform in front of six more robots in numbered bays.',
+    summary: 'A bare chassis rises through the floor. Robotic arms build Manta from the tracks up.',
+    note: 'At 00:22, follow the orange mark on the driver. It makes five and three-quarter turns before the screw seats in the flange.',
     cues: [[0,'Underframe'],[220/24,'Track guards'],[376/24,'Spine'],[530/24,'Fasteners'],[604/24,'Breastplate'],[740/24,'Hand'],[934/24,'Projector'],[1058/24,'Shoulders'],[1148/24,'Sensor wing'],[1309/24,'Canopy'],[1507/24,'First motion'],[1606/24,'Dispatch']]
   },
   {
@@ -101,4 +102,4 @@ const works = [
     summary: 'Each black sleeve has 48 interwoven strips, half winding in each direction. I modeled the weave so it would catch the light as the hose moved.'
   }
 ];
-const features = ['wake', 'assembly', 'leviathan', 'fog'];
+const features = ['assembly', 'wake', 'leviathan', 'fog'];

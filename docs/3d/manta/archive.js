@@ -12,11 +12,9 @@ function feature(offset) {
   const item = findWork(features[slide]);
   $('hero').src = item.hero || item.image;
   $('hero').parentNode.dataset.id = item.id;
-  $('kind').textContent = item.type === 'Motion draft' ? 'Motion draft' : 'Featured film';
   $('duration').textContent = item.duration;
   $('title').textContent = item.title;
   $('synopsis').textContent = item.summary;
-  $('watch').querySelector('span').textContent = item.type === 'Motion draft' ? 'Play draft' : 'Play film';
   $('current').textContent = pad(slide + 1);
   $('total').textContent = pad(features.length);
   $('ticks').replaceChildren(...features.map((_, i) => {
