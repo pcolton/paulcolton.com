@@ -253,7 +253,11 @@ function nativeFilm(item, autoplay, time = 0) {
   video.preload = item.preload || 'metadata';
   video.loop = Boolean(item.loop);
   video.poster = item.image;
-  video.src = item.video;
+  if (item.hdr && window.attachWarpRange) {
+    disposePlayer = window.attachWarpRange(video, item);
+  } else {
+    video.src = item.video;
+  }
   video.setAttribute('aria-label', item.title);
   $('screen').append(video);
   if (item.cues) {
@@ -330,7 +334,7 @@ viewer.onclose = () => {
   document.title = archiveTitle;
 };
 viewer.onkeydown = event => {
-  if (event.target.tagName === 'VIDEO' || event.altKey || event.metaKey || event.ctrlKey) return;
+  if (event.target.closest('video, [data-range]') || event.altKey || event.metaKey || event.ctrlKey) return;
   if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
     event.preventDefault();
     advance(event.key === 'ArrowLeft' ? -1 : 1);

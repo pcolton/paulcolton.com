@@ -31,7 +31,7 @@ alt: A silver drop hangs over its reflection in a pool of liquid metal beside tw
   <link rel="stylesheet" href="../manta/archive.css?v=3">
   <link rel="stylesheet" href="/3d/portfolio.css">
   <script defer src="/3d/gallery.js?v=7"></script>
-  <link rel="stylesheet" href="warp.css">
+  <link rel="stylesheet" href="warp.css?v=2">
   <script>
     const works = {{ site.data.warp | jsonify }}.map(item => ({
       ...item, video: item.file + '.mp4', image: item.file + '.webp',
@@ -41,7 +41,8 @@ alt: A silver drop hangs over its reflection in a pool of liquid metal beside tw
     works[0].hero = '{{ page.image }}';
     const features = works.slice(0, 4).map(item => item.id);
   </script>
-  <script defer src="../manta/archive.js?v=5"></script>
+  <script defer src="range.js?v=1"></script>
+  <script defer src="../manta/archive.js?v=6"></script>
 </head>
 <body>
   <svg aria-hidden="true" class="icons" xmlns="http://www.w3.org/2000/svg">
@@ -174,6 +175,14 @@ alt: A silver drop hangs over its reflection in a pool of liquid metal beside tw
       <div id="screen" tabindex="-1"></div>
       <div class="caption">
         <div class="facts"><span id="format"></span><a id="full" target="_blank" rel="noopener">View still <svg class="diagonal"><use href="#arrow"/></svg></a></div>
+        <div data-range hidden>
+          <div class="range-options" role="group" aria-label="Video dynamic range">
+            <button type="button" value="auto" aria-pressed="true">Auto</button>
+            <button type="button" value="hdr" aria-pressed="false">HDR</button>
+            <button type="button" value="sdr" aria-pressed="false">SDR</button>
+          </div>
+          <span role="status"></span>
+        </div>
         <p id="summary"></p>
         <p id="note"></p>
         <button id="alternative" hidden>Play without YouTube</button>

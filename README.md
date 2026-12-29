@@ -54,6 +54,19 @@ The archive uses its own [page](docs/3d/manta/index.html). Its `archive: true` f
 
 For films, pair the `youtube` ID with the `video` fallback as shown in [AGENTS.md](AGENTS.md). Add web copies in `docs/3d/manta/` and an entry in [collection.js](docs/3d/manta/collection.js). The array sets the grid order. Keep the ID stable for links like [Assembly 07](https://paulcolton.com/3d/manta/#assembly). Use a group from Films, Scenes, Animation, Takes or Stills. Chapter times are seconds from the first frame. The `features` array controls the carousel. If the opening feature changes, update the initial image and text in the HTML too.
 
+## Add HDR to a [Warp film](https://paulcolton.com/3d/warp/)
+
+In [warp.yml](docs/_data/warp.yml), keep the existing `file` stem for the SDR MP4, thumbnail and still. Add an optional `hdr` URL only when the matching HDR10 web copy is available. For example, a future Whiteout entry could include these fields.
+
+```yaml
+file: whiteout
+hdr: whiteout-hdr.mp4
+```
+
+The two files must have the same edit, timestamps, frame rate and audio. Keep the SDR copy H.264 and use a fast-start HEVC Main 10 MP4 with an hvc1 tag, BT.2020 primaries, PQ and HDR10 metadata. The default capability check assumes Main 10 level 5.1. Use `hdr_codec` for another codec string. Keep web copies under the host's file limit and store masters outside the site.
+
+[Auto](docs/3d/warp/range.js) checks display capability and codec support before choosing HDR. An HDR error or extended buffering switches back to SDR. Viewers can also choose either grade manually. The selection applies to paired films during the current page visit. The status shows the file being used, since a display can still tone-map HDR. Entries without an HDR URL keep the original player. The selector applies to the site copy when YouTube is the primary player.
+
 ## Development
 
 Pages builds `docs/` with Jekyll. For a local preview with Jekyll 3.10 installed, run `jekyll serve --source docs` from the repository root and visit [the local gallery](http://127.0.0.1:4000/3d/).

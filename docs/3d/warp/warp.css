@@ -57,3 +57,10 @@ nav.bar .brand {text-transform:none;letter-spacing:-.04em;font-size:clamp(20px,2
   .journal {padding-top:30px}
   .journal .hint,.journal figcaption {font-size:13px}
 }
+
+[data-range] {display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap;margin:15px 0}
+.range-options {display:inline-flex;padding:3px;border:1px solid #39444b;border-radius:10px;background:#0b0e11}
+.range-options button {min-width:60px;min-height:36px;border-radius:7px;justify-content:center;font:600 14px/1 system-ui}
+.range-options [aria-pressed=true] {background:var(--amber);color:#101820}
+[data-range] [role=status] {color:#bac8ce;font-size:14px}
+@media (pointer:coarse) {.range-options button {min-height:44px}}
