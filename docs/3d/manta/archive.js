@@ -3,6 +3,8 @@ const findWork = id => works.find(work => work.id === id);
 const pad = n => String(n).padStart(2, '0');
 const icon = (id, style = '') => '<svg aria-hidden="true" class="' + style + '"><use href="#' + id + '"/></svg>';
 const viewer = $('viewer');
+const archiveTitle = document.title;
+const project = document.querySelector('nav.bar').getAttribute('aria-label');
 let slide = 0;
 let filtered = works;
 let active;
@@ -62,7 +64,8 @@ function filter(group) {
   $('works').replaceChildren(...filtered.map(card));
   $('status').textContent = group + ', ' + filtered.length + ' works';
 }
-for (const group of ['All work', 'Films', 'Scenes', 'Animation', 'Takes', 'Stills']) {
+const groups = $('filters').dataset.groups?.split(',') || ['Films', 'Scenes', 'Animation', 'Takes', 'Stills'];
+for (const group of ['All work', ...groups]) {
   const button = document.createElement('button');
   button.textContent = group;
   button.onclick = () => filter(group);
@@ -83,6 +86,7 @@ function chapters(cues, seek) {
     const button = document.createElement('button');
     const stamp = document.createElement('span');
     stamp.textContent = pad(Math.floor(time / 60)) + ':' + pad(Math.floor(time % 60));
+    if ($('cues').hasAttribute('data-tenths')) stamp.textContent += '.' + Math.floor(time * 10) % 10;
     button.append(stamp, name);
     button.onclick = () => {
       seek(time);
@@ -246,7 +250,8 @@ function nativeFilm(item, autoplay, time = 0) {
   const video = document.createElement('video');
   video.controls = true;
   video.playsInline = true;
-  video.preload = 'metadata';
+  video.preload = item.preload || 'metadata';
+  video.loop = Boolean(item.loop);
   video.poster = item.image;
   video.src = item.video;
   video.setAttribute('aria-label', item.title);
@@ -269,7 +274,7 @@ function nativeFilm(item, autoplay, time = 0) {
 function renderItem(item, autoplay = false) {
   active = item;
   $('name').textContent = item.title;
-  document.title = 'Manta, ' + item.title + ' — Paul Colton';
+  document.title = project + ', ' + item.title + ' — Paul Colton';
   $('summary').textContent = item.summary;
   $('note').textContent = item.note || '';
   $('format').textContent = [item.type,item.duration].filter(Boolean).join('  ·  ');
@@ -322,7 +327,7 @@ viewer.oncancel = event => { event.preventDefault(); dismiss(); };
 viewer.onclose = () => {
   if (viewer.open) return; // A new deep link may have reopened the viewer before close fired.
   clearScreen();
-  document.title = 'Manta — Paul Colton';
+  document.title = archiveTitle;
 };
 viewer.onkeydown = event => {
   if (event.target.tagName === 'VIDEO' || event.altKey || event.metaKey || event.ctrlKey) return;

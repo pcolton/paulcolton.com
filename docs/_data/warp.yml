@@ -1,0 +1,109 @@
+# Cues use one-based frames from the finished films. Keep the latest study first.
+- id: liquid-mercury
+  file: mercury
+  title: Liquid Mercury
+  group: Liquids
+  type: High Drop · Stereo
+  duration: '00:10'
+  fps: 48
+  alt: A silver drop hangs over its reflection in a pool of liquid metal beside two smaller beads.
+  summary: Watch the reflection just before the drop hits. Then follow the rim as it catches the two beads on the right.
+  note: I raised the drop to the equivalent of a 62 mm fall and increased the particle count from 2.18 to 7.37 million. I tuned surface tension by eye to get that heavy, mercury-like roll. The first bridge, impact and last two mergers each have their own sound.
+  cues: [[1, Beads], [52, First bridge], [232, Reflection], [241, Impact], [275, Side beads], [350, Open ring], [460, Closure]]
+
+- id: knot-engine
+  file: knot
+  title: Knot Engine
+  group: Motion
+  type: 360° turntable
+  duration: '00:20'
+  fps: 48
+  alt: A brass crank traces a translucent blue trefoil above a circular dial.
+  summary: Two turns of the dial and three of the crank draw a knot with three crossings. The orange ball is the pen.
+  note: Warp sampled the ball at 3,072 positions to find the surface it sweeps through space. Once the knot closes, I keep the whole machine turning and lower the camera. From the side you can see which strand passes over the next.
+  cues: [[1, First turn], [241, Halfway around], [495, Closed trefoil], [769, Side view]]
+
+- id: black-sand
+  file: sand
+  title: Black Sand and Brass
+  group: Grains
+  type: 6.67 million grains
+  duration: '00:12'
+  fps: 48
+  alt: Black and gold grains divide into ribbons around eight brass posts on a dark ramp.
+  summary: Pick a gold stripe and follow it between the posts. At the middle deflector, some of the stream spills over the top.
+  note: At full flow the ramp holds 6,666,240 moving grains. The important change here was timing. Doubling the number of steps to 24,000 cut the overlap between grains from 0.158 to 0.049 mm at the 99th percentile in one sampled frame.
+  cues: [[1, Feed opens], [145, Streams divide], [265, Over the post], [465, Last grains]]
+
+- id: flight
+  file: flight
+  title: Flight
+  group: Motion
+  type: Pigment · Loop
+  duration: '00:12'
+  fps: 48
+  loop: true
+  alt: Turquoise, yellow and red pigment forms a hummingbird with outstretched wings.
+  summary: At six seconds the currents line up and a hummingbird comes into focus. A moment later the feathers are drifting apart again.
+  note: I started with the bird and worked outward. Warp moves 33,554,432 pigment particles through a repeating flow. Every particle returns to its starting point. Leaving the duplicate last frame out keeps the loop moving through the seam.
+  cues: [[1, Currents], [193, Feathers], [289, Hummingbird], [481, Return]]
+
+- id: afterflow
+  file: afterflow
+  title: Afterflow
+  group: Liquids
+  type: 2.46 million particles
+  duration: '00:13'
+  fps: 24
+  alt: Blue water breaks into spray around a copper block in a clear tank.
+  summary: I ran the same dam break again and stayed with it until the last small waves were barely moving.
+  note: Halving the grid spacing to 10 mm took eight times as many particles for the same water. Over 9.34 simulated seconds, the root mean square speed fell from a peak of 1.754 m/s to 0.00364 m/s. Watch the light move on the surface in the final second.
+  cues: [[1, Release], [43, Peak speed], [81, Rebound], [168, Settling], [289, Final second]]
+
+- id: breakwater
+  file: breakwater
+  title: Breakwater
+  group: Liquids
+  type: 307,648 particles
+  duration: '00:05'
+  fps: 24
+  alt: A collapsing column of blue water splits around a copper pier in a glass tank.
+  summary: A column of water falls under gravity. Two streams race around a copper pier and run up the far wall.
+  note: This was my first test of the whole volume. A grid solves for pressure and particles carry the motion. Where the sheet in Liquid Crown had a prescribed edge, the water here can separate at the pier and rejoin behind it.
+  cues: [[1, Release], [49, Split flow], [92, Impact detail], [106, Far wall]]
+
+- id: liquid-crown
+  file: crown
+  title: Liquid Crown
+  group: Liquids
+  type: Thin sheet
+  duration: '00:05'
+  fps: 24
+  alt: A transparent crown of water sheds droplets above copper and teal rings.
+  summary: A single drop lifts a thin wall of water. Its rim stretches into points and sheds tiny beads.
+  note: I let gravity and tension shape the sheet, but I timed the breakup and built the pool ripples separately. Those rings seemed to fade in. That small giveaway made me want to simulate the water underneath the splash, too.
+  cues: [[1, Falling drop], [17, Contact], [58, Crown], [97, Collapse]]
+
+- id: silent-wake
+  file: wake
+  title: Silent Wake
+  group: Waves
+  type: Moving pressure
+  duration: '00:05'
+  fps: 24
+  alt: A gold sphere pulls a curved wake across glossy black water.
+  summary: The gold sphere changes direction. Look to the left and you can still see the heading it had a second ago.
+  note: I moved a patch of pressure along an S curve. Each point in the water has a single height, enough for the wake to remember where the sphere has been. A breaking wave that folds over itself would need more than one height there.
+  cues: [[1, First heading], [41, Earlier crests], [85, Turn]]
+
+- id: echoes
+  file: echoes
+  title: Echoes
+  group: Waves
+  type: Wave interference
+  duration: '00:04'
+  fps: 24
+  alt: Intersecting circular ripples catch copper and teal reflections on a dark pool.
+  summary: Five taps disturb a pool. Follow the first two rings through their intersection as a third spreads into them.
+  note: I started with two seconds of wave motion and played it at half speed. Moving a bright reflection across the crossing made small changes in slope easier to see. I could relight the same saved surface without running Warp again.
+  cues: [[1, Two rings], [16, Intersection], [34, Third ripple], [72, Last tap]]
