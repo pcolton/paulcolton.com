@@ -2,6 +2,10 @@
 
 [3D](https://paulcolton.com/3d/) · [Apps](https://paulcolton.com/3d/apps/) · [Games](https://paulcolton.com/3d/games/) · [Rover](https://paulcolton.com/3d/rover/) · [Kyoto previews](https://paulcolton.com/3d/kyoto/preview/) · [Kyoto static](https://paulcolton.com/3d/kyoto/) · [Kyoto walkthrough](https://paulcolton.com/3d/kyoto/walkthrough/)
 
+## Post a video
+
+Use YouTube first and keep a matching site-hosted MP4 for native playback. Follow the [video posting instructions](AGENTS.md) for the Manta example, chapter controls and release checks.
+
 ## Add an app or game
 
 Put its thumbnail in `docs/3d/apps/` or `docs/3d/games/`, and add a name, short label, website URL, image filename and alt text to [apps.yml](docs/_data/apps.yml) or [games.yml](docs/_data/games.yml). The [Apps](https://paulcolton.com/3d/apps/) and [Games](https://paulcolton.com/3d/games/) tabs show items in the order listed, and each thumbnail links directly to the item’s site. Use `position` to adjust the crop if needed. Set `app_store` to an App Store address to show Apple’s badge under the card, once the app is released. Set `coming_soon` to a store name, such as `Steam`, to show “Coming soon to Steam” beside it. Update the `description` in the section’s `index.html` too, since link previews use it. The homepage always opens on 3D.
@@ -35,7 +39,7 @@ Remove the leading `#` from the fields you need in the template. Paths are relat
 - `subtitle` adds italic text after the title. `label` changes the small heading above it.
 - `format` and `resolution` add details to the preview page.
 - `full_image` points to a larger image, used for high-density displays and the full-size link.
-- For a film, set `video` to a web-ready MP4 in the same folder. Set `video_width`, `video_height` and `duration` to match. The regular `image` becomes the poster, and **View still** opens `full_image` or the poster. See [Rover’s content file](docs/3d/rover/index.md).
+- For a film, follow the [YouTube-first workflow](AGENTS.md) and set `video` to the fallback MP4 in the same folder. Set `video_width`, `video_height` and `duration` to match. The regular `image` becomes the poster, and **View still** opens `full_image` or the poster. See [Rover’s content file](docs/3d/rover/index.md).
 - `films` adds more films to a work that already has a `video`. Each needs a unique `name`, a `video` and an `image` for its poster. It can also have its own `description`, `thumbnail`, `full_image`, `video_width`, `video_height`, `duration`, `format` and `resolution`. The main film comes first, named after `subtitle` unless you set `first_film`. Visitors switch films below the player, and `?film=name` links straight to one. The gallery card shows only the title.
 - `viewer` points to an interactive document like `scene.html`. This changes **View full image** to **Open scene**. Set `viewer_label` to rename the button and `size_label` for the file size in the notes.
 - `second_viewer` adds a second button directly below the first. Set `second_viewer_label` and `second_size_label` for its text and file size. The second link always opens its own viewer. Selecting a preview only changes the first link and the large image.
@@ -48,7 +52,7 @@ Remove the leading `#` from the fields you need in the template. Paths are relat
 
 The archive uses its own [page](docs/3d/manta/index.html). Its `archive: true` flag includes it in the gallery and the gallery’s link preview. Keep the existing filenames to preserve direct links to videos and stills.
 
-Add web copies in `docs/3d/manta/` and an entry in [collection.js](docs/3d/manta/collection.js). The array sets the grid order. Keep the ID stable for links like [Assembly 07](https://paulcolton.com/3d/manta/#assembly). Use a group from Films, Scenes, Animation, Takes or Stills. Chapter times are seconds from the first frame. The `features` array controls the carousel. If the opening feature changes, update the initial image and text in the HTML too.
+For films, pair the `youtube` ID with the `video` fallback as shown in [AGENTS.md](AGENTS.md). Add web copies in `docs/3d/manta/` and an entry in [collection.js](docs/3d/manta/collection.js). The array sets the grid order. Keep the ID stable for links like [Assembly 07](https://paulcolton.com/3d/manta/#assembly). Use a group from Films, Scenes, Animation, Takes or Stills. Chapter times are seconds from the first frame. The `features` array controls the carousel. If the opening feature changes, update the initial image and text in the HTML too.
 
 ## Development
 
