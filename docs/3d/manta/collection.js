@@ -12,7 +12,7 @@ const works = [
   },
   {
     id: 'leviathan', title: 'Leviathan', group: 'Films', type: 'Short film',
-    duration: '01:00', video: 'leviathan.mp4', image: '01-over-the-desert.webp', cover: '01-over-the-desert-thumb.webp',
+    duration: '01:00', youtube: 'GpXisanNL8g', video: 'leviathan.mp4', image: '01-over-the-desert.webp', cover: '01-over-the-desert-thumb.webp',
     alt: 'A crescent-shaped carrier hovers above thousands of robots in the desert.',
     summary: 'From a single berth, the camera dives through the ship to the desert below.',
     note: 'The nave alone holds 3,804 berths. As the camera clears the hull, look for the same curve as the sensor wing on each machine below.',
@@ -20,7 +20,7 @@ const works = [
   },
   {
     id: 'fog', title: 'Fog', group: 'Films', type: 'Short film',
-    duration: '00:22', video: 'fog.mp4', image: 'fog-still.webp', cover: 'fog-poster.webp',
+    duration: '00:22', youtube: 'QE96OxhLvI8', video: 'fog.mp4', image: 'fog-still.webp', cover: 'fog-poster.webp',
     alt: 'Manta faces the camera in blue fog with a red glow inside the cannon.',
     summary: 'Manta rolls out of the fog and takes aim. Contains a bright flash.',
     note: 'The cannon flares, dims for a moment, then fires until the beam fills the frame. I made this film with Claude Opus using the model and rig from Wake.',
@@ -28,7 +28,7 @@ const works = [
   },
   {
     id: 'wake', title: 'Wake', group: 'Films', type: 'Short film',
-    duration: '00:40', video: 'manta.mp4', image: 'reveal.webp', cover: 'poster.webp', hero: 'look.jpg',
+    duration: '00:40', youtube: '8sNTTd--RD0', video: 'manta.mp4', image: 'reveal.webp', cover: 'poster.webp', hero: 'look.jpg',
     alt: 'A tracked machine faces the camera, its wing-shaped head lit by amber eyes and its cannon glowing red.',
     summary: 'A hundred amber lights flicker on, two at a time. Manta wakes in the dark.',
     note: 'I wanted Manta to look alive before you could see the whole machine. The lights under the brow come on in pairs, starting in the middle and working out toward the tips.',
