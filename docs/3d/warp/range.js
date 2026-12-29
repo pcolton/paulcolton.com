@@ -1,11 +1,16 @@
-// The same MP4 timeline is available in two grades. Keep a single media element
+// The same timeline is available in two grades and, optionally, two camera views.
+// Keep a single media element
 // so native controls, chapter callbacks, volume and mute survive a change.
 (() => {
   let preference = 'auto';
 
   window.attachWarpRange = (video, item) => {
     const panel = document.querySelector('[data-range]');
-    const choices = panel.querySelectorAll('button');
+    const choices = panel.querySelectorAll('.range-options button');
+    const angles = panel.querySelector('[data-angle]');
+    const cameras = angles.querySelectorAll('button');
+    let alternate = Boolean(item.angle && location.hash === '#' + item.angle.id);
+    let source;
     const status = panel.querySelector('[role=status]');
     const display = matchMedia('(dynamic-range: high)');
     const canDecode = video.canPlayType('video/mp4; codecs="' + (item.hdr_codec || 'hvc1.2.4.L153.B0') + '"');
@@ -18,7 +23,9 @@
         (preference === 'auto' && display.matches && Boolean(canDecode)));
       for (const choice of choices) choice.setAttribute('aria-pressed', choice.value === preference);
       status.textContent = failed ? 'HDR unavailable · Using SDR' : useHDR ? 'Using HDR10' : 'Using SDR';
-      if (hdr === useHDR && !video.error) return;
+      const view = alternate ? item.angle : item;
+      const next = useHDR ? view.hdr : view.video;
+      if (source === next && !video.error) return;
       clearTimeout(timer);
       const initial = hdr === undefined;
       hdr = useHDR;
@@ -27,8 +34,16 @@
         resume = !video.paused && !video.ended;
         if (video.readyState || video.currentTime) position = video.currentTime;
       }
-      video.src = useHDR ? item.hdr : item.video;
-      if (initial) return;
+      if (item.angle) {
+        for (const button of cameras) button.setAttribute('aria-pressed', (button.value === 'alternate') === alternate);
+        video.poster = view.image;
+        video.setAttribute('aria-label', alternate ? item.title + ' · ' + view.label : item.title);
+        document.getElementById('full').href = view.image;
+      }
+      source = next;
+      video.src = next;
+      // Choosing a camera or grade on the poster should not fetch the movie.
+      if (initial || (!resume && !position)) return;
       video.load();
       video.playbackRate = speed;
       if (position) video.currentTime = position;
@@ -77,6 +92,18 @@
       failed = false;
       select();
     };
+    angles.hidden = !item.angle;
+    if (item.angle) {
+      angles.querySelector('[value=alternate]').textContent = item.angle.label;
+      for (const camera of cameras) camera.onclick = () => {
+        const requested = camera.value === 'alternate';
+        if (alternate === requested) return;
+        alternate = requested;
+        failed = false;
+        history.replaceState(history.state, '', '#' + (alternate ? item.angle.id : item.id));
+        select();
+      };
+    }
     const onDisplayChange = () => { if (preference === 'auto') select(); };
     display.addEventListener('change', onDisplayChange);
     panel.hidden = false;
@@ -85,7 +112,8 @@
       clearTimeout(timer);
       events.abort();
       display.removeEventListener('change', onDisplayChange);
-      for (const choice of choices) choice.onclick = null;
+      for (const choice of [...choices, ...cameras]) choice.onclick = null;
+      angles.hidden = true;
       panel.hidden = true;
       video.pause();
       video.removeAttribute('src');

@@ -1,4 +1,24 @@
 # Cues use one-based frames from the finished films. Keep the latest study first.
+- id: whiteout
+  file: whiteout
+  hdr: whiteout-hdr.mp4
+  hdr_codec: hvc1.2.4.L153.90
+  angle:
+    id: whiteout-blade
+    label: Blade
+    file: whiteout-blade
+    hdr: whiteout-blade-hdr.mp4
+  title: Whiteout
+  group: Grains
+  type: 67.2 million particles
+  duration: '00:16'
+  fps: 48
+  alt: An orange tracked snowplow pushes a low ridge of snow in front of a mountain radar station.
+  summary: Watch the snow climb the blade and fold over itself. Then switch to the blade camera to see the ridge spill off one end.
+  note: I drove Forma3D’s Snow Stryker through 67,163,724 snow particles in NVIDIA Warp. The first scoop trapped the snow. Opening the ends and angling the blade gave it a way out. Both cameras follow the same eight seconds of motion at half speed.
+  field_note: {anchor: whiteout-notes, label: Follow the snow}
+  cues: [[1, Approach], [193, The drift], [409, Tracks], [537, Cleared path], [690, Stop]]
+
 - id: inverse-machine
   file: inverse-machine
   hdr: inverse-machine-hdr.mp4

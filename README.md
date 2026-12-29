@@ -56,14 +56,21 @@ For films, pair the `youtube` ID with the `video` fallback as shown in [AGENTS.m
 
 ## Add HDR to a [Warp film](https://paulcolton.com/3d/warp/)
 
-In [warp.yml](docs/_data/warp.yml), keep the existing `file` stem for the SDR MP4, thumbnail and still. Add an optional `hdr` URL only when the matching HDR10 web copy is available. For example, a future Whiteout entry could include these fields.
+In [warp.yml](docs/_data/warp.yml), keep the existing `file` stem for the SDR MP4, thumbnail and still. Add an optional `hdr` URL only when the matching HDR10 web copy is available. The [Whiteout film](https://paulcolton.com/3d/warp/#whiteout) and its [blade camera](https://paulcolton.com/3d/warp/#whiteout-blade) share one entry.
 
 ```yaml
 file: whiteout
 hdr: whiteout-hdr.mp4
+angle:
+  id: whiteout-blade
+  label: Blade
+  file: whiteout-blade
+  hdr: whiteout-blade-hdr.mp4
 ```
 
-The two files must have the same edit, timestamps, frame rate and audio. Keep the SDR copy H.264 and use a fast-start HEVC Main 10 MP4 with an hvc1 tag, BT.2020 primaries, PQ and HDR10 metadata. The default capability check assumes Main 10 level 5.1. Use `hdr_codec` for another codec string. Keep web copies under the host's file limit and store masters outside the site.
+For a single camera, omit `angle`. For a synchronized second view, give it a unique fragment ID, button label, matching MP4 and WebP poster stem, and its own HDR file. Both views use the same timeline and chapter marks. Test a camera switch during playback and on pause, then open the alternate link directly.
+
+For each camera the two grades must have the same edit, timestamps, frame rate and audio. Keep the SDR copy H.264 and use a fast-start HEVC Main 10 MP4 with an hvc1 tag, BT.2020 primaries, PQ and HDR10 metadata. The default capability check assumes Main 10 level 5.1. Use `hdr_codec` for another codec string. Keep web copies under the host's file limit and store masters outside the site.
 
 [Auto](docs/3d/warp/range.js) checks display capability and codec support before choosing HDR. An HDR error or extended buffering switches back to SDR. Viewers can also choose either grade manually. The selection applies to paired films during the current page visit. The status shows the file being used, since a display can still tone-map HDR. Entries without an HDR URL keep the original player. The selector applies to the site copy when YouTube is the primary player.
 

@@ -75,3 +75,46 @@ nav.bar .brand {text-transform:none;letter-spacing:-.04em;font-size:clamp(20px,2
 .range-options [aria-pressed=true] {background:var(--amber);color:#101820}
 [data-range] [role=status] {color:#bac8ce;font-size:14px}
 @media (pointer:coarse) {.range-options button {min-height:44px}}
+
+.art[data-id=whiteout] img {object-position:center 25%}
+[data-angle] {display:flex;gap:3px;padding-right:14px;border-right:1px solid var(--line)}
+[data-angle] button {min-height:42px;padding:0 10px;color:var(--muted);font-size:14px;border-bottom:2px solid transparent}
+[data-angle] [aria-pressed=true] {border-color:var(--amber);color:var(--amber)}
+@media(max-width:600px) {
+  [data-angle] {width:100%;border:0}
+  [data-angle] button {min-width:76px;min-height:44px}
+}
+/* Reserve the graph's space while the static section is visible. */
+#snow-roll {display:grid;grid-template-columns:minmax(0,1fr)}
+#snow-roll img,.snow-plot {grid-area:1/1;align-self:center}
+#snow-roll img:not([hidden]) ~ .snow-plot,
+#snow-roll img:not([hidden]) ~ figcaption #snow-watch {visibility:hidden}
+#snow-roll figcaption {grid-area:2/1}
+.snow a {display:inline;color:var(--amber)}
+.snow a:hover,#snow-watch:hover {text-decoration:underline}
+.snow figure {min-width:0}
+.snow-plot {background:#0b141c;padding:clamp(12px,2vw,24px);border:1px solid #293844;border-radius:6px;color:#baccd7}
+.snow-readings,.snow-key,.snow-time,#snow-tests [role=group] {display:flex;align-items:center}
+.snow-readings {justify-content:space-between;font-size:14px}
+.snow-readings div:last-child {text-align:right}
+.snow-readings strong {display:block;font-size:clamp(20px,2.1vw,30px);color:var(--text);font-weight:550;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.snow-key {gap:clamp(14px,2.6vw,32px);font-size:14px;margin:12px 0 6px}
+.snow-key span:first-child {color:#ffb773}
+.snow-key span:nth-child(2) {color:#77cff9}
+.snow-plot canvas {display:block;width:100%;height:auto}
+.snow-time {gap:14px;font-size:14px;border-top:1px solid var(--line);margin-top:10px;padding-top:10px}
+#snow-play {min-width:54px;min-height:44px;color:var(--amber);font-weight:600}
+#snow-frame {margin:0;min-width:0;flex:1;accent-color:var(--amber);height:44px;cursor:pointer}
+#snow-clock {font:13px var(--mono);white-space:nowrap}
+#snow-roll figcaption {flex-wrap:wrap;gap:0 12px;align-items:center}
+#snow-watch {color:var(--amber);min-height:44px}
+#snow-watch svg {width:16px}
+#snow-tests [role=group] {border-bottom:1px solid var(--line);margin-bottom:14px;gap:clamp(15px,3vw,32px)}
+#snow-tests button {min-height:44px;font-size:14px;border-bottom:2px solid transparent;color:var(--muted)}
+#snow-tests [aria-pressed=true] {color:var(--amber);border-color:currentColor}
+#snow-tests button:hover,[data-angle] button:hover {color:var(--text)}
+@media(max-width:420px) {
+  .snow-key,.snow-readings,#snow-tests button {font-size:13px}
+  .snow-time {gap:8px}
+  #snow-clock {font-size:12px}
+}

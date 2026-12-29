@@ -326,7 +326,7 @@ function dismiss() {
 function route() {
   // Preserve links from the original two-film player.
   const key = location.hash.slice(1) || new URLSearchParams(location.search).get('film')?.toLowerCase();
-  const item = findWork(key);
+  const item = findWork(key) || works.find(work => work.angle && work.angle.id === key);
   if (item) renderItem(item);
   else if (viewer.open) viewer.close();
 }

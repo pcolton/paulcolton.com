@@ -4,10 +4,10 @@ archive: true
 created: "2026-12-29"
 label: Simulation studies
 title: NVIDIA Warp Explorations
-description: Paul Colton’s short films and experiments in NVIDIA Warp, from a portrait drawn with 25,769 ball bearings to a hummingbird made of pigment and a splash of liquid metal.
-image: inverse-machine.jpg
-thumbnail: inverse-machine-thumb.webp
-alt: Silver bearings form the tracks of Manta on a dark belt as copper bearings fall through rows of brass pins.
+description: Short films by Paul Colton exploring NVIDIA Warp, from a plow pushing 67 million snow particles to a portrait of a robot drawn with ball bearings.
+image: whiteout.jpg
+thumbnail: whiteout-thumb.webp
+alt: An orange tracked snowplow pushes a low ridge of snow in front of a mountain radar station.
 ---
 {% assign lead = site.data.warp.first -%}
 <!doctype html>
@@ -31,18 +31,22 @@ alt: Silver bearings form the tracks of Manta on a dark belt as copper bearings 
   <link rel="stylesheet" href="../manta/archive.css?v=3">
   <link rel="stylesheet" href="/3d/portfolio.css">
   <script defer src="/3d/gallery.js?v=7"></script>
-  <link rel="stylesheet" href="warp.css?v=3">
+  <link rel="stylesheet" href="warp.css?v=4">
   <script>
+    const media = item => ({
+      ...item, video: item.file + '.mp4', image: item.file + '.webp'
+    });
     const works = {{ site.data.warp | jsonify }}.map(item => ({
-      ...item, video: item.file + '.mp4', image: item.file + '.webp',
+      ...media(item), angle: item.angle && media(item.angle),
       cover: item.file + '-thumb.webp', preload: 'none',
       cues: item.cues.map(([frame, name]) => [(frame - 1) / item.fps, name])
     }));
     works[0].hero = '{{ page.image }}';
-    const features = works.slice(0, 5).map(item => item.id);
+    const features = works.slice(0, 6).map(item => item.id);
   </script>
-  <script defer src="range.js?v=1"></script>
-  <script defer src="../manta/archive.js?v=7"></script>
+  <script defer src="range.js?v=2"></script>
+  <script defer src="../manta/archive.js?v=8"></script>
+  <script defer src="snow.js?v=1"></script>
 </head>
 <body>
   <svg aria-hidden="true" class="icons" xmlns="http://www.w3.org/2000/svg">
@@ -98,12 +102,62 @@ alt: Silver bearings form the tracks of Manta on a dark belt as copper bearings 
       <noscript>
         {% for film in site.data.warp %}
         <h3><a href="{{ film.file }}.mp4">{{ film.title }} · {{ film.duration }}{% if film.hdr %} · SDR{% endif %}</a>{% if film.hdr %} · <a href="{{ film.hdr }}">4K HDR10</a>{% endif %}</h3>
+        {% if film.angle %}
+        <p>{{ film.angle.label }} camera · <a href="{{ film.angle.file }}.mp4">SDR</a> · <a href="{{ film.angle.hdr }}">4K HDR10</a></p>
+        {% endif %}
         <p>{{ film.note }}</p>
         {% endfor %}
       </noscript>
     </section>
     <section class="wrap journal" id="notes" aria-labelledby="notes-title">
       <h2 class="kicker" id="notes-title">Field notes</h2>
+      <article id="whiteout-notes" class="snow">
+        <div>
+          <h3>Why does the snow roll?</h3>
+          <p>The curved blade in <a href="#whiteout">Whiteout</a> lifts the snow until it tips over the crest. Five seconds into the film, snow next to the steel was rising at 1.32 m/s. Half a meter ahead it was falling at 1.68 m/s.</p>
+          <p>I angled the blade 25°. The crest also slid sideways at 1.23 m/s toward the open end. That’s easiest to see from the <a href="#whiteout-blade">blade camera</a>.</p>
+          <p class="hint">These speeds are medians relative to the blade at frame 240. The side view follows a 16 cm slice through its center. In this view the ground moves to the left.</p>
+        </div>
+        <figure id="snow-roll">
+          <img src="whiteout-flow.webp" width="1280" height="720" loading="lazy" alt="At frame 240 the snow rises up the curved blade and falls down the front of a 62 cm ridge.">
+          <div class="snow-plot">
+            <div class="snow-readings">
+              <div>Snow height <strong id="snow-height">62.3 cm</strong></div>
+              <div>Plow speed <strong id="snow-speed">10.37 km/h</strong></div>
+            </div>
+            <div class="snow-key"><span>↗ Rising</span><span>↘ Falling</span><span>← Level</span></div>
+            <canvas width="1280" height="490" role="img" aria-label="Side view of the blade and snow"></canvas>
+            <div class="snow-time">
+              <button type="button" id="snow-play" aria-label="Play surface motion">Play</button>
+              <input id="snow-frame" type="range" min="1" max="768" value="240" aria-label="Snow motion frame">
+              <span id="snow-clock">Frame 240</span>
+            </div>
+          </div>
+          <figcaption>
+            <span>Longer arrows show faster surface motion.</span>
+            <button type="button" id="snow-watch">See this in the film <svg aria-hidden="true"><use href="#arrow"/></svg></button>
+          </figcaption>
+        </figure>
+      </article>
+      <article class="snow" id="snow-packing">
+        <div>
+          <h3>Why do the clumps look like rocks?</h3>
+          <p>I used the material point method in NVIDIA Warp. The particles carried the snow’s motion. A 15 mm grid let neighboring particles push against each other. Under the tracks, the snow packed into grooves nearly 3 cm below the center strip.</p>
+          <p>I added the loose pieces as a separate layer. They could collide, shrink and disappear, but they kept their hard edges and never became part of the snow beneath them.</p>
+          <p>Next time I’d let the pieces flatten under pressure and work back into the bank, filling the gaps between them.</p>
+        </div>
+        <figure id="snow-tests">
+          <div role="group" aria-label="Snow passes at frame 270" hidden>
+            <button type="button" aria-pressed="false">First scoop</button>
+            <button type="button" aria-pressed="false">Loose pieces</button>
+            <button type="button" aria-pressed="true">Final pass</button>
+          </div>
+          <img hidden loading="lazy" src="whiteout-scoop.webp" width="1280" height="720" alt="The scoop has trapped a bank of snow almost as high as the cab.">
+          <img hidden loading="lazy" src="whiteout-fragments.webp" width="1280" height="720" alt="Round pieces pile up in front of the blade and stay separate.">
+          <img loading="lazy" src="whiteout-drift.webp" width="1280" height="720" alt="The lower snow ridge spills past the end of the blade, with hard clumps still visible along the front.">
+          <figcaption>Frame 270. I changed the blade, snow depth and material between runs.</figcaption>
+        </figure>
+      </article>
       <article class="landings" id="landings">
         <div>
           <h3>What makes the portrait appear?</h3>
@@ -211,6 +265,10 @@ alt: Silver bearings form the tracks of Manta on a dark belt as copper bearings 
       <div class="caption">
         <div class="facts"><span id="format"></span><a id="full" target="_blank" rel="noopener">View still <svg class="diagonal"><use href="#arrow"/></svg></a></div>
         <div data-range hidden>
+          <div role="group" aria-label="Camera" data-angle hidden>
+            <button type="button" value="main" aria-pressed="true">Film</button>
+            <button type="button" value="alternate" aria-pressed="false"></button>
+          </div>
           <div class="range-options" role="group" aria-label="Video dynamic range">
             <button type="button" value="auto" aria-pressed="true">Auto</button>
             <button type="button" value="hdr" aria-pressed="false">HDR</button>
