@@ -54,13 +54,12 @@ The archive uses its own [page](docs/3d/manta/index.html). Its `archive: true` f
 
 For films, pair the `youtube` ID with the `video` fallback as shown in [AGENTS.md](AGENTS.md). Add web copies in `docs/3d/manta/` and an entry in [collection.js](docs/3d/manta/collection.js). The array sets the grid order. Keep the ID stable for links like [Assembly 07](https://paulcolton.com/3d/manta/#assembly). Use a group from Films, Scenes, Animation, Takes or Stills. Chapter times are seconds from the first frame. The `features` array controls the carousel. If the opening feature changes, update the initial image and text in the HTML too.
 
-## Add HDR to a [Warp film](https://paulcolton.com/3d/warp/)
+## Publish a [Warp film](https://paulcolton.com/3d/warp/)
 
-In [warp.yml](docs/_data/warp.yml), keep the existing `file` stem for the SDR MP4, thumbnail and still. Add an optional `hdr` URL only when the matching HDR10 web copy is available. The [Whiteout film](https://paulcolton.com/3d/warp/#whiteout) and its [blade camera](https://paulcolton.com/3d/warp/#whiteout-blade) share one entry.
+In [warp.yml](docs/_data/warp.yml), keep the existing `file` stem for the SDR MP4, thumbnail and still. Add an optional `hdr` filename only when the matching HDR10 web copy is available. The [Whiteout film](https://paulcolton.com/3d/warp/#whiteout) and its [blade camera](https://paulcolton.com/3d/warp/#whiteout-blade) share one entry.
 
 ```yaml
 file: whiteout
-cdn: https://media.paulcolton.com/3d/warp/
 hdr: whiteout-hdr.mp4
 angle:
   id: whiteout-blade
@@ -69,17 +68,23 @@ angle:
   hdr: whiteout-blade-hdr.mp4
 ```
 
-Whiteout uses Bunny Storage and the Standard CDN. The `media` CNAME at Hover points to `paulcolton-media.b-cdn.net`. Bunny manages the certificate. Upload the four web MP4s unchanged to `3d/warp/` in the `paulcolton-media` storage zone.
+The Warp player streams all films from Bunny Storage through the Standard CDN. The `media` CNAME at Hover points to `paulcolton-media.b-cdn.net`. Bunny manages the certificate. Keep relative filenames and the original MP4s in `docs/3d/warp/` for existing links, playback without JavaScript and automatic recovery if the CDN fails.
 
-The optional `cdn` directory applies to both cameras and grades in the Warp player. Use a trailing slash and relative filenames. Keep the four MP4s in the site for now. They provide automatic fallback if the CDN fails and preserve direct links, including playback without JavaScript. Remove the `cdn` line to switch Whiteout back to site delivery.
+Before publishing, upload the approved web copies to `3d/warp/` in `paulcolton-media`. Use the Warp project’s `warp-media` wrapper for each synced edit. For older SDR-only films, run [bunny-upload](https://github.com/pcolton/bunny-upload) from the video directory. Both commands verify delivery. Use new filenames for changed cuts.
 
-For a new cut, replace the matching site and storage copies, purge any overwritten CDN URLs and check the delivered bytes and seeking before publishing. Use a new filename or versioned URL when browser copies may still be cached.
+```sh
+warp-media --dry-run whiteout whiteout-blade
+warp-media whiteout whiteout-blade
+bunny-upload flight.mp4 --to 3d/warp/ --verify-only
+```
+
+[The archive](docs/3d/warp/index.html) sets `video_cdn` for every view and grade. Use a trailing slash. Set `cdn: false` on an individual study in the film list to serve that study directly from the site, or set `video_cdn: false` to do so for the whole archive. Check seeking and playback on the published site and again with the CDN blocked.
 
 For a single camera, omit `angle`. For a synchronized second view, give it a unique fragment ID, button label, matching MP4 and WebP poster stem, and its own HDR file. Both views use the same timeline and chapter marks. Test a camera switch during playback and on pause, then open the alternate link directly.
 
 For each camera the two grades must have the same edit, timestamps, frame rate and audio. Keep the SDR copy H.264 and use a fast-start HEVC Main 10 MP4 with an hvc1 tag, BT.2020 primaries, PQ and HDR10 metadata. The default capability check assumes Main 10 level 5.1. Use `hdr_codec` for another codec string. Keep web copies under the host's file limit and store masters outside the site.
 
-[Auto](docs/3d/warp/range.js) checks display capability and codec support before choosing HDR. An HDR error or extended buffering switches back to SDR. Viewers can also choose either grade manually. The selection applies to paired films during the current page visit. The status shows the file being used, since a display can still tone-map HDR. Entries without an HDR URL keep the original player. The selector applies to the site copy when YouTube is the primary player.
+[Auto](docs/3d/warp/range.js) checks display capability and codec support before choosing HDR. On a network error or prolonged buffering the player tries the same file on the site, keeping the current camera and time. If HDR cannot play, the player switches to SDR. Viewers can also choose either grade manually. The selection applies to paired films during the current page visit. The status shows the file being used, since a display can still tone-map HDR. SDR-only films keep the same native controls and hide the grade selector.
 
 ## Development
 

@@ -1,6 +1,5 @@
-// The same timeline is available in two grades and, optionally, two camera views.
-// Keep a single media element
-// so native controls, chapter callbacks, volume and mute survive a change.
+// Keep one native player when changing delivery hosts, grades or camera views.
+// SDR-only films use the same fallback without exposing the grade selector.
 (() => {
   let preference = 'auto';
 
@@ -10,6 +9,7 @@
     const angles = panel.querySelector('[data-angle]');
     const cameras = angles.querySelectorAll('button');
     let alternate = Boolean(item.angle && location.hash === '#' + item.angle.id);
+    const hasHDR = Boolean(item.hdr);
     let useCDN = Boolean(item.cdn);
     let source;
     const status = panel.querySelector('[role=status]');
@@ -20,7 +20,7 @@
     let hdr, timer, position = 0, resume = false, failed = false;
 
     function select() {
-      const useHDR = !failed && (preference === 'hdr' ||
+      const useHDR = hasHDR && !failed && (preference === 'hdr' ||
         (preference === 'auto' && display.matches && Boolean(canDecode)));
       for (const choice of choices) choice.setAttribute('aria-pressed', choice.value === preference);
       status.textContent = failed ? 'HDR unavailable · Using SDR' : useHDR ? 'Using HDR10' : 'Using SDR';
@@ -115,8 +115,8 @@
       };
     }
     const onDisplayChange = () => { if (preference === 'auto') select(); };
-    display.addEventListener('change', onDisplayChange);
-    panel.hidden = false;
+    if (hasHDR) display.addEventListener('change', onDisplayChange);
+    panel.hidden = !hasHDR;
     select();
     return () => {
       clearTimeout(timer);

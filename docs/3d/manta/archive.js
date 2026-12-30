@@ -253,7 +253,7 @@ function nativeFilm(item, autoplay, time = 0) {
   video.preload = item.preload || 'metadata';
   video.loop = Boolean(item.loop);
   video.poster = item.image;
-  if (item.hdr && window.attachWarpRange) {
+  if ((item.hdr || item.cdn) && window.attachWarpRange) {
     disposePlayer = window.attachWarpRange(video, item);
   } else {
     video.src = item.video;
