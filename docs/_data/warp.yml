@@ -36,6 +36,8 @@
 
 - id: liquid-mercury
   file: mercury
+  hdr: mercury-hdr.mp4
+  hdr_codec: hvc1.2.4.L153.90
   title: Liquid Mercury
   group: Liquids
   type: High Drop · Stereo
