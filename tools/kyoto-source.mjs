@@ -1,9 +1,14 @@
 import { existsSync } from 'node:fs';
 
-// The website and 3DModelling now share a parent. Keep the original layout
-// usable for checkouts that still have Kyoto directly beside the repository.
-const project = new URL('../../3DModelling/Kyoto/', import.meta.url);
-const directory = existsSync(project) ? project : new URL('../../Kyoto/', import.meta.url);
+// The Kyoto project is at ~/Development/3D/Kyoto, beside this checkout's
+// parent folder, and keeps its built pages in Dropbox behind its `dropbox`
+// link. Fall back to the two earlier layouts for older checkouts.
+const places = [
+    '../../3D/Kyoto/dropbox/final/',
+    '../../3DModelling/Kyoto/',
+    '../../Kyoto/',
+].map(place => new URL(place, import.meta.url));
+const directory = places.find(place => existsSync(place)) ?? places[0];
 
 export function kyotoSource(filename) {
     return new URL(filename, directory);

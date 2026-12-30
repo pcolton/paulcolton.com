@@ -141,7 +141,7 @@ C++ generated the Kyoto models and Blender Cycles rendered the frame at 2048 × 
 
 ### Refresh the Kyoto viewers
 
-The website checkout is at `~/Development/paulcolton.com/`. The two standalone HTML files live in `~/Development/3DModelling/Kyoto/`. Both tools look there first, relative to the checkout. They also support a `Kyoto/` folder directly beside the repository if the project directory is absent.
+The website checkout is at `~/Development/paulcolton.com/`. The Kyoto project is at `~/Development/3D/Kyoto/`, and its two standalone HTML files are in `dropbox/final/` there, which is `3D/Projects/Scenes/Kyoto/final` in Dropbox. Both tools look there first, relative to the checkout. They also support the two earlier layouts: `3DModelling/Kyoto/` beside the checkout, and a `Kyoto/` folder beside it.
 
 Run the command for the viewer you changed from the website root.
 
