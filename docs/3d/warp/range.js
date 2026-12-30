@@ -10,6 +10,7 @@
     const angles = panel.querySelector('[data-angle]');
     const cameras = angles.querySelectorAll('button');
     let alternate = Boolean(item.angle && location.hash === '#' + item.angle.id);
+    let useCDN = Boolean(item.cdn);
     let source;
     const status = panel.querySelector('[role=status]');
     const display = matchMedia('(dynamic-range: high)');
@@ -24,7 +25,8 @@
       for (const choice of choices) choice.setAttribute('aria-pressed', choice.value === preference);
       status.textContent = failed ? 'HDR unavailable · Using SDR' : useHDR ? 'Using HDR10' : 'Using SDR';
       const view = alternate ? item.angle : item;
-      const next = useHDR ? view.hdr : view.video;
+      const file = useHDR ? view.hdr : view.video;
+      const next = useCDN ? new URL(file, item.cdn).href : file;
       if (source === next && !video.error) return;
       clearTimeout(timer);
       const initial = hdr === undefined;
@@ -55,6 +57,14 @@
 
     function recover() {
       clearTimeout(timer);
+      // A CDN outage should keep the selected grade, camera and playhead.
+      // A codec failure calls for SDR on the same host instead.
+      const unsupportedHDR = hdr && (!canDecode || video.error?.code === MediaError.MEDIA_ERR_DECODE);
+      if (useCDN && !unsupportedHDR) {
+        useCDN = false;
+        select();
+        return;
+      }
       if (!hdr) {
         status.textContent = 'SDR unavailable · Try again later';
         return;
@@ -66,7 +76,7 @@
 
     function watch() {
       clearTimeout(timer);
-      if (hdr && resume) timer = setTimeout(recover, 12000);
+      if ((useCDN || hdr) && resume) timer = setTimeout(recover, 12000);
     }
 
     on('error', () => { if (video.error) recover(); });

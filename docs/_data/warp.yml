@@ -1,6 +1,7 @@
 # Cues use one-based frames from the finished films. Keep the latest study first.
 - id: whiteout
   file: whiteout
+  cdn: https://media.paulcolton.com/3d/warp/
   hdr: whiteout-hdr.mp4
   hdr_codec: hvc1.2.4.L153.90
   angle:

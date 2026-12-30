@@ -60,6 +60,7 @@ In [warp.yml](docs/_data/warp.yml), keep the existing `file` stem for the SDR MP
 
 ```yaml
 file: whiteout
+cdn: https://media.paulcolton.com/3d/warp/
 hdr: whiteout-hdr.mp4
 angle:
   id: whiteout-blade
@@ -67,6 +68,12 @@ angle:
   file: whiteout-blade
   hdr: whiteout-blade-hdr.mp4
 ```
+
+Whiteout uses Bunny Storage and the Standard CDN. The `media` CNAME at Hover points to `paulcolton-media.b-cdn.net`. Bunny manages the certificate. Upload the four web MP4s unchanged to `3d/warp/` in the `paulcolton-media` storage zone.
+
+The optional `cdn` directory applies to both cameras and grades in the Warp player. Use a trailing slash and relative filenames. Keep the four MP4s in the site for now. They provide automatic fallback if the CDN fails and preserve direct links, including playback without JavaScript. Remove the `cdn` line to switch Whiteout back to site delivery.
+
+For a new cut, replace the matching site and storage copies, purge any overwritten CDN URLs and check the delivered bytes and seeking before publishing. Use a new filename or versioned URL when browser copies may still be cached.
 
 For a single camera, omit `angle`. For a synchronized second view, give it a unique fragment ID, button label, matching MP4 and WebP poster stem, and its own HDR file. Both views use the same timeline and chapter marks. Test a camera switch during playback and on pause, then open the alternate link directly.
 
