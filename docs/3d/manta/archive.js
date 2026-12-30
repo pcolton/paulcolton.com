@@ -172,7 +172,8 @@ function embedFilm(item, autoplay) {
     const speed = ready ? player.getPlaybackRate() : 1;
     const paused = ready && pending === undefined && player.getPlayerState() === 2;
     clearScreen();
-    const video = nativeFilm(item, false, pending ?? position);
+    // A paused handoff needs the requested frame even if Play is never pressed.
+    const video = nativeFilm(paused ? {...item, preload: 'auto'} : item, false, pending ?? position);
     video.muted = muted;
     if (Number.isFinite(volume)) video.volume = volume / 100;
     if (speed > 0) video.defaultPlaybackRate = video.playbackRate = speed;

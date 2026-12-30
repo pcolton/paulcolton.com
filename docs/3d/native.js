@@ -96,6 +96,13 @@
       if (video.currentTime) position = video.currentTime;
       recover();
     });
+    on('loadstart', () => {
+      // A seek before metadata can set the initial position without a seeking event.
+      if (video.paused && video.currentTime && video.preload === 'auto') {
+        position = video.currentTime;
+        watch();
+      }
+    });
     on('play', () => {
       resume = true;
       if (video.currentTime) position = video.currentTime;
