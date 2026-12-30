@@ -151,3 +151,12 @@ Run the command for the viewer you changed from the website root.
 | `node tools/prepare-walkthrough.mjs` | `Kyoto-Walk.html` | `docs/3d/kyoto/walkthrough/` |
 
 Both viewers link back to the preview page. The static viewer preserves the selected pass. The walkthrough downloads its binary assets only when opened. The Blender project, original maps and experimental `Kyoto-WebGL.html` remain outside the published site.
+
+After refreshing either viewer, check these before publishing:
+
+- **Phone widths down to 320 px.** Tap the whole card, each viewer button and the back link.
+- **Static viewer.** Switch to Clay, go to the preview page and come back: Clay should still be selected.
+- **Walkthrough controls.** Hovering turns the view immediately. Clicking, or starting to walk with WASD, takes pointer lock. Esc releases it and pauses, and clicking the scene resumes. Also test a full turn, an unlock started by the browser, a denied pointer capture, the thumbstick and touch drag.
+- **Preview page.** Keep the walkthrough's assets off it, so they load only when the walkthrough is opened.
+
+The [Rover](https://paulcolton.com/3d/rover/) page uses the 47-second film. The eight-second studio orbit, `rover.mp4` in the Rover project folder, is a different cut.
