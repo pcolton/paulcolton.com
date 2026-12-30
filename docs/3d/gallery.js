@@ -20,8 +20,8 @@ if (film) {
     if (!film.paused) return film.pause();
     try {
       await film.play();
-    } catch (error) {
-      if (error.name !== 'AbortError') location.href = film.src;
+    } catch {
+      // The native player handles source failures. Keep controls available for a retry.
     }
   });
   update();

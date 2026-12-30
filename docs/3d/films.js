@@ -2,6 +2,13 @@ const player = document.querySelector('#film');
 const films = [...document.querySelectorAll('[data-film]')];
 const subtitle = document.querySelector('#title em');
 
+let dispose;
+function loadFilm(video) {
+  dispose?.();
+  if (window.attachNativeFilm) dispose = window.attachNativeFilm(player, {video});
+  else player.src = video;
+}
+
 function showFilm(choice) {
   const {name, description, poster, still, width, height} = choice.dataset;
   const previous = films.find(film => film.hasAttribute('aria-current'));
@@ -12,7 +19,7 @@ function showFilm(choice) {
     player.poster = poster;
     player.width = width;
     player.height = height;
-    player.src = choice.href;
+    loadFilm(choice.getAttribute('href'));
   }
   if (subtitle) {
     document.title = document.title.replace(', ' + subtitle.textContent + ' — ', () => ', ' + name + ' — ');
@@ -41,4 +48,5 @@ for (const choice of films) {
 
 const requested = new URLSearchParams(location.search).get('film');
 const initial = films.find(film => film.dataset.film === requested);
-if (initial) showFilm(initial);
+if (initial && initial !== films[0]) showFilm(initial);
+else loadFilm(player.getAttribute('src'));

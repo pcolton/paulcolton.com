@@ -11,6 +11,46 @@
 
 Grade HDR and SDR web files independently from the same master and verify both on Bunny. Keep existing site links and controls. Upload to YouTube only with Paul’s approval for that release. A study needs no YouTube upload unless selected for public release. See the [posting instructions](AGENTS.md) for player integration and checks.
 
+## Web deliveries
+
+Keep the full-quality web files outside Git, under `~/Development/paulcolton-media/originals/3d/PROJECT/` on this Mac. The directory mirrors the path on `media.paulcolton.com`. Keep masters separately. Only reduced emergency copies go into `docs/3d/PROJECT/`. Never use Pages, a Jekyll build or a fallback staging directory as the source for an upload. Use a new filename for a changed edit.
+
+For a new approved SDR delivery, run the following from the website root. Substitute the actual project, filename and finished web file. The archive’s `SHA256SUMS` contains paths relative to `originals/`. Keep it with the original files. Use the [Warp steps](#publish-a-warp-film) for a paired study.
+
+```sh
+set -e
+archive="$HOME/Development/paulcolton-media/originals"
+path=3d/rover
+film=new-cut.mp4
+source="$archive/$path/$film"
+mkdir -p "$archive/$path"
+test ! -e "$source"
+cp /path/to/approved/new-cut.mp4 "$source"
+cmp /path/to/approved/new-cut.mp4 "$source"
+chmod a-w "$source"
+(cd "$archive" && shasum -a 256 "$path/$film" >> SHA256SUMS && shasum -a 256 -c SHA256SUMS)
+bunny-upload "$source" --to "$path/" --dry-run
+bunny-upload "$source" --to "$path/"
+bunny-upload "$source" --to "$path/" --verify-only
+stage=$(mktemp -d)
+url="https://media.paulcolton.com/$path/$film"
+code=$(curl -fsSL -r -32771 -o "$stage/tail" -w '%{http_code}' "$url")
+test "$code" = 206
+tail -c 32771 "$source" | cmp - "$stage/tail"
+python3 tools/fallback.py "$source" "$stage/$film"
+```
+
+[The fallback tool](tools/fallback.py) needs Python 3 and FFmpeg with ffprobe, libx264 and 10-bit libx265. It stages one new file, copies AAC unchanged, checks frame timing, decoded sound, chapters, display aspect, color and HDR metadata, and decodes the result. It halves both dimensions, rounding an odd result up to even for 4:2:0 and adjusting pixel aspect. Rover is 1024 × 430 with display aspect 1024:429. Use `--crf N` to adjust compression after inspecting difficult shots. The migration used SDR 23 and HDR 25, except sand 21, whiteout-blade-hdr 24, assembly 26, leviathan and rover 25.
+
+Review the staged movie. For each grade and camera, copy only the verified result to its matching site path, then check it again.
+
+```sh
+cp "$stage/$film" "docs/$path/$film"
+python3 tools/fallback.py --verify-only "$source" "docs/$path/$film"
+```
+
+Keep filenames relative. [The native player](docs/3d/native.js) resolves them against the matching Bunny directory, then recovers to the site path. Check normal and blocked playback as described in [AGENTS.md](AGENTS.md) before publishing.
+
 ## Add an app or game
 
 Put its thumbnail in `docs/3d/apps/` or `docs/3d/games/`, and add a name, short label, website URL, image filename and alt text to [apps.yml](docs/_data/apps.yml) or [games.yml](docs/_data/games.yml). The [Apps](https://paulcolton.com/3d/apps/) and [Games](https://paulcolton.com/3d/games/) tabs show items in the order listed, and each thumbnail links directly to the item’s site. Use `position` to adjust the crop if needed. Set `app_store` to an App Store address to show Apple’s badge under the card, once the app is released. Set `coming_soon` to a store name, such as `Steam`, to show “Coming soon to Steam” beside it. Update the `description` in the section’s `index.html` too, since link previews use it. The homepage always opens on 3D.
@@ -44,7 +84,7 @@ Remove the leading `#` from the fields you need in the template. Paths are relat
 - `subtitle` adds italic text after the title. `label` changes the small heading above it.
 - `format` and `resolution` add details to the preview page.
 - `full_image` points to a larger image, used for high-density displays and the full-size link.
-- For a film, follow the [player instructions for its release type](AGENTS.md). Keep the original site MP4 in `video` and connect the appropriate player to the verified Bunny files. Set `video_width`, `video_height` and `duration` to match. The regular `image` becomes the poster, and **View still** opens `full_image` or the poster. See [Rover’s content file](docs/3d/rover/index.md).
+- For a film, follow the [player instructions for its release type](AGENTS.md). Keep the relative Pages filename in `video`. Single and multi-film work pages use the native player automatically. Set `video_width`, `video_height` and `duration` to match. The regular `image` becomes the poster, and **View still** opens `full_image` or the poster. See [Rover’s content file](docs/3d/rover/index.md).
 - `films` adds more films to a work that already has a `video`. Each needs a unique `name`, a `video` and an `image` for its poster. It can also have its own `description`, `thumbnail`, `full_image`, `video_width`, `video_height`, `duration`, `format` and `resolution`. The main film comes first, named after `subtitle` unless you set `first_film`. Visitors switch films below the player, and `?film=name` links straight to one. The gallery card shows only the title.
 - `viewer` points to an interactive document like `scene.html`. This changes **View full image** to **Open scene**. Set `viewer_label` to rename the button and `size_label` for the file size in the notes.
 - `second_viewer` adds a second button directly below the first. Set `second_viewer_label` and `second_size_label` for its text and file size. The second link always opens its own viewer. Selecting a preview only changes the first link and the large image.
@@ -57,7 +97,7 @@ Remove the leading `#` from the fields you need in the template. Paths are relat
 
 The archive uses its own [page](docs/3d/manta/index.html). Its `archive: true` flag includes it in the gallery and the gallery’s link preview. Keep the existing filenames to preserve direct links to videos and stills.
 
-For a new public release, follow [AGENTS.md](AGENTS.md) to connect the YouTube embed to native Bunny playback and preserve the original `video` path. The current Manta example falls back directly to its local MP4. Confirm the actual fallback host when integrating a new film. Keep site copies in `docs/3d/manta/` and the film entry in [collection.js](docs/3d/manta/collection.js). The array sets the grid order. Keep the ID stable for links like [Assembly 07](https://paulcolton.com/3d/manta/#assembly). Use a group from Films, Scenes, Animation, Takes or Stills. Chapter times are seconds from the first frame. The `features` array controls the carousel. If the opening feature changes, update the initial image and text in the HTML too.
+For a new public release, follow [AGENTS.md](AGENTS.md) to connect the YouTube embed to native Bunny playback and preserve the original `video` path. The four YouTube entries and the manual button recover to Bunny, then to the smaller site MP4. Other videos open directly on Bunny. Confirm the actual fallback host when integrating a new film. Keep site copies in `docs/3d/manta/` and the film entry in [collection.js](docs/3d/manta/collection.js). The array sets the grid order. Keep the ID stable for links like [Assembly 07](https://paulcolton.com/3d/manta/#assembly). Use a group from Films, Scenes, Animation, Takes or Stills. Chapter times are seconds from the first frame. The `features` array controls the carousel. If the opening feature changes, update the initial image and text in the HTML too.
 
 ## Publish a [Warp film](https://paulcolton.com/3d/warp/)
 
@@ -73,14 +113,16 @@ angle:
   hdr: whiteout-blade-hdr.mp4
 ```
 
-Warp studies use the native player with Bunny Storage and the Standard CDN. Preserve chapters, synchronized views and seamless loops where applicable. The `media` CNAME at Hover points to `paulcolton-media.b-cdn.net`. Bunny manages the certificate. Keep relative filenames and the original MP4s in `docs/3d/warp/` for existing links, playback without JavaScript and automatic recovery if the CDN fails.
+Warp studies use the native player with Bunny Storage and the Standard CDN. Preserve chapters, synchronized views and seamless loops where applicable. The `media` CNAME at Hover points to `paulcolton-media.b-cdn.net`. Bunny manages the certificate. Keep relative filenames and the reduced MP4s in `docs/3d/warp/` for existing links, playback without JavaScript and automatic recovery if the CDN fails.
 
-Before publishing, upload the approved web copies to `3d/warp/` in `paulcolton-media`. Use the Warp project’s `warp-media` wrapper for each synced edit. For older SDR-only films, run [bunny-upload](https://github.com/pcolton/bunny-upload) from the video directory. Both commands verify delivery. Use new filenames for changed cuts.
+Before publishing, upload the approved web copies to `3d/warp/` in `paulcolton-media`. Use the Warp project’s `warp-media` wrapper for each synced edit. For older SDR-only films, run [bunny-upload](https://github.com/pcolton/bunny-upload) from the archive directory. Both commands verify delivery. Use new filenames for changed cuts.
 
 ```sh
-warp-media --dry-run whiteout whiteout-blade
-warp-media whiteout whiteout-blade
-bunny-upload flight.mp4 --to 3d/warp/ --verify-only
+originals="$HOME/Development/paulcolton-media/originals/3d/warp"
+warp-media --from "$originals" --dry-run whiteout whiteout-blade
+warp-media --from "$originals" whiteout whiteout-blade
+warp-media --from "$originals" --verify-only whiteout whiteout-blade
+bunny-upload "$originals/flight.mp4" --to 3d/warp/ --verify-only
 ```
 
 [The archive](docs/3d/warp/index.html) sets `video_cdn` for every view and grade. Use a trailing slash. Set `cdn: false` on an individual study in the film list to serve that study directly from the site, or set `video_cdn: false` to do so for the whole archive. Check seeking and playback on the published site and again with the CDN blocked.
@@ -89,7 +131,7 @@ For a single camera, omit `angle`. For a synchronized second view, give it a uni
 
 For each camera the two grades must have the same edit, timestamps, frame rate and audio. Keep the SDR copy H.264 and use a fast-start HEVC Main 10 MP4 with an hvc1 tag, BT.2020 primaries, PQ and HDR10 metadata. The default capability check assumes Main 10 level 5.1. Use `hdr_codec` for another codec string. Keep web copies under the host's file limit and store masters outside the site.
 
-[Auto](docs/3d/warp/range.js) checks display capability and codec support before choosing HDR. On a network error or prolonged buffering the player tries the same file on the site, keeping the current camera and time. If HDR cannot play, the player switches to SDR. Viewers can also choose either grade manually. The selection applies to paired films during the current page visit. The status shows the file being used, since a display can still tone-map HDR. SDR-only films keep the same native controls and hide the grade selector.
+[Auto](docs/3d/native.js) checks display capability and codec support before choosing HDR. On a network error or prolonged buffering the player tries the same file on the site, keeping the current camera and time. If HDR cannot play, the player switches to SDR. Viewers can also choose either grade manually. The selection applies to paired films during the current page visit. The status shows the file being used, since a display can still tone-map HDR. SDR-only films keep the same native controls and hide the grade selector.
 
 ## Development
 

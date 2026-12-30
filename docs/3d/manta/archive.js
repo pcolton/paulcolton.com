@@ -151,7 +151,7 @@ function embedFilm(item, autoplay) {
   poster.innerHTML = '<img alt="">' + icon('play');
   poster.firstChild.src = item.image;
   $('screen').append(poster);
-  let player, poll, timeout, pending;
+  let player, poll, timeout, pending, stalledSince;
   let loading = false, ready = false, closed = false, position = 0;
   const highlight = chapters(item.cues, start);
   const fallback = $('alternative');
@@ -169,12 +169,14 @@ function embedFilm(item, autoplay) {
     if (closed) return;
     const muted = ready && player.isMuted();
     const volume = ready ? player.getVolume() : undefined;
+    const speed = ready ? player.getPlaybackRate() : 1;
+    const paused = ready && pending === undefined && player.getPlayerState() === 2;
     clearScreen();
     const video = nativeFilm(item, false, pending ?? position);
     video.muted = muted;
     if (Number.isFinite(volume)) video.volume = volume / 100;
-    $('format').textContent += '  ·  Site copy';
-    play(video);
+    if (speed > 0) video.defaultPlaybackRate = video.playbackRate = speed;
+    if (!paused) play(video);
   }
   function update() {
     if (closed || !ready) return;
@@ -190,16 +192,24 @@ function embedFilm(item, autoplay) {
         return;
       }
     }
+    // Watch ordinary playback as well as chapter jumps. Never resume a user pause.
+    if (state === 3 || (state === 1 && seconds === position)) {
+      stalledSince ??= performance.now();
+      if (performance.now() - stalledSince > 10000) useOriginal();
+      return;
+    }
+    stalledSince = undefined;
     position = seconds;
     highlight(position, state === 1);
   }
   function requestPlayback(time) {
     clearTimeout(timeout);
+    stalledSince = undefined;
     pending = time;
     timeout = setTimeout(() => {
       if (closed) return;
       // Respect pauses and browser autoplay restrictions.
-      if ([-1, 3].includes(player.getPlayerState())) useOriginal();
+      if ([-1, 1, 3].includes(player.getPlayerState())) useOriginal();
       else pending = undefined;
     }, 5000);
     if (time || player.getPlayerState() !== -1) player.seekTo(time, true);
@@ -250,15 +260,15 @@ function nativeFilm(item, autoplay, time = 0) {
   const video = document.createElement('video');
   video.controls = true;
   video.playsInline = true;
-  video.preload = item.preload || 'metadata';
+  video.preload = item.preload || 'none';
   video.loop = Boolean(item.loop);
   video.poster = item.image;
-  if ((item.hdr || item.cdn) && window.attachWarpRange) {
-    disposePlayer = window.attachWarpRange(video, item);
+  video.setAttribute('aria-label', item.title);
+  if (window.attachNativeFilm) {
+    disposePlayer = window.attachNativeFilm(video, item);
   } else {
     video.src = item.video;
   }
-  video.setAttribute('aria-label', item.title);
   $('screen').append(video);
   if (item.cues) {
     const highlight = chapters(item.cues, target => {

@@ -30,15 +30,16 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="/3d/gallery.css?v=16">
   <link rel="stylesheet" href="/3d/portfolio.css">
-  <script defer src="/3d/gallery.js?v=7"></script>
+  <script defer src="/3d/gallery.js?v=8"></script>
   {% if page.views.size > 0 and page.video == nil %}<script defer src="/3d/preview.js"></script>{% endif %}
   {% if page.video and page.stills.size > 0 %}
   <link rel="stylesheet" href="/3d/stills.css">
   <script type="module" src="/3d/stills.js"></script>
   {% endif %}
-  {% if page.video and page.films.size > 0 %}
-  <link rel="stylesheet" href="/3d/films.css">
-  <script type="module" src="/3d/films.js"></script>
+  {% if page.video %}
+  {% if page.films.size > 0 %}<link rel="stylesheet" href="/3d/films.css">{% endif %}
+  <script defer src="/3d/native.js?v=1"></script>
+  <script type="module" src="/3d/films.js?v=2"></script>
   {% endif %}
 </head>
 <body>

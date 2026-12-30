@@ -46,8 +46,8 @@ alt: An orange tracked snowplow pushes a low ridge of snow in front of a mountai
     works[0].hero = '{{ page.image }}';
     const features = works.slice(0, 6).map(item => item.id);
   </script>
-  <script defer src="range.js?v=4"></script>
-  <script defer src="../manta/archive.js?v=9"></script>
+  <script defer src="/3d/native.js?v=1"></script>
+  <script defer src="../manta/archive.js?v=10"></script>
   <script defer src="snow.js?v=1"></script>
 </head>
 <body>
@@ -103,9 +103,9 @@ alt: An orange tracked snowplow pushes a low ridge of snow in front of a mountai
       <div id="works" class="grid"></div>
       <noscript>
         {% for film in site.data.warp %}
-        <h3><a href="{{ film.file }}.mp4">{{ film.title }} · {{ film.duration }}{% if film.hdr %} · SDR{% endif %}</a>{% if film.hdr %} · <a href="{{ film.hdr }}">4K HDR10</a>{% endif %}</h3>
+        <h3><a href="{{ film.file }}.mp4">{{ film.title }} · {{ film.duration }}{% if film.hdr %} · SDR{% endif %}</a>{% if film.hdr %} · <a href="{{ film.hdr }}">HDR10</a>{% endif %}</h3>
         {% if film.angle %}
-        <p>{{ film.angle.label }} camera · <a href="{{ film.angle.file }}.mp4">SDR</a> · <a href="{{ film.angle.hdr }}">4K HDR10</a></p>
+        <p>{{ film.angle.label }} camera · <a href="{{ film.angle.file }}.mp4">SDR</a> · <a href="{{ film.angle.hdr }}">HDR10</a></p>
         {% endif %}
         <p>{{ film.note }}</p>
         {% endfor %}

@@ -11,13 +11,13 @@
 - For an approved YouTube release, check the video ID, title, channel, visibility and embed playback. Verify HDR playback after processing and compare duration, final frames and soundtrack with the approved cut. If YouTube is unavailable, keep Bunny playback accessible and report the gap.
 - Derive the two web grades independently from the same master. Match the edit, aspect ratio, frame rate, timestamps and audio across all deliveries and cameras. Use fast-start MP4 files, HEVC Main 10 with `hvc1`, BT.2020 and PQ for HDR10, and H.264 yuv420p for SDR. Preserve the correct color tags for each grade and AAC stereo when present. Keep older SDR-only films playable without a grade selector.
 - Upload approved web files to the appropriate project folder with [bunny-upload](https://github.com/pcolton/bunny-upload). For [Warp](docs/3d/warp/index.html), follow the [Warp upload steps](README.md#publish-a-warp-film). Check the returned CDN URLs, checksums and byte-range seeking before changing the player.
-- Keep existing web copies, direct MP4 URLs, deep links and no-script links working. Where the site mirrors the media, keep matching copies in the work’s folder for final recovery. Aim below 100 MB per site file. Keep masters, project files and test output outside `docs/`.
+- Keep existing web copies, direct MP4 URLs, deep links and no-script links working. Follow [Web deliveries](README.md#web-deliveries). Archive full-size web copies under `~/Development/paulcolton-media/originals/` with relative paths and SHA-256. Generate half-size site copies using `tools/fallback.py`. Never upload from Pages. Aim below 100 MB per site file. Keep masters, project files and test output outside `docs/`.
 - Use the local poster, thumbnail, alt text and film notes. Check the link preview and duration. Keep the poster visible until Play or a chapter is selected. Avoid loading the iframe or downloading the fallback movie on page load.
 
 ## Wire up the player
 
-- For [Warp studies](docs/_data/warp.yml), keep relative filenames. The archive supplies the Bunny base URL. Its [native source selection](docs/3d/warp/range.js) handles grades, camera changes and site recovery. Warp cues are one-based frames, converted to seconds in the archive.
-- For Manta, edit [collection.js](docs/3d/manta/collection.js). [Assembly 07](https://paulcolton.com/3d/manta/#assembly) illustrates the existing embed and local fallback. Its `youtube` field is a bare video ID and `video` preserves the original MP4 path. For a new release, also wire the native player to the verified Bunny files for both grades. Manta currently falls back to the local file. To support Bunny on that page, integrate the source selector and its controls before relying on the `cdn` field.
+- For [Warp studies](docs/_data/warp.yml), keep relative filenames. The archive supplies the Bunny base URL. Its [native source selection](docs/3d/native.js) handles grades, camera changes and site recovery. Warp cues are one-based frames, converted to seconds in the archive.
+- For Manta, edit [collection.js](docs/3d/manta/collection.js). [Assembly 07](https://paulcolton.com/3d/manta/#assembly) illustrates the existing embed and two native fallbacks. Its `youtube` field is a bare video ID and `video` preserves the original MP4 path. For a new release, also wire the native player to the verified Bunny files for both grades. Manta uses the shared native player. Its current films are SDR-only. Add grade controls when publishing a paired release.
 
 These are selected fields from the existing Manta entry.
 
@@ -31,7 +31,7 @@ These are selected fields from the existing Manta entry.
 
 - Supply the film's own notes, artwork and `cues`. In Manta each cue is `[seconds, label]`. Use the exact time from the first frame, e.g. `[(1607 - 1) / 24, 'Dispatch']`. Keep the site's detailed chapter list even when YouTube has fewer chapters. Both players share the same buttons and active highlight.
 - [archive.js](docs/3d/manta/archive.js) selects the embed when both fields exist. Keep `video` even for a YouTube release. The archive uses it to distinguish films from stills. Update the no-script link and changed asset versions in [index.html](docs/3d/manta/index.html). If changing the lead film, sync the feature order, opening text, image and social preview.
-- Other pages currently use [work.html](docs/_layouts/work.html), [films.html](docs/_includes/films.html), [films.js](docs/3d/films.js) and [gallery.js](docs/3d/gallery.js). A `youtube` field alone won't enable embeds there. When posting to those pages, reuse or adapt the Manta player logic for the relevant layout and each film selection. Preserve native-only entries and their existing controls.
+- Native single and multi-film pages use [work.html](docs/_layouts/work.html), [films.html](docs/_includes/films.html), [films.js](docs/3d/films.js) and [gallery.js](docs/3d/gallery.js). A `youtube` field alone won't enable embeds there. When posting to those pages, reuse or adapt the Manta player logic for the relevant layout and each film selection. Preserve native-only entries and their existing controls.
 
 ## Preserve playback behavior
 
