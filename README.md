@@ -4,7 +4,12 @@
 
 ## Post a video
 
-Use YouTube first and keep a matching site-hosted MP4 for native playback. Follow the [video posting instructions](AGENTS.md) for the Manta example, chapter controls and release checks.
+| Work | Primary player | Recovery |
+| --- | --- | --- |
+| Finished public film | YouTube with the highest-quality approved HDR encode | Native player with Bunny HDR and SDR, then matching site copies where available |
+| Exploration or technical study | Native player with Bunny HDR and SDR | Matching site copies where available |
+
+Grade HDR and SDR web files independently from the same master and verify both on Bunny. Keep existing site links and controls. Upload to YouTube only with Paul’s approval for that release. A study needs no YouTube upload unless selected for public release. See the [posting instructions](AGENTS.md) for player integration and checks.
 
 ## Add an app or game
 
@@ -39,7 +44,7 @@ Remove the leading `#` from the fields you need in the template. Paths are relat
 - `subtitle` adds italic text after the title. `label` changes the small heading above it.
 - `format` and `resolution` add details to the preview page.
 - `full_image` points to a larger image, used for high-density displays and the full-size link.
-- For a film, follow the [YouTube-first workflow](AGENTS.md) and set `video` to the fallback MP4 in the same folder. Set `video_width`, `video_height` and `duration` to match. The regular `image` becomes the poster, and **View still** opens `full_image` or the poster. See [Rover’s content file](docs/3d/rover/index.md).
+- For a film, follow the [player instructions for its release type](AGENTS.md). Keep the original site MP4 in `video` and connect the appropriate player to the verified Bunny files. Set `video_width`, `video_height` and `duration` to match. The regular `image` becomes the poster, and **View still** opens `full_image` or the poster. See [Rover’s content file](docs/3d/rover/index.md).
 - `films` adds more films to a work that already has a `video`. Each needs a unique `name`, a `video` and an `image` for its poster. It can also have its own `description`, `thumbnail`, `full_image`, `video_width`, `video_height`, `duration`, `format` and `resolution`. The main film comes first, named after `subtitle` unless you set `first_film`. Visitors switch films below the player, and `?film=name` links straight to one. The gallery card shows only the title.
 - `viewer` points to an interactive document like `scene.html`. This changes **View full image** to **Open scene**. Set `viewer_label` to rename the button and `size_label` for the file size in the notes.
 - `second_viewer` adds a second button directly below the first. Set `second_viewer_label` and `second_size_label` for its text and file size. The second link always opens its own viewer. Selecting a preview only changes the first link and the large image.
@@ -52,7 +57,7 @@ Remove the leading `#` from the fields you need in the template. Paths are relat
 
 The archive uses its own [page](docs/3d/manta/index.html). Its `archive: true` flag includes it in the gallery and the gallery’s link preview. Keep the existing filenames to preserve direct links to videos and stills.
 
-For films, pair the `youtube` ID with the `video` fallback as shown in [AGENTS.md](AGENTS.md). Add web copies in `docs/3d/manta/` and an entry in [collection.js](docs/3d/manta/collection.js). The array sets the grid order. Keep the ID stable for links like [Assembly 07](https://paulcolton.com/3d/manta/#assembly). Use a group from Films, Scenes, Animation, Takes or Stills. Chapter times are seconds from the first frame. The `features` array controls the carousel. If the opening feature changes, update the initial image and text in the HTML too.
+For a new public release, follow [AGENTS.md](AGENTS.md) to connect the YouTube embed to native Bunny playback and preserve the original `video` path. The current Manta example falls back directly to its local MP4. Confirm the actual fallback host when integrating a new film. Keep site copies in `docs/3d/manta/` and the film entry in [collection.js](docs/3d/manta/collection.js). The array sets the grid order. Keep the ID stable for links like [Assembly 07](https://paulcolton.com/3d/manta/#assembly). Use a group from Films, Scenes, Animation, Takes or Stills. Chapter times are seconds from the first frame. The `features` array controls the carousel. If the opening feature changes, update the initial image and text in the HTML too.
 
 ## Publish a [Warp film](https://paulcolton.com/3d/warp/)
 
@@ -68,7 +73,7 @@ angle:
   hdr: whiteout-blade-hdr.mp4
 ```
 
-The Warp player streams all films from Bunny Storage through the Standard CDN. The `media` CNAME at Hover points to `paulcolton-media.b-cdn.net`. Bunny manages the certificate. Keep relative filenames and the original MP4s in `docs/3d/warp/` for existing links, playback without JavaScript and automatic recovery if the CDN fails.
+Warp studies use the native player with Bunny Storage and the Standard CDN. Preserve chapters, synchronized views and seamless loops where applicable. The `media` CNAME at Hover points to `paulcolton-media.b-cdn.net`. Bunny manages the certificate. Keep relative filenames and the original MP4s in `docs/3d/warp/` for existing links, playback without JavaScript and automatic recovery if the CDN fails.
 
 Before publishing, upload the approved web copies to `3d/warp/` in `paulcolton-media`. Use the Warp project’s `warp-media` wrapper for each synced edit. For older SDR-only films, run [bunny-upload](https://github.com/pcolton/bunny-upload) from the video directory. Both commands verify delivery. Use new filenames for changed cuts.
 
