@@ -4,7 +4,8 @@ const findWork = id => entries.find(work => work.id === id);
 const pad = n => String(n).padStart(2, '0');
 const icon = (id, style = '') => '<svg aria-hidden="true" class="' + style + '"><use href="#' + id + '"/></svg>';
 const viewer = $('viewer');
-const archiveTitle = document.title;
+const archiveTitle = viewer.dataset.title || document.title;
+const workURL = item => item.href || '#' + item.id;
 const project = document.querySelector('nav.bar').getAttribute('aria-label');
 let slide = 0;
 let filtered = works;
@@ -36,7 +37,7 @@ feature(0);
 
 function card(item, index) {
   const link = document.createElement('a');
-  link.href = '#' + item.id;
+  link.href = workURL(item);
   link.className = 'card';
   link.innerHTML = '<div class="frame"><img alt=""></div><div class="label"><h3></h3><span></span></div>' + icon('arrow','diagonal');
   const img = link.querySelector('img');
@@ -299,7 +300,7 @@ function showCuts(study, item) {
   if (cuts.hidden) return;
   for (const cut of [study, ...study.clips]) {
     const link = document.createElement('a');
-    link.href = '#' + cut.id;
+    link.href = workURL(cut);
     link.innerHTML = '<img alt=""><span></span><small></small>';
     link.querySelector('img').src = cut.cover;
     link.querySelector('span').textContent = cut === study ? 'Full film' : cut.short || cut.title;
@@ -309,7 +310,7 @@ function showCuts(study, item) {
       if (event.metaKey || event.shiftKey || event.altKey || event.ctrlKey) return;
       event.preventDefault();
       if (item === cut) return;
-      history.replaceState(history.state, '', link.hash);
+      history.replaceState(history.state, '', workURL(cut));
       renderItem(cut);
       list.querySelector('[aria-current]').focus({preventScroll:true});
     };
@@ -349,27 +350,29 @@ function renderItem(item, autoplay = false) {
   }
   if (!viewer.open) viewer.showModal();
   viewer.scrollTop = $('cues').scrollTop = 0;
+  window.studyPages?.show(active, item);
 }
 
 function openItem(item, autoplay = false) {
-  history.pushState({fromArchive:true}, '', '#' + item.id);
+  history.pushState({fromArchive:true}, '', workURL(item));
   renderItem(item, autoplay);
 }
 function advance(offset) {
   const set = filtered.includes(active) ? filtered : works;
   const item = set[(set.indexOf(active) + offset + set.length) % set.length];
-  history.replaceState(history.state, '', '#' + item.id);
+  history.replaceState(history.state, '', workURL(item));
   renderItem(item);
 }
 function dismiss() {
   if (history.state?.fromArchive) return history.back();
-  history.replaceState(null, '', location.pathname);
+  history.replaceState(null, '', viewer.dataset.archive || location.pathname);
   viewer.close();
 }
 function route() {
   // Preserve links from the original two-film player.
   const key = location.hash.slice(1) || new URLSearchParams(location.search).get('film')?.toLowerCase();
-  const item = findWork(key) || works.find(work => work.angle && work.angle.id === key);
+  const item = findWork(key) || works.find(work => work.angle && work.angle.id === key) ||
+    window.studyPages?.resolve(key);
   if (item) renderItem(item);
   else if (viewer.open) viewer.close();
 }
@@ -383,7 +386,7 @@ viewer.onclose = () => {
   document.title = archiveTitle;
 };
 viewer.onkeydown = event => {
-  if (event.target.closest('video, [data-range]') || event.altKey || event.metaKey || event.ctrlKey) return;
+  if (event.target.closest('video, [data-range], input, select, textarea') || event.altKey || event.metaKey || event.ctrlKey) return;
   if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
     event.preventDefault();
     advance(event.key === 'ArrowLeft' ? -1 : 1);

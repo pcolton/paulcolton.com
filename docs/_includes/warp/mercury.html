@@ -1,0 +1,27 @@
+<article class="compare" id="mercury-renderers">
+  <div>
+    <h3>One splash, two renderers</h3>
+    <p>Look inside the raised rim. Octane brings out the dark folds there. Cycles gives the same surface a softer roll from light to shadow.</p>
+    <p>I took frame 271 of <em>Liquid Mercury</em> into both renderers on the Mac. I kept the mesh and camera fixed, matched the lighting by eye and rendered at 256 samples per pixel with the same denoising and AgX color treatment.</p>
+    <p class="hint">Drag the divider or use the arrow keys to compare.</p>
+  </div>
+  <figure>
+    <div class="wipe">
+      <img src="/3d/warp/octane.webp" width="1920" height="1080" loading="lazy" alt="Octane shows dark folds inside the lip of the silver splash.">
+      <img src="/3d/warp/cycles.webp" width="1920" height="1080" loading="lazy" alt="The same metal rim in Cycles has softer reflections.">
+      <input id="divider" aria-label="Percentage of Cycles visible" type="range" min="0" max="100" value="50">
+    </div>
+    <figcaption><a href="/3d/warp/cycles.webp">Cycles ↗</a><a href="/3d/warp/octane.webp">Octane ↗</a></figcaption>
+  </figure>
+</article>
+<article class="polish" id="mercury-highlights">
+  <div>
+    <h3>Why did the highlights step?</h3>
+    <p>My first guess was too few particles. To test it, I went back to the original 2.18 million and used the same frame, camera and lights.</p>
+    <p>I fitted a smooth surface to each small patch of the mesh and used its slope to calculate the reflections. Most of the steps in the white strip disappeared before I added a single particle.</p>
+  </div>
+  <figure>
+    <img src="/3d/warp/highlights.webp" width="820" height="918" alt="The white reflection has stair steps in the original crop above and a continuous edge in the fitted version below.">
+    <figcaption>Original above, fitted surface below · Frame 115</figcaption>
+  </figure>
+</article>

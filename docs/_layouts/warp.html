@@ -1,0 +1,190 @@
+---
+layout: null
+---
+{% assign gallery = site.pages | where: "url", "/3d/warp/" | first -%}
+{% assign lead = site.data.warp.first -%}
+{% if page.study %}{% assign study = site.data.warp | where: "id", page.study | first %}{% endif -%}
+{% assign headline = gallery.title -%}
+{% assign poster = gallery.image -%}
+{% if study -%}
+  {% assign headline = study.title | append: " · " | append: gallery.title -%}
+  {% assign poster = study.file | append: ".webp" -%}
+  {% if study.id == lead.id %}{% assign poster = gallery.image %}{% endif -%}
+{% endif -%}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0d1013">
+  <meta name="description" content="{{ study.summary | default: gallery.description | escape }}">
+  <title>{{ headline | escape }} — {{ site.author }}</title>
+  <link rel="canonical" href="{{ page.url | absolute_url }}">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="{{ headline | escape }} — {{ site.author }}">
+  <meta property="og:description" content="{{ study.summary | default: gallery.description | escape }}">
+  <meta property="og:url" content="{{ page.url | absolute_url }}">
+  <meta property="og:image" content="{{ poster | prepend: gallery.url | absolute_url }}">
+  <meta property="og:image:alt" content="{{ study.alt | default: gallery.alt | escape }}">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="/3d/mark.svg">
+  <noscript><style>{% if study %}.feature {display:none}{% endif %}.wipe:before,.wipe:after,.wipe input,.compare .hint,.actions,.slider,.toolbar,[data-dialog] {display:none!important} .library {padding-top:2rem} .library a {display:inline;text-decoration:underline}</style></noscript>
+  <link rel="stylesheet" href="/3d/manta/archive.css?v=3">
+  <link rel="stylesheet" href="/3d/portfolio.css">
+  <script defer src="/3d/gallery.js?v=7"></script>
+  <link rel="stylesheet" href="/3d/warp/warp.css?v=6">
+  <script>
+    const warpRoot = {{ gallery.url | jsonify }};
+    const media = item => ({
+      ...item, video: item.file + '.mp4', image: warpRoot + item.file + '.webp'
+    });
+    const videoCDN = {{ gallery.video_cdn | jsonify }};
+    const warpFilm = item => ({
+      cdn: videoCDN, localBase: warpRoot, href: warpRoot + item.id + '/',
+      ...media(item), angle: item.angle && media(item.angle),
+      cover: warpRoot + item.file + '-thumb.webp', preload: 'none',
+      cues: item.cues.map(([frame, name]) => [(frame - 1) / item.fps, name]),
+      clips: item.clips?.map(clip => warpFilm({
+        cdn: item.cdn ?? videoCDN,
+        fps: item.fps, hdr_codec: item.hdr_codec, group: item.group,
+        type: item.title + ' · Clip', field_note: item.field_note, ...clip,
+        href: warpRoot + item.id + '/#' + clip.id
+      }))
+    });
+    const works = {{ site.data.warp | jsonify }}.map(warpFilm);
+    works[0].hero = warpRoot + '{{ gallery.image }}';
+    const features = works.slice(0, 6).map(item => item.id);
+  </script>
+  <script defer src="/3d/native.js?v=3"></script>
+  <script defer src="/3d/warp/snow.js?v=2"></script>
+  <script defer src="/3d/warp/studies.js?v=1"></script>
+  <script defer src="/3d/manta/archive.js?v=13"></script>
+</head>
+<body>
+  <svg aria-hidden="true" class="icons" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="play" viewBox="0 0 24 24"><path d="M5 4.8Q5 2.4 7.1 3.6L20 11q1.7 1 0 2L7.1 20.4Q5 21.6 5 19.2Z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h18m-8-8 8 8-8 8"/></symbol>
+    <symbol id="next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+    <symbol id="grid" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M2 2h8.5v8.5H2zm11.5 0H22v8.5h-8.5zM2 13.5h8.5V22H2zm11.5 0H22V22h-8.5z"/></symbol>
+    <symbol id="list" viewBox="0 0 24 24"><path stroke-width="2" d="M3 5h1m4 0h13M3 12h1m4 0h13M3 19h1m4 0h13"/></symbol>
+    <symbol id="book" viewBox="0 0 24 24"><path d="M5 3h14v18H5zM9 8h6m-6 4h6m-6 4h3"/></symbol>
+  </svg>
+  {% include portfolio.html %}
+  <nav class="bar wrap" aria-label="NVIDIA Warp Explorations">
+    <h1 class="lockup"><span class="brand">{{ gallery.title }}</span></h1>
+    <div class="jump">
+      <a href="#archive">Films</a>
+      <button data-dialog="story" aria-haspopup="dialog">About Warp</button>
+    </div>
+  </nav>
+  <main>
+    <section class="feature" aria-label="Featured films" aria-roledescription="carousel">
+      <div class="art" data-id="{{ lead.id }}"><img id="hero" src="{{ gallery.image | prepend: gallery.url }}" alt="" fetchpriority="high"></div>
+      <div class="wrap stage">
+        <div class="intro">
+          <div aria-live="polite" aria-atomic="true">
+            <p class="kicker"><span>Featured film</span><span id="duration">{{ lead.duration }}</span></p>
+            <h2 id="title">{{ lead.title }}</h2>
+            <p id="synopsis">{{ lead.summary }}</p>
+          </div>
+          <div class="actions">
+            <button class="primary" id="watch"><svg><use href="#play"/></svg>Play film</button>
+            <button id="read"><svg><use href="#book"/></svg><span id="notes-label">Film notes</span></button>
+          </div>
+        </div>
+        <div class="slider">
+          <div class="index" aria-hidden="true"><span id="current">01</span><span id="ticks"></span><span id="total"></span></div>
+          <button class="round" id="prev" aria-label="Previous featured film"><svg class="flip"><use href="#next"/></svg></button>
+          <button class="round" id="forward" aria-label="Next featured film"><svg><use href="#next"/></svg></button>
+        </div>
+      </div>
+    </section>
+    <section id="archive" class="wrap library" aria-label="Project archive">
+      <div class="toolbar">
+        <div id="filters" data-groups="Liquids,Waves,Grains,Motion" role="group" aria-label="Filter work"></div>
+        <div class="switch" role="group" aria-label="View">
+          <button aria-label="Grid view" aria-pressed="true" data-view="grid"><svg><use href="#grid"/></svg></button>
+          <button aria-label="List view" aria-pressed="false" data-view="list"><svg><use href="#list"/></svg></button>
+        </div>
+      </div>
+      <div class="sr" id="status" role="status"></div>
+      <div id="works" class="grid"></div>
+      <noscript>
+        {% for film in site.data.warp %}
+        {% if study and film.id != study.id %}{% continue %}{% endif %}
+        <h3 id="{{ film.id }}"><a href="/3d/warp/{{ film.file }}.mp4">{{ film.title }} · {{ film.duration }}{% if film.hdr %} · SDR{% endif %}</a>{% if film.hdr %} · <a href="/3d/warp/{{ film.hdr }}">HDR10</a>{% endif %}</h3>
+        {% if film.angle %}
+        <p id="{{ film.angle.id }}">{{ film.angle.label }} camera · <a href="/3d/warp/{{ film.angle.file }}.mp4">SDR</a> · <a href="/3d/warp/{{ film.angle.hdr }}">HDR10</a></p>
+        {% endif %}
+        <p>{{ film.note }}{% if film.journal and study == nil %} <a href="/3d/warp/{{ film.id }}/">Field notes</a>{% endif %}</p>
+        {% for clip in film.clips %}
+        <h4 id="{{ clip.id }}">{{ clip.title }} · {{ clip.duration }} · <a href="/3d/warp/{{ clip.file }}.mp4">SDR</a>{% if clip.hdr %} · <a href="/3d/warp/{{ clip.hdr }}">HDR10</a>{% endif %}</h4>
+        <p>{{ clip.note }}</p>
+        {% endfor %}
+        {% endfor %}
+        {% if study.journal %}
+        <section class="journal">
+          <h2 class="kicker">Field notes</h2>
+          {% include warp/{{ study.journal }}.html %}
+        </section>
+        {% endif %}
+        {% if study %}<a href="/3d/warp/">All films</a>{% endif %}
+      </noscript>
+    </section>
+  </main>
+  <footer class="wrap"><span>© Paul Colton</span><a href="#top">Back to top <svg class="up"><use href="#arrow"/></svg></a></footer>
+  <dialog id="viewer" aria-labelledby="name" data-archive="{{ gallery.url }}" data-title="{{ gallery.title }} — {{ site.author }}">
+    <header class="bar">
+      <h2 class="lockup"><button class="brand" aria-label="Return to Warp films">Warp</button><span class="section" id="name"></span></h2>
+      <div class="paging">
+        <button id="earlier" aria-label="Previous work"><svg class="flip"><use href="#next"/></svg></button>
+        <button id="later" aria-label="Next work"><svg><use href="#next"/></svg></button>
+        <button class="exit" aria-label="Close viewer" autofocus><svg><use href="#close"/></svg></button>
+      </div>
+    </header>
+    <div class="detail">
+      <div id="screen" tabindex="-1"></div>
+      <div class="caption">
+        <div class="facts"><span id="format"></span><a id="full" target="_blank" rel="noopener">View still <svg class="diagonal"><use href="#arrow"/></svg></a></div>
+        <div data-range hidden>
+          <div role="group" aria-label="Camera" data-angle hidden>
+            <button type="button" value="main" aria-pressed="true">Film</button>
+            <button type="button" value="alternate" aria-pressed="false"></button>
+          </div>
+          <div class="range-options" role="group" aria-label="Video dynamic range">
+            <button type="button" value="auto" aria-pressed="true">Auto</button>
+            <button type="button" value="hdr" aria-pressed="false">HDR</button>
+            <button type="button" value="sdr" aria-pressed="false">SDR</button>
+          </div>
+          <span role="status"></span>
+        </div>
+        <p id="summary"></p>
+        <p id="note"></p>
+        <button id="alternative" hidden>Play without YouTube</button>
+      </div>
+      <aside id="chapters">
+        <nav id="cuts" aria-labelledby="cuts-title" hidden><h3 id="cuts-title">Film and clips</h3><div></div></nav>
+        <h3>Chapters</h3><div id="cues" data-tenths></div>
+      </aside>
+    </div>
+    <section class="journal" id="notes" aria-labelledby="notes-title" hidden>
+      <header><h2 class="kicker" id="notes-title">Field notes</h2><a href="#screen">Back to film <svg class="up"><use href="#arrow"/></svg></a></header>
+      <div id="articles"></div>
+    </section>
+    {% assign journals = site.data.warp | map: "journal" | compact | uniq -%}
+    {% for journal in journals -%}
+    <template data-journal="{{ journal }}">
+      {% include warp/{{ journal }}.html %}
+    </template>
+    {% endfor -%}
+  </dialog>
+  <dialog id="story" aria-labelledby="storytitle">
+    <button class="exit round" aria-label="Close about" autofocus><svg><use href="#close"/></svg></button>
+    <h2 id="storytitle">NVIDIA Warp Explorations</h2>
+    <p>I started with five taps on a pool of water. I wanted to see how far I could get with a little code and a moving reflection. Then I tried a breaking wave, a stream of sand and a machine that draws a knot in midair.</p>
+    <p>I use <a href="https://github.com/NVIDIA/warp">NVIDIA Warp</a> to write the motion in Python. A Windows PC runs the simulations on its NVIDIA GPU. For larger films I split the rendering by shot between the PC and my Mac, then edit and encode on the Mac. I also run smaller simulations on the Mac CPU to compare the results.</p>
+    <p>Paul Colton</p>
+  </dialog>
+</body>
+</html>

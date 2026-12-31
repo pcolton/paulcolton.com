@@ -28,7 +28,7 @@
       if (status) status.textContent = failed ? 'HDR unavailable · Using SDR' : useHDR ? 'Using HDR10' : 'Using SDR';
       const view = alternate ? item.angle : item;
       const file = useHDR ? view.hdr : view.video;
-      const next = useCDN ? new URL(file, cdn).href : file;
+      const next = useCDN ? new URL(file, cdn).href : (item.localBase || '') + file;
       if (source === next && !video.error) return;
       clearTimeout(timer);
       const initial = hdr === undefined;
@@ -134,7 +134,7 @@
         if (alternate === requested) return;
         alternate = requested;
         failed = false;
-        history.replaceState(history.state, '', '#' + (alternate ? item.angle.id : item.id));
+        history.replaceState(history.state, '', alternate ? '#' + item.angle.id : item.href || '#' + item.id);
         select();
       };
     }

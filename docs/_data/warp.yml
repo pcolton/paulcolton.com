@@ -1,6 +1,7 @@
 # Cues use one-based frames from the finished films. Keep the latest study first.
 # The archive sets the video CDN. Use cdn: false on a study to serve its site copies directly.
 - id: slipface
+  journal: slipface
   file: slipface
   hdr: slipface-hdr.mp4
   hdr_codec: hvc1.2.4.L153.90
@@ -48,6 +49,7 @@
       field_note: {anchor: slipface-tracks, label: Compare the tracks}
       cues: [[1, Shared start], [118, Axle released], [172, Full slip], [279, Rest]]
     - id: slipface-grainflow
+      field_note: {anchor: slipface-scale, label: See the sand up close}
       file: slipface-grainflow
       hdr: slipface-grainflow-hdr.mp4
       title: Grainflow
@@ -68,6 +70,7 @@
       cues: [[1, Bed], [20, Arrival], [45, Peak motion], [134, Rest]]
 
 - id: whiteout
+  journal: whiteout
   file: whiteout
   hdr: whiteout-hdr.mp4
   hdr_codec: hvc1.2.4.L153.90
@@ -88,6 +91,7 @@
   cues: [[1, Approach], [193, The drift], [409, Tracks], [537, Cleared path], [690, Stop]]
 
 - id: inverse-machine
+  journal: landings
   file: inverse-machine
   hdr: inverse-machine-hdr.mp4
   hdr_codec: hvc1.2.4.L153.90
@@ -103,6 +107,8 @@
   cues: [[1, Brass pins], [142, Touchdown], [231, Canopy], [427, Last bearing]]
 
 - id: liquid-mercury
+  journal: mercury
+  field_note: {anchor: mercury-renderers, label: Compare the two renderers}
   file: mercury
   hdr: mercury-hdr.mp4
   hdr_codec: hvc1.2.4.L153.90
@@ -166,6 +172,8 @@
   cues: [[1, Release], [43, Peak speed], [81, Rebound], [168, Settling], [289, Final second]]
 
 - id: breakwater
+  journal: benchmark
+  field_note: {anchor: warp-benchmark, label: Compare simulation times}
   file: breakwater
   title: Breakwater
   group: Liquids
@@ -178,6 +186,8 @@
   cues: [[1, Release], [49, Split flow], [92, Impact detail], [106, Far wall]]
 
 - id: liquid-crown
+  journal: benchmark
+  field_note: {anchor: warp-benchmark, label: Compare simulation times}
   file: crown
   title: Liquid Crown
   group: Liquids
@@ -190,6 +200,8 @@
   cues: [[1, Falling drop], [17, Contact], [58, Crown], [97, Collapse]]
 
 - id: silent-wake
+  journal: benchmark
+  field_note: {anchor: warp-benchmark, label: Compare simulation times}
   file: wake
   title: Silent Wake
   group: Waves

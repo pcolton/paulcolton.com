@@ -1,7 +1,7 @@
 // Whiteout. The plot follows a 16 cm section at the center of the plow.
 // Each recorded frame has a speed in cm/s, heights in mm and a list of
 // points (x, z in mm) with velocity relative to the blade (vx, vz in cm/s).
-(() => {
+window.setupSnow = (film) => {
   const tests = document.getElementById('snow-tests');
   const passes = tests.querySelectorAll('button');
   const images = tests.querySelectorAll('img');
@@ -18,14 +18,13 @@
   const slider = document.getElementById('snow-frame');
   const play = document.getElementById('snow-play');
   const watch = document.getElementById('snow-watch');
-  const film = findWork('whiteout');
   const count = Number(slider.max);
   const c = canvas.getContext('2d');
 
   // Load the measurements only when the reader approaches the field notes.
   async function load() {
     try {
-      const response = await fetch('whiteout-flow.json');
+      const response = await fetch(film.localBase + 'whiteout-flow.json');
       if (!response.ok) return;
       const source = await response.json();
       if (Object.keys(source.data).length !== count) return;
@@ -47,9 +46,10 @@
   } else load();
 
   function start(source) {
-    const height = document.getElementById('snow-height');
-    const speed = document.getElementById('snow-speed');
-    const frameLabel = document.getElementById('snow-clock');
+    // The reader can switch films while the measurements are in flight.
+    const height = figure.querySelector('#snow-height');
+    const speed = figure.querySelector('#snow-speed');
+    const frameLabel = figure.querySelector('#snow-clock');
     const draw = section(source);
     let frame = Number(slider.value);
     let tick;
@@ -95,13 +95,15 @@
     };
     watch.onclick = () => {
       stop();
-      openItem(film);
+      viewer.scrollTop = 0;
       const video = document.querySelector('#screen video');
+      video.focus({preventScroll:true});
       video.currentTime = (frame - 1) / film.fps;
       video.play().catch(() => { /* Keep native Play available for gesture policies. */ });
     };
     document.addEventListener('visibilitychange', () => { if (document.hidden) stop(); });
-    new MutationObserver(() => { if (viewer.open) stop(); }).observe(viewer, {attributes:true, attributeFilter:['open']});
+    viewer.addEventListener('close', stop);
+    viewer.addEventListener('play', stop, true);
     if ('IntersectionObserver' in window) {
       new IntersectionObserver(entries => {
         if (!entries[0].isIntersecting) stop();
@@ -187,4 +189,4 @@
       }
     };
   }
-})();
+};

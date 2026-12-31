@@ -1,0 +1,23 @@
+<article class="landings" id="landings">
+  <div>
+    <h3>What makes the portrait appear?</h3>
+    <p>For <a data-film="inverse-machine" href="/3d/warp/inverse-machine/">The Inverse Machine</a>, I sampled a render of Manta on a hexagonal grid. Each dot gave me a target and a metal finish. Warp traced the error in each landing back through the bounces to adjust two things at the gate.</p>
+    <p>Tuning sideways speed alone lined up the columns, but the portrait was still a blur. The key was release time. It determined which row of the moving belt caught each bearing. With timing alone, the tracks and canopy came into focus.</p>
+    <p>After 16 rounds of adjusting both, all 25,769 bearings landed within 0.1 mm of their marks in the simulation.</p>
+  </div>
+  <figure>
+    <fieldset hidden>
+      <legend>Choose which settings Warp adjusts</legend>
+      <label><input type="checkbox" checked id="speed">Sideways speed</label>
+      <label><input type="checkbox" checked id="timing">Release time</label>
+    </fieldset>
+    <img hidden src="/3d/warp/inverse-initial.webp" width="960" height="960" loading="lazy" data-hits="27" alt="The initial launches scatter silver and copper dots across the belt.">
+    <img hidden src="/3d/warp/inverse-speed.webp" width="960" height="960" loading="lazy" data-hits="144" alt="Speed alone lines the bearings up in faint vertical stripes.">
+    <img hidden src="/3d/warp/inverse-timing.webp" width="960" height="960" loading="lazy" data-hits="5,315" alt="Timing alone reveals the outline of Manta with a fuzzy edge.">
+    <img src="/3d/warp/inverse-both.webp" width="960" height="960" loading="lazy" data-hits="25,769" alt="Speed and timing together resolve the tracks, canopy and copper cables.">
+    <figcaption>
+      <output for="speed timing">25,769 of 25,769 on target</output>
+      A hit is within one bearing radius (1.76 mm). Each dot is a computed landing. In the trials, paths could overlap. I separated the final paths into 16 lanes.
+    </figcaption>
+  </figure>
+</article>

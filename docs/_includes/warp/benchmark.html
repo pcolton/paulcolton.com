@@ -1,0 +1,23 @@
+<article class="bench" id="warp-benchmark">
+  <div>
+    <h3>Where the time went</h3>
+    <p>I ran the same Warp code on an RTX 5090 Laptop GPU in Windows and on the M5 Ultra CPU in my Mac. The GPU solved <em>Silent Wake</em> 32 times faster. Once I saved the frames, the difference was less than two tenths of a second.</p>
+    <p>The pictures held up. Across five pairs of <em>Silent Wake</em> renders, only 20 of 10.37 million pixels differed by more than one level in any 8-bit color channel. In <em>Breakwater</em>, some individual particles took different paths as the water broke up.</p>
+  </div>
+  <div>
+    <table>
+      <caption>Median time for 120 frames, in seconds</caption>
+      <thead>
+        <tr><th rowspan="2" scope="col">Study</th><th colspan="2" scope="colgroup">Warp only</th><th colspan="2" scope="colgroup">With save</th></tr>
+        <tr><th scope="col">GPU</th><th scope="col">CPU</th><th scope="col">PC</th><th scope="col">Mac</th></tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row"><a data-film="silent-wake" href="/3d/warp/silent-wake/">Silent Wake</a></th><td>0.029</td><td>0.918</td><td>1.077</td><td>1.243</td></tr>
+        <tr><th scope="row"><a data-film="liquid-crown" href="/3d/warp/liquid-crown/">Liquid Crown</a></th><td>0.044</td><td>0.205</td><td>0.475</td><td>0.272</td></tr>
+        <tr><th scope="row"><a data-film="breakwater" href="/3d/warp/breakwater/">Breakwater</a></th><td>0.275</td><td>5.971</td><td>1.080</td><td>6.118</td></tr>
+      </tbody>
+    </table>
+    <p class="hint">Times include a local save in the last two columns. Copying the 443 MB <em>Breakwater</em> file back to the Mac took another 2.90 seconds in one test. Rendering is separate.</p>
+    <p>For a quick 960 × 540 preview, rendering on the PC and sending back the image took 5.29 seconds. If the Mac already had the simulation, it rendered the same view in 3.21 seconds.</p>
+  </div>
+</article>

@@ -1,0 +1,47 @@
+<article id="whiteout-notes" class="snow">
+  <div>
+    <h3>Why does the snow roll?</h3>
+    <p>The curved blade in <a data-film="whiteout" href="/3d/warp/whiteout/">Whiteout</a> lifts the snow until it tips over the crest. Five seconds into the film, snow next to the steel was rising at 1.32 m/s. Half a meter ahead it was falling at 1.68 m/s.</p>
+    <p>I angled the blade 25°. The crest also slid sideways at 1.23 m/s toward the open end. That’s easiest to see from the <a data-film="whiteout-blade" href="/3d/warp/whiteout/#whiteout-blade">blade camera</a>.</p>
+    <p class="hint">These speeds are medians relative to the blade at frame 240. The side view follows a 16 cm slice through its center. In this view the ground moves to the left.</p>
+  </div>
+  <figure id="snow-roll">
+    <img src="/3d/warp/whiteout-flow.webp" width="1280" height="720" loading="lazy" alt="At frame 240 the snow rises up the curved blade and falls down the front of a 62 cm ridge.">
+    <div class="snow-plot">
+      <div class="snow-readings">
+        <div>Snow height <strong id="snow-height">62.3 cm</strong></div>
+        <div>Plow speed <strong id="snow-speed">10.37 km/h</strong></div>
+      </div>
+      <div class="snow-key"><span>↗ Rising</span><span>↘ Falling</span><span>← Level</span></div>
+      <canvas width="1280" height="490" role="img" aria-label="Side view of the blade and snow"></canvas>
+      <div class="snow-time">
+        <button type="button" id="snow-play" aria-label="Play surface motion">Play</button>
+        <input id="snow-frame" type="range" min="1" max="768" value="240" aria-label="Snow motion frame">
+        <span id="snow-clock">Frame 240</span>
+      </div>
+    </div>
+    <figcaption>
+      <span>Longer arrows show faster surface motion.</span>
+      <button type="button" id="snow-watch">See this in the film <svg aria-hidden="true"><use href="#arrow"/></svg></button>
+    </figcaption>
+  </figure>
+</article>
+<article class="snow" id="snow-packing">
+  <div>
+    <h3>Why do the clumps look like rocks?</h3>
+    <p>I used the material point method in NVIDIA Warp. The particles carried the snow’s motion. A 15 mm grid let neighboring particles push against each other. Under the tracks, the snow packed into grooves nearly 3 cm below the center strip.</p>
+    <p>I added the loose pieces as a separate layer. They could collide, shrink and disappear, but they kept their hard edges and never became part of the snow beneath them.</p>
+    <p>Next time I’d let the pieces flatten under pressure and work back into the bank, filling the gaps between them.</p>
+  </div>
+  <figure id="snow-tests">
+    <div role="group" aria-label="Snow passes at frame 270" hidden>
+      <button type="button" aria-pressed="false">First scoop</button>
+      <button type="button" aria-pressed="false">Loose pieces</button>
+      <button type="button" aria-pressed="true">Final pass</button>
+    </div>
+    <img hidden loading="lazy" src="/3d/warp/whiteout-scoop.webp" width="1280" height="720" alt="The scoop has trapped a bank of snow almost as high as the cab.">
+    <img hidden loading="lazy" src="/3d/warp/whiteout-fragments.webp" width="1280" height="720" alt="Round pieces pile up in front of the blade and stay separate.">
+    <img loading="lazy" src="/3d/warp/whiteout-drift.webp" width="1280" height="720" alt="The lower snow ridge spills past the end of the blade, with hard clumps still visible along the front.">
+    <figcaption>Frame 270. I changed the blade, snow depth and material between runs.</figcaption>
+  </figure>
+</article>

@@ -101,7 +101,11 @@ For a new public release, follow [AGENTS.md](AGENTS.md) to connect the YouTube e
 
 ## Publish a [Warp film](https://paulcolton.com/3d/warp/)
 
-In [warp.yml](docs/_data/warp.yml), keep the existing `file` stem for the SDR MP4, thumbnail and still. Add an optional `hdr` filename only when the matching HDR10 web copy is available. The [Whiteout film](https://paulcolton.com/3d/warp/#whiteout) and its [blade camera](https://paulcolton.com/3d/warp/#whiteout-blade) share one entry.
+In [warp.yml](docs/_data/warp.yml), keep the existing `file` stem for the SDR MP4, thumbnail and still. Add an optional `hdr` filename only when the matching HDR10 web copy is available. The [Whiteout film](https://paulcolton.com/3d/warp/whiteout/) and its [blade camera](https://paulcolton.com/3d/warp/whiteout/#whiteout-blade) share one entry.
+
+Each study has a permanent page at `/3d/warp/<id>/`. Copy the [Slipface page](docs/3d/warp/slipface/index.html) to the new directory, keep `layout: warp` and set `study` to the film ID in the data file. Only the [gallery](docs/3d/warp/index.html) sets `archive: true`. Keep existing IDs so old gallery links, clip links and camera selections still work.
+
+Keep the short film description in `note`. For longer field notes, set `journal` to the name of a partial in [the Warp includes](docs/_includes/warp/) without its extension. Give each article a unique ID and set `field_note.anchor` and `field_note.label` for the link below the player. The [layout](docs/_layouts/warp.html) puts those articles at the bottom of the study page. Multiple studies can share a comparison. Use the full study path and `data-film` ID for links between films, including links inside comparisons. Test the direct page, legacy fragment link and gallery with JavaScript enabled and check direct links with it disabled.
 
 ```yaml
 file: whiteout
@@ -129,7 +133,7 @@ bunny-upload "$originals/flight.mp4" --to 3d/warp/ --verify-only
 
 For a single camera, omit `angle`. For a synchronized second view, give it a unique fragment ID, button label, matching MP4 and WebP poster stem, and its own HDR file. Both views use the same timeline and chapter marks. Test a camera switch during playback and on pause, then open the alternate link directly.
 
-For separate edits of a study, follow [Slipface](https://paulcolton.com/3d/warp/#slipface). Nest the individual films under `clips` on the main entry. Each clip needs its own `id`, `file`, `title`, `duration`, images, notes, one-based cues and matching grade files. Use `short` for a shorter menu label. Clips inherit the parent’s CDN, frame rate, HDR codec and group unless overridden. Run `warp-media` separately for each edit. Check the full film, each clip link and the no-script list. The archive arrows still move between studies.
+For separate edits of a study, follow [Slipface](https://paulcolton.com/3d/warp/slipface/). Nest the individual films under `clips` on the main entry. Each clip needs its own `id`, `file`, `title`, `duration`, images, notes, one-based cues and matching grade files. Use `short` for a shorter menu label. Clips inherit the parent’s CDN, frame rate, HDR codec, group and field note link unless overridden. Run `warp-media` separately for each edit. Check the full film, each clip link and the no-script list. The archive arrows still move between studies.
 
 For each camera the two grades must have the same edit, timestamps, frame rate and audio. Keep the SDR copy H.264 and use a fast-start HEVC Main 10 MP4 with an hvc1 tag, BT.2020 primaries, PQ and HDR10 metadata. The default capability check assumes Main 10 level 5.1. Use `hdr_codec` for another codec string. Keep web copies under the host's file limit and store masters outside the site.
 
