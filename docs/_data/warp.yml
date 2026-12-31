@@ -1,5 +1,72 @@
 # Cues use one-based frames from the finished films. Keep the latest study first.
 # The archive sets the video CDN. Use cdn: false on a study to serve its site copies directly.
+- id: slipface
+  file: slipface
+  hdr: slipface-hdr.mp4
+  hdr_codec: hvc1.2.4.L153.90
+  title: Slipface
+  group: Grains
+  type: Full film and five clips
+  duration: '00:43'
+  fps: 48
+  alt: The eight-wheeled Lunar Works rover crosses a ridge above ripples in sunlit sand.
+  summary: I took my lunar rover to the desert. Watch the front wheel spin and the tread marks disappear. Did it dig a deeper rut?
+  note: I followed one wheel through nearly 20 million parcels of sand in NVIDIA Warp. The film cuts from the dune to a slope giving way and a trickle of individual grains. I played the wheel and slope at half speed and the tiny pour at one tenth speed.
+  field_note: {anchor: slipface-tracks, label: Compare the tracks}
+  cues: [[1, Ridge], [145, Pass], [321, Impact], [697, Slope], [937, Tread], [1441, Load], [1945, Last light]]
+  clips:
+    - id: slipface-dune
+      file: slipface-dune
+      hdr: slipface-dune-hdr.mp4
+      title: Dune crossing
+      duration: '00:08'
+      alt: A spray of sand falls from the tread of the rover’s front wheel.
+      summary: The blade is up. Follow the spray from the front wheel until it lands back in the track.
+      note: In Whiteout, some of the snow looked like loose stones. Here I kept track of each parcel of sand through takeoff and landing. Once it touched down it became part of the dune surface again. Smoothing just the landing area kept the edges of the tread marks sharp.
+      field_note: {anchor: slipface-scale, label: See the sand up close}
+      cues: [[1, Approach], [105, Contact], [217, Runout], [279, Rest]]
+    - id: slipface-roll
+      file: slipface-roll
+      hdr: slipface-roll-hdr.mp4
+      title: Roll vs. wheelspin
+      short: Roll vs. spin
+      duration: '00:08'
+      alt: The rolling wheel on the left leaves crisp chevrons. The spinning wheel on the right almost erases them.
+      summary: Both wheels follow the same path. Just over two seconds in, the one on the right starts to spin faster.
+      note: The spinning wheel threw sand back along the track, but the rolling wheel pushed more than twice as much over the crest. With the axle held at a fixed height, the rolling wheel also cut deeper.
+      field_note: {anchor: slipface-tracks, label: Compare the tracks}
+      cues: [[1, Shared start], [118, Slip begins], [172, Full slip], [279, Rest]]
+    - id: slipface-load
+      file: slipface-load
+      hdr: slipface-load-hdr.mp4
+      title: Wheelspin under load
+      short: Under load
+      duration: '00:08'
+      alt: Two spinning wheels cross the same sand. The wheel on the right sinks farther into the track.
+      summary: Both wheels now spin at the same speed. Only the axle on the right can rise and fall.
+      note: I estimated the load on one wheel from its earlier contact with the sand. When I let gravity pull the axle down and the sand push back, the hub sank about 20 cm. At the peak, the wheel threw ten times as much sand into the air as it did at fixed height.
+      field_note: {anchor: slipface-tracks, label: Compare the tracks}
+      cues: [[1, Shared start], [118, Axle released], [172, Full slip], [279, Rest]]
+    - id: slipface-grainflow
+      file: slipface-grainflow
+      hdr: slipface-grainflow-hdr.mp4
+      title: Grainflow
+      duration: '00:05'
+      alt: A bronze tool lifts clear of a sandy slope as a shallow fan spreads below it.
+      summary: Watch the rounded edge of the slide. It keeps moving after the bronze tool lifts clear.
+      note: I marked the sand near the crest before pressing into it. Beyond a line 40 cm down the slope, I measured a net gain of 350 mL of sand. Only 22 mL came from that strip. Most of the material was already partway down the face.
+      cues: [[1, Crest], [26, Press], [55, Release], [151, Deposit]]
+    - id: slipface-grains
+      file: slipface-grains
+      hdr: slipface-grains-hdr.mp4
+      title: Last grains
+      duration: '00:03.5'
+      alt: Under a macro lens, translucent amber and white grains collect in a small mound.
+      summary: Less than a centimeter of sand fills the frame. Listen for the first grains hitting the bed.
+      note: I dropped 1,524 grains onto 426,240 others and slowed 0.35 seconds of motion to one tenth speed. The clicks follow the 1,008 grains that struck the original bed directly. Some of the others landed on grains that had just arrived.
+      field_note: {anchor: slipface-scale, label: Compare the two surfaces}
+      cues: [[1, Bed], [20, Arrival], [45, Peak motion], [134, Rest]]
+
 - id: whiteout
   file: whiteout
   hdr: whiteout-hdr.mp4

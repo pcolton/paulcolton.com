@@ -39,7 +39,7 @@ nav.bar .brand {text-transform:none;letter-spacing:-.04em;font-size:clamp(20px,2
 .wipe img+img {position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--split)) 0 0)}
 .wipe:after,.wipe:before {position:absolute;top:0;height:100%;left:var(--split);background:white;content:'';width:2px;transform:translateX(-50%);pointer-events:none;z-index:1}
 .wipe:before {content:'‹  ›';white-space:pre;display:grid;place-items:center;top:50%;transform:translate(-50%,-50%);font-size:20px;font-weight:bold;color:black;border-radius:50%;width:36px;height:36px}
-#divider {position:absolute;inset:0;cursor:ew-resize;margin:0;width:100%;height:100%;opacity:0}
+.wipe input {position:absolute;inset:0;cursor:ew-resize;margin:0;width:100%;height:100%;opacity:0}
 .wipe:has(:focus-visible) {outline:2px solid var(--amber);outline-offset:6px}
 .journal .polish {grid-template-columns:3fr 4fr}
 .polish figure {width:min(100%,410px);margin:auto}
@@ -117,4 +117,45 @@ nav.bar .brand {text-transform:none;letter-spacing:-.04em;font-size:clamp(20px,2
   .snow-key,.snow-readings,#snow-tests button {font-size:13px}
   .snow-time {gap:8px}
   #snow-clock {font-size:12px}
+}
+
+#cuts {display:block;margin-bottom:20px}
+#cuts a {justify-content:start;padding:5px 6px;font-size:14px;line-height:1.2;border-radius:5px}
+#cuts img {width:clamp(54px,5vw,76px);aspect-ratio:16/9;object-fit:cover;border-radius:3px}
+#cuts small {font:12px var(--mono);color:var(--muted);margin-left:auto}
+#cuts [aria-current] {background:#9cdbec14;color:var(--amber)}
+#cuts [aria-current] img {outline:2px solid currentColor}
+#cuts a:hover {background:#9cdbec0f}
+@media(max-width:1050px) {
+  .film .detail:has(#cuts:not([hidden])) {display:flex;flex-direction:column;gap:0}
+  #chapters:has(#cuts:not([hidden])) {display:contents}
+  #cuts:not([hidden]) {order:-1;margin:16px 0 0}
+  .detail:has(#cuts:not([hidden])) #screen {order:-2}
+  #cuts h3 {padding-bottom:8px}
+  #cuts div {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+  #cuts a {position:relative;display:block;padding:0 0 5px;text-align:center;text-wrap:balance;font-size:13px}
+  #cuts img {width:100%;margin-bottom:6px}
+  #cuts small {position:absolute;right:4px;top:4px;color:white;font-size:11px;background:#06080bda;border-radius:3px;padding:2px 4px}
+  #chapters:has(#cuts:not([hidden]))>h3 {margin-top:16px}
+}
+@media(min-width:700px) and (max-width:1050px) {
+  #cuts div {grid-template-columns:repeat(6,minmax(0,1fr))}
+}
+
+.sand a {display:inline;color:var(--amber)}
+.sand a:hover {text-decoration:underline}
+.sand figure {min-width:0}
+.tracks {margin:0;padding:0;border:0;min-width:0}
+.tracks legend {padding:0;font-size:14px;color:var(--muted)}
+.tracks label {display:inline-flex;align-items:center;min-height:44px;gap:7px;cursor:pointer;margin-right:12px}
+.tracks input {margin:0;accent-color:var(--amber);width:17px;height:17px}
+.tracks>div {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.tracks:has([value=free]:checked) .tracks-fixed,.tracks:has([value=fixed]:checked) .tracks-free {display:none}
+.depth {display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:3px 8px;padding:11px 0 10px;font-size:15px;
+  background:linear-gradient(to right,#f3bb84 calc(var(--mm) / 80 * 100%),var(--line) 0) bottom / 100% 4px no-repeat}
+.depth strong {color:#f3bb84;font-weight:550;font-variant-numeric:tabular-nums}
+#slipface-tracks figcaption {line-height:1.5;text-wrap:pretty}
+@media(max-width:450px) {
+  .tracks label {font-size:14px;margin-right:6px}
+  .depth {display:grid;font-size:14px}
 }

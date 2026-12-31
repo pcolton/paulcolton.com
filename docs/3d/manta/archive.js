@@ -1,5 +1,6 @@
 const $ = id => document.getElementById(id);
-const findWork = id => works.find(work => work.id === id);
+const entries = works.flatMap(work => [work, ...(work.clips || [])]);
+const findWork = id => entries.find(work => work.id === id);
 const pad = n => String(n).padStart(2, '0');
 const icon = (id, style = '') => '<svg aria-hidden="true" class="' + style + '"><use href="#' + id + '"/></svg>';
 const viewer = $('viewer');
@@ -17,6 +18,7 @@ function feature(offset) {
   $('duration').textContent = item.duration;
   $('title').textContent = item.title;
   $('synopsis').textContent = item.summary;
+  if ($('notes-label')) $('notes-label').textContent = item.clips ? 'Notes and clips' : 'Film notes';
   $('current').textContent = pad(slide + 1);
   $('total').textContent = pad(features.length);
   $('ticks').replaceChildren(...features.map((_, i) => {
@@ -265,6 +267,7 @@ function nativeFilm(item, autoplay, time = 0) {
   video.loop = Boolean(item.loop);
   video.poster = item.image;
   video.setAttribute('aria-label', item.title);
+  if (item.alt && !item.angle) video.setAttribute('aria-description', item.alt);
   if (window.attachNativeFilm) {
     disposePlayer = window.attachNativeFilm(video, item);
   } else {
@@ -286,8 +289,37 @@ function nativeFilm(item, autoplay, time = 0) {
   return video;
 }
 
+// Clips have their own timelines. Keep the archive arrows on the parent study.
+function showCuts(study, item) {
+  const cuts = $('cuts');
+  if (!cuts) return;
+  cuts.hidden = !study.clips;
+  const list = cuts.querySelector('div');
+  list.replaceChildren();
+  if (cuts.hidden) return;
+  for (const cut of [study, ...study.clips]) {
+    const link = document.createElement('a');
+    link.href = '#' + cut.id;
+    link.innerHTML = '<img alt=""><span></span><small></small>';
+    link.querySelector('img').src = cut.cover;
+    link.querySelector('span').textContent = cut === study ? 'Full film' : cut.short || cut.title;
+    link.querySelector('small').textContent = cut.duration;
+    if (item === cut) link.setAttribute('aria-current', 'true');
+    link.onclick = event => {
+      if (event.metaKey || event.shiftKey || event.altKey || event.ctrlKey) return;
+      event.preventDefault();
+      if (item === cut) return;
+      history.replaceState(history.state, '', link.hash);
+      renderItem(cut);
+      list.querySelector('[aria-current]').focus({preventScroll:true});
+    };
+    list.append(link);
+  }
+}
+
 function renderItem(item, autoplay = false) {
-  active = item;
+  active = works.find(work => work.clips?.includes(item)) || item;
+  showCuts(active, item);
   $('name').textContent = item.title;
   document.title = project + ', ' + item.title + ' — Paul Colton';
   $('summary').textContent = item.summary;
