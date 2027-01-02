@@ -22,6 +22,11 @@
     film.loop = !film.loop;
     loop.setAttribute('aria-pressed', film.loop);
   });
+  // Enabling Loop at the end clears `ended` in Safari but leaves the
+  // playhead at the duration. Rewind on replay, including native Play.
+  film.addEventListener('play', () => {
+    if (film.loop && film.currentTime >= film.duration) film.currentTime = 0;
+  });
 
   const cues = document.querySelector('.cues');
   if (cues) {

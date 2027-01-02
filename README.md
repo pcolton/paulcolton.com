@@ -59,6 +59,7 @@ Keep filenames relative. [The native player](docs/3d/native.js) resolves them ag
 2. Create `docs/3d/water-studies/<file>/index.md` with a unique, quoted study number, creation date, title, description, file stem and playback details. Use the actual HDR codec string for the native player's Auto check. Cue numbers start at frame 1 in the delivered edit. Omit `cues` for a study without jumps. Write field notes below the front matter.
 3. Keep the poster, thumbnail, social image and full still in the study folder. For an optional comparison, supply matching `<file>-before.webp` and `<file>-after.webp` crops plus descriptive alt text in `comparison`. The two sides of Creek show the same camera and instant.
 4. Update the date, artwork, alt text and description in the [section index](docs/3d/water-studies/index.html). Only the index sets `archive: true`. Check the gallery, study link, notes, Loop, both grades and each cue on both hosts. Check the no-script links too.
+5. In Safari, play each grade to the end with Loop off. Turn Loop on, then click **Replay film**. Confirm that the opening frames move immediately, the media URL stays the same and the next loop starts on its own. Also check that resuming from a mid-film pause keeps the playhead in place.
 
 ## Add an app or game
 
