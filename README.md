@@ -51,6 +51,15 @@ python3 tools/fallback.py --verify-only "$source" "docs/$path/$film"
 
 Keep filenames relative. [The native player](docs/3d/native.js) resolves them against the matching Bunny directory, then recovers to the site path. Check normal and blocked playback as described in [AGENTS.md](AGENTS.md) before publishing.
 
+## Add a Water Studies entry
+
+[Water Studies](https://paulcolton.com/3d/water-studies/) features the most recent study. Each film also has its own permanent page with field notes. [Creek](docs/3d/water-studies/creek/index.md) is the first example. The [layout](docs/_layouts/water.html) finds studies by their `water` layout and `number`, orders them by date and lists other studies when there are two or more.
+
+1. Follow [Web deliveries](#web-deliveries) for both grades under `3d/water-studies/`. Keep the full-size `<file>.mp4` and `<file>-hdr.mp4` in the media archive. Put only their verified half-size copies in `docs/3d/water-studies/`. Creek uses CRF 20 for SDR and 22 for HDR. Closed HEVC GOPs preserve the first visible frame when jumping immediately before a keyframe.
+2. Create `docs/3d/water-studies/<file>/index.md` with a unique, quoted study number, creation date, title, description, file stem and playback details. Use the actual HDR codec string for the native player's Auto check. Cue numbers start at frame 1 in the delivered edit. Omit `cues` for a study without jumps. Write field notes below the front matter.
+3. Keep the poster, thumbnail, social image and full still in the study folder. For an optional comparison, supply matching `<file>-before.webp` and `<file>-after.webp` crops plus descriptive alt text in `comparison`. The two sides of Creek show the same camera and instant.
+4. Update the date, artwork, alt text and description in the [section index](docs/3d/water-studies/index.html). Only the index sets `archive: true`. Check the gallery, study link, notes, Loop, both grades and each cue on both hosts. Check the no-script links too.
+
 ## Add an app or game
 
 Put its thumbnail in `docs/3d/apps/` or `docs/3d/games/`, and add a name, short label, website URL, image filename and alt text to [apps.yml](docs/_data/apps.yml) or [games.yml](docs/_data/games.yml). The [Apps](https://paulcolton.com/3d/apps/) and [Games](https://paulcolton.com/3d/games/) tabs show items in the order listed, and each thumbnail links directly to the item’s site. Use `position` to adjust the crop if needed. Set `app_store` to an App Store address to show Apple’s badge under the card, once the app is released. Set `coming_soon` to a store name, such as `Steam`, to show “Coming soon to Steam” beside it. Update the `description` in the section’s `index.html` too, since link previews use it. The homepage always opens on 3D.

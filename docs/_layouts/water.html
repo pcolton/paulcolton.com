@@ -1,0 +1,119 @@
+---
+layout: site
+---
+{% assign section = site.pages | where: "url", "/3d/water-studies/" | first %}
+{% assign studies = site.pages | where: "layout", "water" | where_exp: "entry", "entry.number" | sort: "created" | reverse %}
+{% assign film = page %}
+{% if page.archive %}{% assign film = studies.first %}{% endif %}
+{% assign poster = film.url | append: film.file %}
+{% assign local = section.url | append: film.file | append: ".mp4" %}
+<main class="wrap water">
+  <header class="series">
+    {% if page.archive %}
+    <h1>Water <em>Studies</em></h1>
+    {% else %}
+    <a href="{{ section.url }}"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>Water <em>Studies</em></a>
+    {% endif %}
+    <time datetime="{{ film.created }}">{{ film.created | date: "%B %Y" }}</time>
+  </header>
+
+  <article class="study" aria-labelledby="title" id="{{ film.file }}">
+    <div class="intro">
+      <p class="eyebrow">Study {{ film.number }}</p>
+      {% if page.archive %}
+      <h2 id="title"><a href="{{ film.url }}">{{ film.title | escape }}</a></h2>
+      {% else %}
+      <h1 id="title">{{ film.title | escape }}</h1>
+      {% endif %}
+      <p class="description">{{ film.description | escape }}</p>
+      <div class="actions">
+        <button type="button" class="open" data-play aria-controls="film" hidden>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path class="play" d="M6 4l13 8-13 8Z"/><path class="pause" d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>
+          <span>Play film</span>
+        </button>
+        <a class="notes" href="{% if page.archive %}{{ film.url }}{% endif %}#notes">Field notes
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+        </a>
+      </div>
+      <ul class="spec" aria-label="Film details">
+        <li>{{ film.duration }}</li><li>{{ film.fps }} fps</li>{% if film.sound %}<li>{{ film.sound | escape }}</li>{% endif %}
+      </ul>
+    </div>
+
+    <div class="screen">
+      <div class="frame">
+        <video id="film" width="1920" height="1080" controls playsinline preload="none"
+          aria-labelledby="title" aria-describedby="film-description"
+          src="{{ local }}" poster="{{ poster }}.webp"
+          data-base="{{ section.url }}" data-cdn="{{ section.video_cdn }}"
+          data-video="{{ film.file }}.mp4" data-hdr="{{ film.hdr }}" data-codec="{{ film.hdr_codec }}">
+          <a href="{{ local }}">Watch {{ film.title | escape }}</a>
+        </video>
+        <button type="button" class="cover" aria-label="Play {{ film.title | escape }}" aria-controls="film" hidden>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8Z"/></svg>
+        </button>
+      </div>
+      <p id="film-description" class="sr">{{ film.alt | escape }} {{ film.description | escape }}</p>
+      <div class="controls">
+        <div data-range hidden>
+          <div class="range-options" role="group" aria-label="Video dynamic range">
+            <button type="button" value="auto" aria-pressed="true">Auto</button>
+            <button type="button" value="hdr" aria-pressed="false">HDR</button>
+            <button type="button" value="sdr" aria-pressed="false">SDR</button>
+          </div>
+          <span role="status"></span>
+        </div>
+        <button type="button" data-loop aria-pressed="false" aria-controls="film" hidden>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 3 4 4-4 4M19 7H8a5 5 0 0 0-5 5m6 9-4-4 4-4m-4 4h11a5 5 0 0 0 5-5"/></svg>Loop
+        </button>
+        <a href="{{ poster }}-4k.webp" target="_blank" rel="noopener">View still
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg>
+        </a>
+      </div>
+      <noscript><p>Watch {{ film.title | escape }} in <a href="{{ local }}">SDR</a>{% if film.hdr %} or <a href="{{ section.url }}{{ film.hdr }}">HDR10</a>{% endif %}.</p></noscript>
+    </div>
+  </article>
+
+  {% unless page.archive %}
+  <section class="field" id="notes" aria-labelledby="field-title">
+    <div class="text">
+      <p class="eyebrow">Field notes</p>
+      <h2 id="field-title">{{ film.comparison.title | default: film.title | escape }}</h2>
+      {{ content }}
+      {% if film.cues %}
+      <div class="cues" role="group" aria-label="Replay a moment" hidden>
+        {% for cue in film.cues %}
+        <button type="button" data-time="{{ cue.first | minus: 1 | times: 1.0 | divided_by: film.fps }}" aria-controls="film">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l13 8-13 8Z"/></svg>{{ cue.last | escape }}
+        </button>
+        {% endfor %}
+      </div>
+      {% endif %}
+    </div>
+    {% if film.comparison %}
+    <figure>
+      <div class="wipe">
+        <img src="{{ poster }}-after.webp" alt="{{ film.comparison.after | escape }}" width="1168" height="608">
+        <img src="{{ poster }}-before.webp" alt="{{ film.comparison.before | escape }}" width="1168" height="608">
+        <span class="handle" aria-hidden="true" hidden><svg class="icon" viewBox="0 0 24 24"><path d="m8 7-5 5 5 5m8-10 5 5-5 5"/></svg></span>
+        <input type="range" min="0" max="100" value="47" aria-label="Original render visible" aria-describedby="drag" hidden>
+      </div>
+      <figcaption hidden><span>First render</span><span id="drag">Drag to compare</span><span>Wet stone and foam</span></figcaption>
+      <noscript><p>Wet stone and foam above, first render below.</p></noscript>
+    </figure>
+    {% endif %}
+  </section>
+  {% endunless %}
+
+  {% if studies.size > 1 %}
+  <nav class="other" aria-label="More water studies">
+    {% for entry in studies %}
+    {% if entry.url == film.url %}{% continue %}{% endif %}
+    <a href="{{ entry.url }}">
+      <img src="{{ entry.url }}{{ entry.thumbnail }}" alt="{{ entry.alt | escape }}" loading="lazy" width="768" height="432">
+      <span class="eyebrow">Study {{ entry.number }}</span>{{ entry.title | escape }}
+    </a>
+    {% endfor %}
+  </nav>
+  {% endif %}
+</main>

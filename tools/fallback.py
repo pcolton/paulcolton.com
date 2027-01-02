@@ -38,7 +38,9 @@ def hdr_parameters(path):
                      f"({units(key+'_x', 50000)},{units(key+'_y', 50000)})"
                      for key in ('green', 'blue', 'red', 'white_point'))
     master += f"L({units('max_luminance', 10000)},{units('min_luminance', 10000)})"
-    return (f"log-level=error:hdr10=1:hdr10-opt=1:master-display={master}:"
+    # A seek just before an open GOP can drop the leading pictures in Chrome.
+    # Use closed GOPs so the local copy can resume on the requested frame.
+    return (f"log-level=error:open-gop=0:hdr10=1:hdr10-opt=1:master-display={master}:"
             f"max-cll={levels['max_content']},{levels['max_average']}")
 
 
