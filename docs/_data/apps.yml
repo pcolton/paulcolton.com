@@ -2,8 +2,9 @@
   label: Mac video editor
   url: https://kinotome.com/
   coming_soon: Mac App Store
-  image: kinotome-site.webp
-  alt: A surfer rides a wave at sunset above a timeline of surf clips on the Kinotome website.
+  image: kinotome-editor.webp
+  position: top
+  alt: Kinotome for Mac with six seconds selected in Alpine Dawn and the playhead on a sunlit peak.
 
 - name: So Excited
   label: Event countdowns
